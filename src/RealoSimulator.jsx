@@ -22,7 +22,7 @@ const DEFAULT_STARTING_BALANCE = 2500;
 
 const ONBOARDING_SLIDES = [
   {
-    step: "01 / 03",
+    step: "01 / 05",
     badge: "Safe Flight Simulator",
     title: "Learn Real Estate Risk-Free",
     body: "Practice real deals with $2,500 virtual cash before risking real savings",
@@ -31,7 +31,7 @@ const ONBOARDING_SLIDES = [
     cta: "Proceed →",
   },
   {
-    step: "02 / 03",
+    step: "02 / 05",
     badge: "Real-World Instincts",
     title: "Spot Red Flags & Close Buyers",
     body: "Master due diligence, beat rival heat, and build buyer trust",
@@ -40,7 +40,25 @@ const ONBOARDING_SLIDES = [
     cta: "Proceed →",
   },
   {
-    step: "03 / 03",
+    step: "03 / 05",
+    badge: "Built-In Terms Dictionary",
+    title: "Plain-English Deal Dictionary",
+    body: "Tap any glowing term during a deal for instant plain-English meanings, real examples, and scam warnings—unlocking 5 new terms per tier.",
+    pillLabel: "Stage-Expanding Glossary",
+    pillValue: "30 Real Estate Terms · Zero Jargon Confusion",
+    cta: "Proceed →",
+  },
+  {
+    step: "04 / 05",
+    badge: "6-Tier Avatar Evolution",
+    title: "Future Versions of You",
+    body: "Evolve across 6 career ranks—from Street Scout to Real Estate Mogul—unlocking new outfits, staff, and portfolio powers every 5 stages.",
+    pillLabel: "Career Evolution Track",
+    pillValue: "Scout → Deal-Maker → Flipper → Landlord → Developer → Mogul",
+    cta: "Proceed →",
+  },
+  {
+    step: "05 / 05",
     badge: "Annual Pass · ₦15,000 / $29.99/yr",
     title: "Unlock All 30 Stages",
     body: "Start Stage 1 free, then unlock Stages 2–30 + unlimited free Bank Money for one annual fee of ₦15,000 ($29.99 / £24.99 / €27.99 per year).",
@@ -1017,7 +1035,100 @@ function MinimalOnboardingIllustration({ index }) {
       </svg>
     );
   }
-  // Slide 3: 6-Tier Evolution Skyline & Mogul Vault
+  if (index === 2) {
+    // Slide 3: Built-In Realo Terms / Dictionary Promotion Visual
+    return (
+      <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
+        <defs>
+          <linearGradient id="obDictBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#172554" />
+            <stop offset="100%" stopColor="#0B1120" />
+          </linearGradient>
+        </defs>
+        <rect width="340" height="164" rx="20" fill="url(#obDictBg)" />
+        {/* Floating Glowing Term Pills on Left */}
+        <g transform="translate(18, 22)">
+          <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#FDE047" strokeWidth="1.4" />
+          <circle cx="14" cy="14" r="4" fill="#FDE047" />
+          <text x="24" y="17.5" fill="#FDE047" fontSize="9.5" fontWeight="bold" textDecoration="underline">
+            C-of-O / Title
+          </text>
+        </g>
+        <g transform="translate(26, 58)">
+          <rect x="0" y="0" width="114" height="28" rx="10" fill="#1E293B" stroke="#D4A373" strokeWidth="1.4" />
+          <circle cx="14" cy="14" r="4" fill="#D4A373" />
+          <text x="24" y="17.5" fill="#F5EBE0" fontSize="9.5" fontWeight="bold">
+            Rival Heat
+          </text>
+        </g>
+        <g transform="translate(18, 94)">
+          <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#34D399" strokeWidth="1.4" />
+          <circle cx="14" cy="14" r="4" fill="#34D399" />
+          <text x="24" y="17.5" fill="#34D399" fontSize="9.5" fontWeight="bold">
+            Escrow Shield
+          </text>
+        </g>
+        <text x="77" y="142" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontWeight="bold">
+          TAP ANY GLOWING TERM
+        </text>
+
+        {/* Connector Beam */}
+        <path d="M136 36 C 148 36, 148 56, 158 56" fill="none" stroke="#FDE047" strokeWidth="2" strokeDasharray="3 3" />
+
+        {/* Live Plain-English Definition Popover Card on Right */}
+        <g transform="translate(156, 18)">
+          <rect x="0" y="0" width="166" height="128" rx="16" fill="#0F172A" stroke="#D4A373" strokeWidth="1.6" />
+          <rect x="12" y="12" width="76" height="15" rx="5" fill="#D4A373" fillOpacity="0.22" />
+          <text x="50" y="22.5" textAnchor="middle" fill="#E6CCB2" fontSize="7.5" fontWeight="bold">
+            PLAIN ENGLISH
+          </text>
+          <text x="12" y="42" fill="#FFFFFF" fontSize="11" fontWeight="bold">
+            C-of-O / Title
+          </text>
+          <text x="12" y="56" fill="#CBD5E1" fontSize="8">
+            Legal deed proving who truly
+          </text>
+          <text x="12" y="67" fill="#CBD5E1" fontSize="8">
+            owns the land at the registry.
+          </text>
+          {/* Scam Warning Box */}
+          <rect x="12" y="77" width="142" height="38" rx="8" fill="#431407" stroke="#F97316" strokeOpacity="0.5" />
+          <text x="20" y="90" fill="#FDE047" fontSize="7.5" fontWeight="bold">
+            REAL-WORLD WARNING
+          </text>
+          <text x="20" y="102" fill="#FED7AA" fontSize="7.5">
+            Never pay without verifying!
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (index === 3) {
+    // Slide 4: Future Avatars Grid Showcase (All 6 Career Tiers)
+    return (
+      <div className="rounded-2xl bg-gradient-to-b from-[#172554] to-[#0B1120] p-3">
+        <div className="grid grid-cols-3 gap-2">
+          {CAREER_TIERS.map((t) => (
+            <div
+              key={t.id}
+              className="rounded-xl bg-[#0F172A]/90 border border-white/10 p-1.5 text-center"
+            >
+              <EvolvingAvatarSVG tier={t.id} size={42} />
+              <p className="mt-1 text-[9px] font-extrabold text-white truncate">
+                {t.avatarTitle}
+              </p>
+              <p className="text-[8px] font-semibold text-[#E6CCB2]">
+                {t.range}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Slide 5: 6-Tier Evolution Skyline & Mogul Vault
   return (
     <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
       <defs>
@@ -1568,14 +1679,9 @@ function RichText({ text, onSelectTerm, currentTier = 6 }) {
 
   if (!text) return null;
 
-  const specialChars = [".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]", "\\"];
-  const escaped = unlockedTerms.map((t) => {
-    let out = t.term;
-    for (const ch of specialChars) {
-      out = out.split(ch).join("\\" + ch);
-    }
-    return out;
-  });
+  const escaped = unlockedTerms.map((t) =>
+    t.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  );
   if (escaped.length === 0) return <span>{text}</span>;
 
   const regex = new RegExp(`(${escaped.join("|")})`, "gi");
@@ -1647,53 +1753,51 @@ function AtmosphericHeader({
         <rect x="338" y="40" width="24" height="44" rx="2" fill="#34D399" />
       </svg>
 
-      <div className="relative z-10 space-y-2.5 mb-3">
-        {/* Top Utility Row: Brand + Stage Pill on Left, Dictionary + Theme on Right */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#D4A373]/20 border border-[#D4A373]/40 text-[#E6CCB2]">
-              <Icon name="building" className="w-3.5 h-3.5" />
-            </span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#E6CCB2]">
-              Realo
-            </span>
-            {stageBadge && (
-              <span className="rounded-full bg-white/10 border border-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-200">
-                {stageBadge}
+      <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F97316]/20 border border-[#F97316]/40 text-[#F97316]">
+            <Icon name="building" className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#F97316]">
+                Realo
               </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenDictionary}
-              className="relative flex items-center gap-1.5 rounded-full bg-[#D4A373]/20 backdrop-blur-md border border-[#D4A373]/45 px-3 py-1.5 text-[11px] font-extrabold text-[#F5EBE0] shadow-sm hover:bg-[#D4A373]/30 active:scale-95 transition"
-            >
-              <Icon name="book" className="w-3.5 h-3.5 text-[#E6CCB2]" />
-              <span>Terms · {unlockedTermsCount}</span>
-              {hasNewTerms && (
-                <span className="h-2 w-2 rounded-full bg-[#D4A373] animate-ping" />
+              {stageBadge && (
+                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-bold text-slate-200">
+                  {stageBadge}
+                </span>
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleMode}
-              aria-label="Toggle atmosphere theme"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition"
-            >
-              <Icon name={mode === "day" ? "moon" : "sun"} className="w-4 h-4" />
-            </button>
+              <span className="text-[10px] text-slate-400">·</span>
+              <span className="text-xs font-bold text-white truncate">
+                {greeting}
+              </span>
+            </div>
+            <p className="text-[11px] text-slate-300 truncate">{subtitle}</p>
           </div>
         </div>
 
-        {/* Dedicated Full-Width Title & Subtitle Row (Zero Truncation / Zero Crowding) */}
-        <div className="space-y-0.5">
-          <h1 className="text-base font-extrabold tracking-tight text-white leading-snug">
-            {greeting}
-          </h1>
-          <p className="text-xs text-slate-300 leading-snug">{subtitle}</p>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenDictionary}
+            className="relative flex items-center gap-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-amber-400/45 px-3 py-1.5 text-[11px] font-extrabold text-amber-200 shadow-md hover:bg-amber-400/25 active:scale-95 transition"
+          >
+            <Icon name="book" className="w-3.5 h-3.5 text-[#F97316]" />
+            <span>Dictionary · {unlockedTermsCount}</span>
+            {hasNewTerms && (
+              <span className="h-2 w-2 rounded-full bg-[#F97316] animate-ping" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleMode}
+            aria-label="Toggle atmosphere theme"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition"
+          >
+            <Icon name={mode === "day" ? "moon" : "sun"} className="w-4 h-4" />
+          </button>
         </div>
       </div>
 
@@ -3207,7 +3311,7 @@ export default function RealoSimulator() {
                         e.stopPropagation();
                         handleOnboardingProceed();
                       }}
-                      className="bg-transparent border-0 shadow-none px-4 py-1.5 text-base font-semibold tracking-wide text-[#E6CCB2] hover:text-[#F5EBE0] active:scale-95 transition"
+                      className="bg-transparent border-0 shadow-none px-4 py-1.5 text-base font-semibold tracking-wide text-[#F97316] hover:text-amber-300 active:scale-95 transition"
                     >
                       {slide.cta}
                     </button>
@@ -3281,7 +3385,7 @@ export default function RealoSimulator() {
                   }}
                   className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
                     authMode === "signup"
-                      ? "bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] text-[#1C130C] shadow"
+                      ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120] shadow"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -3295,7 +3399,7 @@ export default function RealoSimulator() {
                   }}
                   className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
                     authMode === "signin"
-                      ? "bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] text-[#1C130C] shadow"
+                      ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120] shadow"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -3355,7 +3459,7 @@ export default function RealoSimulator() {
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full rounded-2xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3.5 text-xs font-extrabold text-[#1C130C] shadow-lg hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition"
+                  className="w-full rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-xs font-extrabold text-white shadow-lg hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition"
                 >
                   {authLoading
                     ? "Connecting..."
@@ -3447,7 +3551,7 @@ export default function RealoSimulator() {
                         onClick={handleSignOut}
                         aria-label="Sign Out"
                         title="Sign Out"
-                        className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-200 hover:bg-[#D4A373] hover:text-[#1C130C] transition"
+                        className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-200 hover:bg-[#F97316] hover:text-white transition"
                       >
                         <Icon name="logout" className="w-3 h-3" />
                         <span>Sign Out</span>
@@ -3481,7 +3585,7 @@ export default function RealoSimulator() {
                       className={`flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-md active:scale-95 transition ${
                         isAnnualMember
                           ? "bg-[#059669] hover:bg-[#047857]"
-                          : "bg-[#D4A373] hover:bg-[#C68B59] !text-[#1C130C]"
+                          : "bg-[#F97316] hover:bg-[#EA580C]"
                       }`}
                     >
                       <Icon name="plus" className="w-3.5 h-3.5" />
@@ -3598,7 +3702,7 @@ export default function RealoSimulator() {
                       <button
                         type="button"
                         onClick={() => openStage(unlockedStage, startingPath)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-2.5 text-xs font-extrabold text-[#1C130C] shadow hover:brightness-110 transition"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition"
                       >
                         {needsPass ? (
                           <>
@@ -3696,7 +3800,7 @@ export default function RealoSimulator() {
                                   onClick={() => openStage(num, startingPath)}
                                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs transition ${
                                     current && !locked
-                                      ? "bg-[#D4A373] text-[#1C130C] shadow-md"
+                                      ? "bg-[#F97316] text-white shadow-md"
                                       : passed
                                       ? "bg-[#0B1120] text-slate-200 hover:bg-[#101829]"
                                       : "bg-[#0B1120]/60 text-slate-400"
@@ -3708,7 +3812,7 @@ export default function RealoSimulator() {
                                         passed
                                           ? "bg-[#34D399]/20 text-[#34D399]"
                                           : current && !locked
-                                          ? "bg-[#1C130C] text-[#E6CCB2]"
+                                          ? "bg-white text-[#EA580C]"
                                           : "bg-white/5 text-slate-400"
                                       }`}
                                     >
@@ -3880,7 +3984,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={() => setCardStep(2)}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3.5 text-sm font-extrabold text-[#1C130C] shadow-lg hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
                       Run Due Diligence
                       <Icon name="chevronRight" className="w-4 h-4" />
@@ -3914,7 +4018,7 @@ export default function RealoSimulator() {
                         <button
                           type="button"
                           onClick={() => openStage(activeDeal.stageNumber)}
-                          className="w-full rounded-xl bg-[#D4A373] py-3 text-xs font-extrabold text-[#1C130C]"
+                          className="w-full rounded-xl bg-[#F97316] py-3 text-xs font-bold text-white"
                         >
                           Replay Stage {activeDeal.stageNumber}
                         </button>
@@ -4021,7 +4125,7 @@ export default function RealoSimulator() {
                             <button
                               type="button"
                               onClick={() => setCardStep(3)}
-                              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3.5 text-sm font-extrabold text-[#1C130C] shadow-lg hover:brightness-110"
+                              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                             >
                               Capital &amp; Structure Allocation
                               <Icon name="chevronRight" className="w-4 h-4" />
@@ -4106,7 +4210,7 @@ export default function RealoSimulator() {
                             onClick={() => setUseBankLoan(false)}
                             className={`rounded-xl p-3 text-left text-xs transition ${
                               !useBankLoan
-                                ? "bg-[#D4A373] text-[#1C130C]"
+                                ? "bg-[#F97316] text-white"
                                 : "bg-[#0B1120] text-slate-400"
                             }`}
                           >
@@ -4120,7 +4224,7 @@ export default function RealoSimulator() {
                             onClick={() => setUseBankLoan(true)}
                             className={`rounded-xl p-3 text-left text-xs transition ${
                               useBankLoan
-                                ? "bg-[#D4A373] text-[#1C130C]"
+                                ? "bg-[#F97316] text-white"
                                 : "bg-[#0B1120] text-slate-400"
                             }`}
                           >
@@ -4145,7 +4249,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleCommitAllocationToNegotiation}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3.5 text-sm font-extrabold text-[#1C130C] shadow-lg hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
                       Commit &amp; Enter Buyer Negotiation
                       <Icon name="chevronRight" className="w-4 h-4" />
@@ -4306,7 +4410,7 @@ export default function RealoSimulator() {
                       <button
                         type="button"
                         onClick={() => openStage(activeDeal.stageNumber)}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#D4A373] py-3.5 text-sm font-extrabold text-[#1C130C] shadow-lg"
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F97316] py-3.5 text-sm font-extrabold text-white shadow-lg"
                       >
                         Buyer Walked Away · Replay Stage{" "}
                         {activeDeal.stageNumber}
@@ -4341,7 +4445,7 @@ export default function RealoSimulator() {
                           <button
                             type="submit"
                             aria-label="Send reply"
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D4A373] text-[#1C130C]"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F97316] text-white"
                           >
                             <Icon name="send" className="w-4 h-4" />
                           </button>
@@ -4479,7 +4583,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleCollectAndNextStage}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3.5 text-sm font-extrabold text-[#1C130C] shadow-lg hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
                       {report.passed
                         ? activeDeal.stageNumber === 1 && !isAnnualMember
@@ -4561,7 +4665,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#F97316]/15 border border-[#F97316]/35 px-3 py-1.5 text-[10px] font-extrabold text-[#F97316] hover:bg-[#D4A373] hover:text-[#1C130C] transition"
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#F97316]/15 border border-[#F97316]/35 px-3 py-1.5 text-[10px] font-extrabold text-[#F97316] hover:bg-[#F97316] hover:text-white transition"
                     >
                       <Icon name="logout" className="w-3.5 h-3.5" />
                       <span>Sign Out</span>
@@ -4733,7 +4837,7 @@ export default function RealoSimulator() {
                             className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ${
                               hired
                                 ? "bg-[#34D399]/20 text-[#34D399]"
-                                : "bg-[#D4A373] text-[#1C130C]"
+                                : "bg-[#F97316] text-white"
                             }`}
                           >
                             {hired
@@ -4865,7 +4969,7 @@ export default function RealoSimulator() {
                         onClick={() => setSelectedCurrency(plan.code)}
                         className={`rounded-xl py-2 text-xs font-extrabold transition-all ${
                           active
-                            ? "bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] text-[#1C130C] shadow-md"
+                            ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120] shadow-md"
                             : "text-slate-400 hover:text-white"
                         }`}
                       >
@@ -4931,7 +5035,7 @@ export default function RealoSimulator() {
                   type="button"
                   disabled={isProcessingPayment}
                   onClick={handleConfirmAnnualPayment}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#EDE0D4] via-[#E6CCB2] to-[#D4A373] py-4 text-sm font-extrabold text-[#1C130C] shadow-[0_10px_30px_rgba(212,163,115,0.28)] hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-[#F59E0B] to-[#F97316] py-4 text-sm font-extrabold text-[#0B1120] shadow-[0_10px_30px_rgba(249,115,22,0.35)] hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition"
                 >
                   <Icon name="card" className="w-4 h-4" />
                   {isProcessingPayment
@@ -5041,7 +5145,7 @@ export default function RealoSimulator() {
                       setShowAnnualGateway(true);
                     }
                   }}
-                  className="w-full rounded-xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3 text-xs font-extrabold text-[#1C130C]"
+                  className="w-full rounded-xl bg-gradient-to-r from-amber-400 to-[#F97316] py-3 text-xs font-extrabold text-[#0B1120]"
                 >
                   {isAnnualMember
                     ? "Open Free Virtual Bank Teller"
@@ -5146,7 +5250,7 @@ export default function RealoSimulator() {
                       onClick={() => setDictTierFilter(String(t))}
                       className={`shrink-0 rounded-full px-3 py-1 text-[10px] font-extrabold transition ${
                         active
-                          ? "bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] text-[#1C130C]"
+                          ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120]"
                           : locked
                           ? "bg-white/[0.03] text-slate-600 cursor-not-allowed"
                           : "bg-white/[0.06] text-slate-300 hover:bg-white/10 hover:text-white"
@@ -5235,7 +5339,7 @@ export default function RealoSimulator() {
               <button
                 type="button"
                 onClick={() => setEvolutionModal(null)}
-                className="w-full rounded-2xl bg-gradient-to-r from-[#E6CCB2] to-[#D4A373] py-3 text-xs font-extrabold text-[#1C130C]"
+                className="w-full rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3 text-xs font-bold text-white"
               >
                 Continue Career
               </button>
@@ -5264,11 +5368,11 @@ export default function RealoSimulator() {
                 <Icon
                   name={icon}
                   className="w-5 h-5 transition-colors"
-                  style={{ color: active ? "#D4A373" : "#94A3B8" }}
+                  style={{ color: active ? "#F97316" : "#94A3B8" }}
                 />
                 <span
                   className={`text-[10px] font-bold ${
-                    active ? "text-[#D4A373]" : "text-slate-400"
+                    active ? "text-[#F97316]" : "text-slate-400"
                   }`}
                 >
                   {label}
