@@ -902,19 +902,6 @@ function Icon({ name, className = "w-4 h-4", style }) {
           <line x1="2" y1="21" x2="22" y2="21" />
         </svg>
       );
-    case "sun":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-        </svg>
-      );
-    case "moon":
-      return (
-        <svg {...props}>
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-        </svg>
-      );
     default:
       return null;
   }
@@ -922,7 +909,6 @@ function Icon({ name, className = "w-4 h-4", style }) {
 
 function MinimalOnboardingIllustration({ index }) {
   if (index === 0) {
-    // Slide 1: Isometric Neighborhood & $2,500 Safe Flight Simulator
     return (
       <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
@@ -932,8 +918,8 @@ function MinimalOnboardingIllustration({ index }) {
             <stop offset="100%" stopColor="#0B1120" />
           </linearGradient>
           <linearGradient id="obRoof0" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FB923C" />
-            <stop offset="100%" stopColor="#EA580C" />
+            <stop offset="0%" stopColor="#A0522D" />
+            <stop offset="100%" stopColor="#6B3410" />
           </linearGradient>
           <linearGradient id="obGlass0" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
@@ -941,7 +927,6 @@ function MinimalOnboardingIllustration({ index }) {
           </linearGradient>
         </defs>
         <rect width="340" height="164" rx="20" fill="url(#obSky0)" />
-        {/* Subtle Architectural Grid */}
         <g stroke="#38BDF8" strokeOpacity="0.08" strokeWidth="1">
           <line x1="0" y1="32" x2="340" y2="32" />
           <line x1="0" y1="64" x2="340" y2="64" />
@@ -950,29 +935,24 @@ function MinimalOnboardingIllustration({ index }) {
           <line x1="170" y1="0" x2="170" y2="164" />
           <line x1="272" y1="0" x2="272" y2="164" />
         </g>
-        {/* Warm Sun & Halo */}
-        <circle cx="272" cy="40" r="26" fill="#F97316" fillOpacity="0.16" />
-        <circle cx="272" cy="40" r="14" fill="#FBBF24" />
-        {/* Background Skyline */}
+        <circle cx="272" cy="40" r="26" fill="#8B4513" fillOpacity="0.16" />
+        <circle cx="272" cy="40" r="14" fill="#A0522D" />
         <rect x="28" y="68" width="32" height="68" rx="4" fill="#172B49" />
         <rect x="66" y="46" width="40" height="90" rx="5" fill="#1E3A5F" />
-        <rect x="75" y="58" width="8" height="8" rx="1.5" fill="#FDE047" />
+        <rect x="75" y="58" width="8" height="8" rx="1.5" fill="#D99B52" />
         <rect x="89" y="58" width="8" height="8" rx="1.5" fill="#7DD3FC" />
         <rect x="75" y="74" width="8" height="8" rx="1.5" fill="#7DD3FC" />
-        <rect x="89" y="74" width="8" height="8" rx="1.5" fill="#FDE047" />
-        <rect x="75" y="90" width="8" height="8" rx="1.5" fill="#FDE047" />
-        {/* Modern Duplex Hero House */}
+        <rect x="89" y="74" width="8" height="8" rx="1.5" fill="#D99B52" />
+        <rect x="75" y="90" width="8" height="8" rx="1.5" fill="#D99B52" />
         <polygon points="122,82 170,48 218,82" fill="url(#obRoof0)" />
-        <polygon points="170,48 218,82 208,82 170,55" fill="#9A3412" fillOpacity="0.45" />
+        <polygon points="170,48 218,82 208,82 170,55" fill="#5C2D12" fillOpacity="0.45" />
         <rect x="132" y="82" width="76" height="54" rx="4" fill="#1E293B" stroke="#334155" strokeWidth="1.2" />
         <rect x="142" y="92" width="22" height="18" rx="2.5" fill="url(#obGlass0)" stroke="#38BDF8" strokeWidth="1" />
-        <rect x="176" y="100" width="18" height="36" rx="2.5" fill="#FBBF24" />
+        <rect x="176" y="100" width="18" height="36" rx="2.5" fill="#A0522D" />
         <circle cx="190" cy="118" r="1.8" fill="#0B1120" />
-        {/* Landscaping */}
         <circle cx="116" cy="126" r="10" fill="#10B981" />
         <circle cx="123" cy="129" r="7" fill="#34D399" />
-        <rect x="115" y="131" width="2.5" height="6" fill="#78350F" />
-        {/* Floating $2,500 Virtual Cash Shield Badge */}
+        <rect x="115" y="131" width="2.5" height="6" fill="#4A2511" />
         <g transform="translate(226, 74)">
           <rect x="0" y="0" width="86" height="44" rx="11" fill="#0B1120" stroke="#34D399" strokeWidth="1.5" />
           <circle cx="18" cy="22" r="10" fill="#34D399" fillOpacity="0.2" />
@@ -980,7 +960,6 @@ function MinimalOnboardingIllustration({ index }) {
           <text x="34" y="19" fill="#94A3B8" fontSize="7.5" fontWeight="bold">VIRTUAL</text>
           <text x="34" y="31" fill="#FFFFFF" fontSize="11" fontWeight="bold">$2,500</text>
         </g>
-        {/* Ground Street Line */}
         <line x1="18" y1="136" x2="322" y2="136" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
         <line x1="40" y1="144" x2="90" y2="144" stroke="#334155" strokeWidth="2" strokeDasharray="8 6" />
         <line x1="150" y1="144" x2="290" y2="144" stroke="#334155" strokeWidth="2" strokeDasharray="8 6" />
@@ -988,7 +967,6 @@ function MinimalOnboardingIllustration({ index }) {
     );
   }
   if (index === 1) {
-    // Slide 2: Title Deed C-of-O Verification & Magnifying Glass Audit
     return (
       <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
@@ -998,7 +976,6 @@ function MinimalOnboardingIllustration({ index }) {
           </linearGradient>
         </defs>
         <rect width="340" height="164" rx="20" fill="url(#obSky1)" />
-        {/* Blueprint Land Grid */}
         <rect x="26" y="24" width="110" height="116" rx="12" fill="#0B1120" stroke="#38BDF8" strokeOpacity="0.3" strokeWidth="1.2" />
         <g stroke="#38BDF8" strokeOpacity="0.18" strokeWidth="1">
           <line x1="48" y1="24" x2="48" y2="140" />
@@ -1009,34 +986,29 @@ function MinimalOnboardingIllustration({ index }) {
           <line x1="26" y1="82" x2="136" y2="82" />
           <line x1="26" y1="112" x2="136" y2="112" />
         </g>
-        {/* Survey Corner Beacons */}
         <polygon points="48,52 114,44 120,108 44,114" fill="#34D399" fillOpacity="0.15" stroke="#34D399" strokeWidth="1.8" />
-        <circle cx="48" cy="52" r="4" fill="#F97316" />
-        <circle cx="114" cy="44" r="4" fill="#F97316" />
-        <circle cx="120" cy="108" r="4" fill="#F97316" />
-        <circle cx="44" cy="114" r="4" fill="#F97316" />
+        <circle cx="48" cy="52" r="4" fill="#8B4513" />
+        <circle cx="114" cy="44" r="4" fill="#8B4513" />
+        <circle cx="120" cy="108" r="4" fill="#8B4513" />
+        <circle cx="44" cy="114" r="4" fill="#8B4513" />
         <text x="81" y="83" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="bold">PLOT 600SQM</text>
 
-        {/* Title Deed / C-of-O Document */}
-        <rect x="154" y="22" width="106" height="120" rx="12" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.6" />
-        <rect x="168" y="34" width="52" height="12" rx="4" fill="#FBBF24" fillOpacity="0.2" />
-        <text x="194" y="43" textAnchor="middle" fill="#FDE047" fontSize="8" fontWeight="bold">C-OF-O DEED</text>
+        <rect x="154" y="22" width="106" height="120" rx="12" fill="#1E293B" stroke="#A0522D" strokeWidth="1.6" />
+        <rect x="168" y="34" width="52" height="12" rx="4" fill="#A0522D" fillOpacity="0.2" />
+        <text x="194" y="43" textAnchor="middle" fill="#D99B52" fontSize="8" fontWeight="bold">C-OF-O DEED</text>
         <line x1="168" y1="58" x2="244" y2="58" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
         <line x1="168" y1="72" x2="232" y2="72" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
         <line x1="168" y1="86" x2="220" y2="86" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
-        {/* Official Registry Seal */}
         <circle cx="186" cy="114" r="14" fill="#34D399" fillOpacity="0.2" stroke="#34D399" strokeWidth="1.5" />
         <polyline points="180,114 184,118 193,109" fill="none" stroke="#34D399" strokeWidth="2.5" strokeLinecap="round" />
 
-        {/* Magnifying Glass */}
-        <circle cx="256" cy="86" r="28" fill="#0B1120" fillOpacity="0.92" stroke="#F97316" strokeWidth="4" />
-        <line x1="276" y1="106" x2="302" y2="132" stroke="#F97316" strokeWidth="6" strokeLinecap="round" />
+        <circle cx="256" cy="86" r="28" fill="#0B1120" fillOpacity="0.92" stroke="#8B4513" strokeWidth="4" />
+        <line x1="276" y1="106" x2="302" y2="132" stroke="#8B4513" strokeWidth="6" strokeLinecap="round" />
         <polyline points="245,86 253,94 268,78" fill="none" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   if (index === 2) {
-    // Slide 3: Built-In Realo Terms / Dictionary Promotion Visual
     return (
       <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
@@ -1046,11 +1018,10 @@ function MinimalOnboardingIllustration({ index }) {
           </linearGradient>
         </defs>
         <rect width="340" height="164" rx="20" fill="url(#obDictBg)" />
-        {/* Floating Glowing Term Pills on Left */}
         <g transform="translate(18, 22)">
-          <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#FDE047" strokeWidth="1.4" />
-          <circle cx="14" cy="14" r="4" fill="#FDE047" />
-          <text x="24" y="17.5" fill="#FDE047" fontSize="9.5" fontWeight="bold" textDecoration="underline">
+          <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#D99B52" strokeWidth="1.4" />
+          <circle cx="14" cy="14" r="4" fill="#D99B52" />
+          <text x="24" y="17.5" fill="#D99B52" fontSize="9.5" fontWeight="bold" textDecoration="underline">
             C-of-O / Title
           </text>
         </g>
@@ -1072,10 +1043,8 @@ function MinimalOnboardingIllustration({ index }) {
           TAP ANY GLOWING TERM
         </text>
 
-        {/* Connector Beam */}
-        <path d="M136 36 C 148 36, 148 56, 158 56" fill="none" stroke="#FDE047" strokeWidth="2" strokeDasharray="3 3" />
+        <path d="M136 36 C 148 36, 148 56, 158 56" fill="none" stroke="#D99B52" strokeWidth="2" strokeDasharray="3 3" />
 
-        {/* Live Plain-English Definition Popover Card on Right */}
         <g transform="translate(156, 18)">
           <rect x="0" y="0" width="166" height="128" rx="16" fill="#0F172A" stroke="#D4A373" strokeWidth="1.6" />
           <rect x="12" y="12" width="76" height="15" rx="5" fill="#D4A373" fillOpacity="0.22" />
@@ -1091,12 +1060,11 @@ function MinimalOnboardingIllustration({ index }) {
           <text x="12" y="67" fill="#CBD5E1" fontSize="8">
             owns the land at the registry.
           </text>
-          {/* Scam Warning Box */}
-          <rect x="12" y="77" width="142" height="38" rx="8" fill="#431407" stroke="#F97316" strokeOpacity="0.5" />
-          <text x="20" y="90" fill="#FDE047" fontSize="7.5" fontWeight="bold">
+          <rect x="12" y="77" width="142" height="38" rx="8" fill="#2A1508" stroke="#8B4513" strokeOpacity="0.5" />
+          <text x="20" y="90" fill="#D99B52" fontSize="7.5" fontWeight="bold">
             REAL-WORLD WARNING
           </text>
-          <text x="20" y="102" fill="#FED7AA" fontSize="7.5">
+          <text x="20" y="102" fill="#E6CCB2" fontSize="7.5">
             Never pay without verifying!
           </text>
         </g>
@@ -1105,7 +1073,6 @@ function MinimalOnboardingIllustration({ index }) {
   }
 
   if (index === 3) {
-    // Slide 4: Future Avatars Grid Showcase (All 6 Career Tiers)
     return (
       <div className="rounded-2xl bg-gradient-to-b from-[#172554] to-[#0B1120] p-3">
         <div className="grid grid-cols-3 gap-2">
@@ -1128,7 +1095,6 @@ function MinimalOnboardingIllustration({ index }) {
     );
   }
 
-  // Slide 5: 6-Tier Evolution Skyline & Mogul Vault
   return (
     <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
       <defs>
@@ -1137,33 +1103,28 @@ function MinimalOnboardingIllustration({ index }) {
           <stop offset="100%" stopColor="#0B1120" />
         </linearGradient>
         <linearGradient id="obGold2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FDE047" />
-          <stop offset="100%" stopColor="#F97316" />
+          <stop offset="0%" stopColor="#D99B52" />
+          <stop offset="100%" stopColor="#8B4513" />
         </linearGradient>
       </defs>
       <rect width="340" height="164" rx="20" fill="url(#obSky2)" />
-      <circle cx="170" cy="82" r="64" fill="#F97316" fillOpacity="0.1" />
-      {/* Progressive Growth Steps (Tier 1 -> Tier 6) */}
+      <circle cx="170" cy="82" r="64" fill="#8B4513" fillOpacity="0.1" />
       <rect x="34" y="112" width="34" height="28" rx="4" fill="#1E3A5F" />
       <rect x="74" y="96" width="34" height="44" rx="4" fill="#0284C7" />
       <rect x="114" y="78" width="34" height="62" rx="4" fill="#0D9488" />
-      {/* Sovereign High-Rise Tower */}
-      <rect x="154" y="42" width="44" height="98" rx="5" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.8" />
-      <rect x="163" y="54" width="10" height="10" rx="1.5" fill="#FDE047" />
-      <rect x="179" y="54" width="10" height="10" rx="1.5" fill="#FDE047" />
+      <rect x="154" y="42" width="44" height="98" rx="5" fill="#1E293B" stroke="#A0522D" strokeWidth="1.8" />
+      <rect x="163" y="54" width="10" height="10" rx="1.5" fill="#D99B52" />
+      <rect x="179" y="54" width="10" height="10" rx="1.5" fill="#D99B52" />
       <rect x="163" y="72" width="10" height="10" rx="1.5" fill="#38BDF8" />
-      <rect x="179" y="72" width="10" height="10" rx="1.5" fill="#FDE047" />
-      <rect x="163" y="90" width="10" height="10" rx="1.5" fill="#FDE047" />
+      <rect x="179" y="72" width="10" height="10" rx="1.5" fill="#D99B52" />
+      <rect x="163" y="90" width="10" height="10" rx="1.5" fill="#D99B52" />
       <rect x="179" y="90" width="10" height="10" rx="1.5" fill="#38BDF8" />
-      {/* Crown on Tower */}
       <path d="M161 36l8 5 7-9 7 9 8-5-2 6h-26l-2-6z" fill="url(#obGold2)" />
-      {/* Ascending Profit Arrow */}
       <path d="M36 102 Q 95 78 145 36" fill="none" stroke="#34D399" strokeWidth="3" strokeLinecap="round" />
       <polygon points="148,32 136,35 144,44" fill="#34D399" />
-      {/* Annual Pass Fee Rate Card */}
       <g transform="translate(206, 48)">
-        <rect x="0" y="0" width="110" height="76" rx="14" fill="#0B1120" stroke="#FBBF24" strokeWidth="1.6" />
-        <text x="12" y="18" fill="#FBBF24" fontSize="7.5" fontWeight="bold">ANNUAL PASS RATE</text>
+        <rect x="0" y="0" width="110" height="76" rx="14" fill="#0B1120" stroke="#A0522D" strokeWidth="1.6" />
+        <text x="12" y="18" fill="#D4A373" fontSize="7.5" fontWeight="bold">ANNUAL PASS RATE</text>
         <text x="12" y="34" fill="#FFFFFF" fontSize="12.5" fontWeight="bold">₦15,000 / yr</text>
         <text x="12" y="47" fill="#94A3B8" fontSize="8.5" fontWeight="bold">$29.99 · £24.99 · €27.99</text>
         <rect x="12" y="55" width="86" height="12" rx="6" fill="#34D399" fillOpacity="0.2" />
@@ -1185,24 +1146,22 @@ function AuthHeroIllustration({ mode = "signup" }) {
         </linearGradient>
       </defs>
       <rect width="340" height="108" rx="18" fill="url(#authGrad)" stroke="#334155" strokeOpacity="0.6" />
-      {/* Mini Skyline */}
       <rect x="22" y="44" width="24" height="48" rx="3" fill="#1E293B" />
       <rect x="50" y="28" width="30" height="64" rx="4" fill="#254B7A" />
-      <rect x="57" y="38" width="6" height="6" rx="1" fill="#FDE047" />
+      <rect x="57" y="38" width="6" height="6" rx="1" fill="#D99B52" />
       <rect x="67" y="38" width="6" height="6" rx="1" fill="#38BDF8" />
       <rect x="57" y="50" width="6" height="6" rx="1" fill="#38BDF8" />
-      <polygon points="86,58 112,38 138,58" fill="#F97316" />
+      <polygon points="86,58 112,38 138,58" fill="#8B4513" />
       <rect x="92" y="58" width="40" height="34" rx="3" fill="#334155" />
-      <rect x="107" y="70" width="10" height="22" rx="1.5" fill="#FBBF24" />
+      <rect x="107" y="70" width="10" height="22" rx="1.5" fill="#A0522D" />
       <line x1="14" y1="92" x2="152" y2="92" stroke="#475569" strokeWidth="2" />
 
-      {/* Novice Starter Key & Cloud Save Card */}
       <g transform="translate(164, 18)">
-        <rect x="0" y="0" width="156" height="72" rx="14" fill="#0B1120" fillOpacity="0.9" stroke="#F97316" strokeOpacity="0.45" />
-        <circle cx="24" cy="24" r="11" fill="#F97316" fillOpacity="0.2" />
-        <circle cx="24" cy="21" r="4" fill="none" stroke="#F97316" strokeWidth="2" />
-        <line x1="24" y1="25" x2="24" y2="31" stroke="#F97316" strokeWidth="2" />
-        <text x="42" y="22" fill="#FDE047" fontSize="8.5" fontWeight="bold">
+        <rect x="0" y="0" width="156" height="72" rx="14" fill="#0B1120" fillOpacity="0.9" stroke="#8B4513" strokeOpacity="0.45" />
+        <circle cx="24" cy="24" r="11" fill="#8B4513" fillOpacity="0.25" />
+        <circle cx="24" cy="21" r="4" fill="none" stroke="#D4A373" strokeWidth="2" />
+        <line x1="24" y1="25" x2="24" y2="31" stroke="#D4A373" strokeWidth="2" />
+        <text x="42" y="22" fill="#D99B52" fontSize="8.5" fontWeight="bold">
           {mode === "signup" ? "FREE STARTER VAULT" : "CLOUD CAREER SYNC"}
         </text>
         <text x="42" y="34" fill="#FFFFFF" fontSize="11" fontWeight="bold">
@@ -1232,10 +1191,10 @@ function PropertySceneSVG({ deal, compact = false }) {
   const tierThemes = {
     1: { skyTop: "#1E3A5F", skyBot: "#0F172A", accent: "#38BDF8", badge: "STARTER ASSET" },
     2: { skyTop: "#164E63", skyBot: "#0F172A", accent: "#34D399", badge: "GROWTH ASSET" },
-    3: { skyTop: "#3B2818", skyBot: "#0F172A", accent: "#FBBF24", badge: "PRIME MANDATE" },
+    3: { skyTop: "#2E1A0F", skyBot: "#0F172A", accent: "#A0522D", badge: "PRIME MANDATE" },
     4: { skyTop: "#1E293B", skyBot: "#0B1120", accent: "#34D399", badge: "RENTAL YIELD" },
-    5: { skyTop: "#2E1065", skyBot: "#0F172A", accent: "#F97316", badge: "DEVELOPMENT" },
-    6: { skyTop: "#291D0E", skyBot: "#0B1120", accent: "#FDE047", badge: "TROPHY FLAGSHIP" },
+    5: { skyTop: "#2E1065", skyBot: "#0F172A", accent: "#D4A373", badge: "DEVELOPMENT" },
+    6: { skyTop: "#26160C", skyBot: "#0B1120", accent: "#D99B52", badge: "TROPHY FLAGSHIP" },
   };
   const theme = tierThemes[tierId] || tierThemes[1];
 
@@ -1252,7 +1211,6 @@ function PropertySceneSVG({ deal, compact = false }) {
           </linearGradient>
         </defs>
         <rect width="360" height="132" fill={`url(#propSky-${stageNum}-${tierId})`} />
-        {/* Architectural Blueprint Lines */}
         <g stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1">
           <line x1="0" y1="33" x2="360" y2="33" />
           <line x1="0" y1="66" x2="360" y2="66" />
@@ -1262,16 +1220,12 @@ function PropertySceneSVG({ deal, compact = false }) {
           <line x1="270" y1="0" x2="270" y2="132" />
         </g>
 
-        {/* Sun / Moon Orb */}
         <circle cx="306" cy="30" r="18" fill={theme.accent} fillOpacity="0.18" />
         <circle cx="306" cy="30" r="9" fill={theme.accent} />
 
-        {/* SCENE TYPE A: SURVEYED LAND PLOT & BEACONS */}
         {isLand && (
           <g>
-            {/* Distant Hills */}
             <path d="M0 95 Q 80 72 170 92 T 360 88 L 360 132 L 0 132 Z" fill="#0F2922" />
-            {/* Isometric Surveyed Land Parcel */}
             <polygon
               points="76,108 134,74 252,74 214,108"
               fill="#10B981"
@@ -1279,10 +1233,8 @@ function PropertySceneSVG({ deal, compact = false }) {
               stroke="#34D399"
               strokeWidth="2"
             />
-            {/* Grid Subdivision Lines */}
             <line x1="105" y1="91" x2="233" y2="91" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
             <line x1="172" y1="74" x2="145" y2="108" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
-            {/* 4 Corner Survey Beacons */}
             {[
               [76, 108],
               [134, 74],
@@ -1290,74 +1242,63 @@ function PropertySceneSVG({ deal, compact = false }) {
               [214, 108],
             ].map(([bx, by], idx) => (
               <g key={idx}>
-                <rect x={bx - 3} y={by - 10} width="6" height="10" rx="1.5" fill="#F97316" />
-                <circle cx={bx} cy={by - 11} r="2.5" fill="#FDE047" />
+                <rect x={bx - 3} y={by - 10} width="6" height="10" rx="1.5" fill="#8B4513" />
+                <circle cx={bx} cy={by - 11} r="2.5" fill="#D99B52" />
               </g>
             ))}
-            {/* Signboard */}
             <rect x="262" y="76" width="4" height="32" fill="#94A3B8" />
-            <rect x="246" y="64" width="38" height="16" rx="3" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.2" />
-            <text x="265" y="74.5" textAnchor="middle" fill="#FDE047" fontSize="7" fontWeight="bold">
+            <rect x="246" y="64" width="38" height="16" rx="3" fill="#1E293B" stroke="#A0522D" strokeWidth="1.2" />
+            <text x="265" y="74.5" textAnchor="middle" fill="#D99B52" fontSize="7" fontWeight="bold">
               C-OF-O PLOT
             </text>
           </g>
         )}
 
-        {/* SCENE TYPE B: RESIDENTIAL APARTMENT / DUPLEX (TIERS 1-3) */}
         {!isLand && tierId <= 3 && (
           <g>
             <rect x="34" y="54" width="36" height="58" rx="4" fill="#172B49" />
             <rect x="274" y="48" width="42" height="64" rx="4" fill="#172B49" />
-            {/* Main Residential Duplex */}
-            <polygon points="94,58 176,26 258,58" fill="#F97316" />
-            <polygon points="176,26 258,58 244,58 176,32" fill="#9A3412" fillOpacity="0.5" />
+            <polygon points="94,58 176,26 258,58" fill="#8B4513" />
+            <polygon points="176,26 258,58 244,58 176,32" fill="#5C2D12" fillOpacity="0.5" />
             <rect x="108" y="58" width="136" height="54" rx="4" fill="#1E293B" stroke="#475569" strokeWidth="1.2" />
-            {/* Balcony & Windows */}
             <rect x="122" y="68" width="28" height="16" rx="2.5" fill="#38BDF8" fillOpacity="0.35" stroke="#7DD3FC" strokeWidth="1" />
-            <rect x="202" y="68" width="28" height="16" rx="2.5" fill="#FDE047" fillOpacity="0.4" stroke="#FDE047" strokeWidth="1" />
-            <rect x="164" y="76" width="24" height="36" rx="3" fill="#FBBF24" />
+            <rect x="202" y="68" width="28" height="16" rx="2.5" fill="#D99B52" fillOpacity="0.4" stroke="#D99B52" strokeWidth="1" />
+            <rect x="164" y="76" width="24" height="36" rx="3" fill="#A0522D" />
             <circle cx="182" cy="94" r="2" fill="#0B1120" />
-            {/* Trees */}
             <circle cx="88" cy="100" r="11" fill="#10B981" />
             <circle cx="264" cy="100" r="11" fill="#34D399" />
           </g>
         )}
 
-        {/* SCENE TYPE C: HIGH-RISE COMMERCIAL / SOVEREIGN TOWER (TIERS 4-6) */}
         {!isLand && tierId >= 4 && (
           <g>
-            {/* Left Mid-Rise */}
             <rect x="44" y="46" width="48" height="66" rx="4" fill="#1E293B" stroke="#334155" />
             <rect x="54" y="56" width="10" height="8" rx="1.5" fill="#38BDF8" />
-            <rect x="72" y="56" width="10" height="8" rx="1.5" fill="#FDE047" />
-            <rect x="54" y="72" width="10" height="8" rx="1.5" fill="#FDE047" />
+            <rect x="72" y="56" width="10" height="8" rx="1.5" fill="#D99B52" />
+            <rect x="54" y="72" width="10" height="8" rx="1.5" fill="#D99B52" />
             <rect x="72" y="72" width="10" height="8" rx="1.5" fill="#38BDF8" />
 
-            {/* Central Flagship Glass Tower */}
             <rect x="108" y="20" width="76" height="92" rx="6" fill="#0F172A" stroke={theme.accent} strokeWidth="1.8" />
             <rect x="134" y="12" width="24" height="8" rx="2" fill={theme.accent} />
             {[32, 48, 64, 80].map((wy, rIdx) => (
               <g key={rIdx}>
-                <rect x="120" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 0 ? "#FDE047" : "#38BDF8"} fillOpacity="0.85" />
+                <rect x="120" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 0 ? "#D99B52" : "#38BDF8"} fillOpacity="0.85" />
                 <rect x="139" y={wy} width="14" height="9" rx="1.5" fill="#38BDF8" fillOpacity="0.7" />
-                <rect x="158" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 1 ? "#FDE047" : "#34D399"} fillOpacity="0.85" />
+                <rect x="158" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 1 ? "#D99B52" : "#34D399"} fillOpacity="0.85" />
               </g>
             ))}
             <rect x="136" y="94" width="20" height="18" rx="2" fill={theme.accent} />
 
-            {/* Right Wing Complex */}
             <rect x="196" y="42" width="64" height="70" rx="5" fill="#1E293B" stroke="#475569" />
             <rect x="208" y="54" width="16" height="10" rx="2" fill="#34D399" fillOpacity="0.7" />
-            <rect x="232" y="54" width="16" height="10" rx="2" fill="#FDE047" fillOpacity="0.7" />
-            <rect x="208" y="72" width="16" height="10" rx="2" fill="#FDE047" fillOpacity="0.7" />
+            <rect x="232" y="54" width="16" height="10" rx="2" fill="#D99B52" fillOpacity="0.7" />
+            <rect x="208" y="72" width="16" height="10" rx="2" fill="#D99B52" fillOpacity="0.7" />
             <rect x="232" y="72" width="16" height="10" rx="2" fill="#38BDF8" fillOpacity="0.7" />
           </g>
         )}
 
-        {/* Ground Horizon */}
         <line x1="16" y1="112" x2="344" y2="112" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
 
-        {/* Top-Left Deal Blueprint Tag */}
         <g transform="translate(12, 10)">
           <rect x="0" y="0" width="106" height="20" rx="7" fill="#0B1120" fillOpacity="0.85" stroke={theme.accent} strokeOpacity="0.5" />
           <circle cx="11" cy="10" r="3.5" fill={theme.accent} />
@@ -1366,7 +1307,6 @@ function PropertySceneSVG({ deal, compact = false }) {
           </text>
         </g>
 
-        {/* Bottom-Right Yield / Stage Pill */}
         <g transform="translate(246, 98)">
           <rect x="0" y="0" width="102" height="22" rx="8" fill="#0B1120" fillOpacity="0.92" stroke="#34D399" strokeOpacity="0.55" />
           <text x="51" y="14" textAnchor="middle" fill="#34D399" fontSize="8.5" fontWeight="bold">
@@ -1378,9 +1318,8 @@ function PropertySceneSVG({ deal, compact = false }) {
   );
 }
 
-function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
+function DealStepVisualBanner({ step, passed = true }) {
   if (step === 2) {
-    // Card 2: Registry & Title Inspection Banner
     return (
       <div className="rounded-xl bg-[#0B1120] border border-sky-400/20 p-2.5 flex items-center gap-3">
         <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
@@ -1388,8 +1327,8 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
           <rect x="12" y="8" width="26" height="32" rx="4" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.4" />
           <line x1="17" y1="16" x2="32" y2="16" stroke="#94A3B8" strokeWidth="2" />
           <line x1="17" y1="22" x2="29" y2="22" stroke="#64748B" strokeWidth="1.8" />
-          <circle cx="42" cy="26" r="11" fill="#0B1120" stroke="#F97316" strokeWidth="2.5" />
-          <line x1="50" y1="34" x2="57" y2="41" stroke="#F97316" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="42" cy="26" r="11" fill="#0B1120" stroke="#8B4513" strokeWidth="2.5" />
+          <line x1="50" y1="34" x2="57" y2="41" stroke="#8B4513" strokeWidth="3.5" strokeLinecap="round" />
           <path d="M38 26l3 3 6-6" fill="none" stroke="#34D399" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
         <div className="min-w-0">
@@ -1405,18 +1344,17 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
   }
 
   if (step === 3) {
-    // Card 3: Escrow & Capital Allocation Visual
     return (
-      <div className="rounded-xl bg-[#0B1120] border border-amber-400/20 p-2.5 flex items-center gap-3">
+      <div className="rounded-xl bg-[#0B1120] border border-[#D4A373]/25 p-2.5 flex items-center gap-3">
         <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
           <rect width="64" height="48" rx="10" fill="#162238" />
-          <rect x="10" y="14" width="44" height="24" rx="6" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.5" />
+          <rect x="10" y="14" width="44" height="24" rx="6" fill="#1E293B" stroke="#A0522D" strokeWidth="1.5" />
           <circle cx="32" cy="26" r="7" fill="#0B1120" stroke="#34D399" strokeWidth="2" />
           <text x="32" y="29" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="bold">$</text>
-          <path d="M22 14v-3a10 10 0 0 1 20 0v3" fill="none" stroke="#FBBF24" strokeWidth="2" />
+          <path d="M22 14v-3a10 10 0 0 1 20 0v3" fill="none" stroke="#A0522D" strokeWidth="2" />
         </svg>
         <div className="min-w-0">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#D4A373]">
             Deal Structuring &amp; Escrow
           </p>
           <p className="text-[11px] text-slate-300 leading-snug">
@@ -1428,15 +1366,14 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
   }
 
   if (step === 4) {
-    // Card 4: Buyer Closing Table Visual
     return (
       <div className="rounded-xl bg-[#0B1120] border border-emerald-400/20 p-2.5 flex items-center gap-3">
         <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
           <rect width="64" height="48" rx="10" fill="#162238" />
           <circle cx="21" cy="18" r="6" fill="#38BDF8" />
           <path d="M11 36c1.5-8 18.5-8 20 0" fill="#0284C7" />
-          <circle cx="43" cy="18" r="6" fill="#FBBF24" />
-          <path d="M33 36c1.5-8 18.5-8 20 0" fill="#F97316" />
+          <circle cx="43" cy="18" r="6" fill="#A0522D" />
+          <path d="M33 36c1.5-8 18.5-8 20 0" fill="#8B4513" />
           <circle cx="32" cy="28" r="6" fill="#34D399" />
           <polyline points="29,28 31,30 35,26" fill="none" stroke="#0B1120" strokeWidth="2" strokeLinecap="round" />
         </svg>
@@ -1452,21 +1389,20 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
     );
   }
 
-  // Card 5: Settlement Celebration / Lesson Visual
   return (
     <svg viewBox="0 0 64 64" className="w-14 h-14 shrink-0">
-      <rect width="64" height="64" rx="16" fill={passed ? "#064E3B" : "#431407"} />
-      <circle cx="32" cy="32" r="22" fill={passed ? "#34D399" : "#F97316"} fillOpacity="0.2" />
+      <rect width="64" height="64" rx="16" fill={passed ? "#064E3B" : "#3E1F0D"} />
+      <circle cx="32" cy="32" r="22" fill={passed ? "#34D399" : "#8B4513"} fillOpacity="0.25" />
       {passed ? (
         <>
-          <path d="M22 20h20v10c0 6-4.5 10-10 10s-10-4-10-10V20z" fill="#FBBF24" />
-          <rect x="29" y="40" width="6" height="6" fill="#FBBF24" />
+          <path d="M22 20h20v10c0 6-4.5 10-10 10s-10-4-10-10V20z" fill="#A0522D" />
+          <rect x="29" y="40" width="6" height="6" fill="#A0522D" />
           <rect x="23" y="46" width="18" height="4" rx="2" fill="#34D399" />
           <polyline points="27,29 31,33 38,25" fill="none" stroke="#0B1120" strokeWidth="2.5" strokeLinecap="round" />
         </>
       ) : (
         <>
-          <polygon points="32,16 48,44 16,44" fill="#F97316" />
+          <polygon points="32,16 48,44 16,44" fill="#A0522D" />
           <line x1="32" y1="25" x2="32" y2="34" stroke="#0B1120" strokeWidth="3" strokeLinecap="round" />
           <circle cx="32" cy="39" r="2" fill="#0B1120" />
         </>
@@ -1488,7 +1424,6 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
       hat: false,
       glasses: false,
       crown: false,
-      pin: "R1",
     },
     2: {
       bgTop: "#164E63",
@@ -1501,20 +1436,18 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
       hat: false,
       glasses: true,
       crown: false,
-      pin: "R2",
     },
     3: {
-      bgTop: "#451A03",
+      bgTop: "#2E1A0F",
       bgBot: "#0F172A",
-      suit: "#D97706",
-      shirt: "#FEF3C7",
-      accent: "#FDE047",
+      suit: "#8B4513",
+      shirt: "#F5EBE0",
+      accent: "#D99B52",
       skin: "#D99B66",
       hair: "#0F172A",
       hat: true,
       glasses: false,
       crown: false,
-      pin: "R3",
     },
     4: {
       bgTop: "#1E293B",
@@ -1527,33 +1460,30 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
       hat: false,
       glasses: true,
       crown: false,
-      pin: "R4",
     },
     5: {
       bgTop: "#3B0764",
       bgBot: "#0F172A",
       suit: "#6D28D9",
       shirt: "#F8FAFC",
-      accent: "#F97316",
+      accent: "#D4A373",
       skin: "#D99B66",
       hair: "#0F172A",
       hat: false,
       glasses: true,
       crown: false,
-      pin: "R5",
     },
     6: {
-      bgTop: "#422006",
+      bgTop: "#2B180C",
       bgBot: "#090D16",
       suit: "#0F172A",
-      shirt: "#FEF08A",
-      accent: "#FBBF24",
+      shirt: "#E6CCB2",
+      accent: "#A0522D",
       skin: "#D99B66",
       hair: "#0F172A",
       hat: false,
       glasses: false,
       crown: true,
-      pin: "VIP",
     },
   };
   const p = palettes[tier] || palettes[1];
@@ -1564,7 +1494,7 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
       className={`mx-auto rounded-2xl overflow-hidden flex items-center justify-center border ${
         locked
           ? "border-white/10 opacity-55 grayscale"
-          : "border-amber-400/45 shadow-lg"
+          : "border-[#D4A373]/45 shadow-lg"
       }`}
     >
       <svg viewBox="0 0 100 100" className="w-full h-full">
@@ -1576,39 +1506,32 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
         </defs>
         <rect width="100" height="100" fill={`url(#avBg-${tier})`} />
 
-        {/* Architectural Skyline Silhouette Behind Avatar */}
         <rect x="8" y="42" width="14" height="58" rx="2" fill="#FFFFFF" fillOpacity="0.06" />
         <rect x="76" y="34" width="16" height="66" rx="2" fill="#FFFFFF" fillOpacity="0.08" />
         <circle cx="80" cy="20" r="12" fill={p.accent} fillOpacity="0.22" />
 
-        {/* Tailored Suit Shoulders & Lapels */}
         <path d="M16 98c4-24 64-24 68 0" fill={p.suit} />
         <polygon points="39,72 61,72 55,98 45,98" fill={p.shirt} />
         <polygon points="47,73 53,73 52,96 48,96" fill={p.accent} />
-        {/* Lapel Cuts */}
         <polyline points="39,72 46,86 45,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
         <polyline points="61,72 54,86 55,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
 
-        {/* Neck & Head */}
         <rect x="44" y="56" width="12" height="13" rx="5" fill={p.skin} />
         <circle cx="50" cy="43" r="16" fill={p.skin} />
 
-        {/* Headwear / Styled Hair */}
         {p.hat ? (
           <g>
-            <path d="M31 37c3-13 35-13 38 0H31z" fill="#FBBF24" />
-            <rect x="28" y="36" width="44" height="3.5" rx="1.5" fill="#F59E0B" />
+            <path d="M31 37c3-13 35-13 38 0H31z" fill="#A0522D" />
+            <rect x="28" y="36" width="44" height="3.5" rx="1.5" fill="#8B4513" />
           </g>
         ) : (
           <path d="M34 39c2-14 30-14 32 0-6-5-26-5-32 0z" fill={p.hair} />
         )}
 
-        {/* Tier 6 Sovereign Crown */}
         {p.crown && (
-          <path d="M37 24l6.5 4.5L50 21l6.5 7.5L63 24l-2 6.5H39L37 24z" fill="#FBBF24" />
+          <path d="M37 24l6.5 4.5L50 21l6.5 7.5L63 24l-2 6.5H39L37 24z" fill="#A0522D" />
         )}
 
-        {/* Eyes & Optional Executive Frames */}
         <circle cx="44" cy="43" r="1.8" fill="#0F172A" />
         <circle cx="56" cy="43" r="1.8" fill="#0F172A" />
         {p.glasses && (
@@ -1619,7 +1542,6 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
           </g>
         )}
 
-        {/* Confident Smile */}
         <path
           d="M45 50c3 3 7 3 10 0"
           fill="none"
@@ -1628,7 +1550,6 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
           strokeLinecap="round"
         />
 
-        {/* Tier Badge Pill */}
         <rect x="7" y="7" width="26" height="14" rx="5" fill="#0B1120" fillOpacity="0.9" stroke={p.accent} strokeOpacity="0.5" />
         <text
           x="20"
@@ -1646,7 +1567,7 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
 }
 
 // ============================================================================
-// 4. INTERACTIVE TERM HIGHLIGHTER & HEADER COMPONENTS
+// 4. INTERACTIVE TERM HIGHLIGHTER & CLEAN HEADER COMPONENTS
 // ============================================================================
 
 function Term({ word, onSelect, currentTier = 6 }) {
@@ -1661,7 +1582,7 @@ function Term({ word, onSelect, currentTier = 6 }) {
         e.stopPropagation();
         onSelect(entry);
       }}
-      className="inline font-bold text-[#FDE047] underline decoration-dotted decoration-[#F97316] underline-offset-2 hover:text-amber-200 transition"
+      className="inline font-bold text-[#D99B52] underline decoration-dotted decoration-[#A0522D] underline-offset-2 hover:text-[#E6CCB2] transition"
     >
       {word}
     </button>
@@ -1702,7 +1623,7 @@ function RichText({ text, onSelectTerm, currentTier = 6 }) {
                 e.stopPropagation();
                 onSelectTerm(match);
               }}
-              className="inline font-bold text-[#FDE047] underline decoration-dotted decoration-[#F97316] underline-offset-2 hover:text-amber-200 transition"
+              className="inline font-bold text-[#D99B52] underline decoration-dotted decoration-[#A0522D] underline-offset-2 hover:text-[#E6CCB2] transition"
             >
               {part}
             </button>
@@ -1715,8 +1636,6 @@ function RichText({ text, onSelectTerm, currentTier = 6 }) {
 }
 
 function AtmosphericHeader({
-  mode,
-  onToggleMode,
   onOpenDictionary,
   unlockedTermsCount,
   hasNewTerms,
@@ -1728,80 +1647,68 @@ function AtmosphericHeader({
 }) {
   return (
     <header
-      className={`relative overflow-hidden px-5 ${
+      className={`relative overflow-hidden px-4 border-b bg-gradient-to-b from-[#0B1120] to-[#0F172A] border-white/10 text-white ${
         compact ? "pt-4 pb-3" : "pt-5 pb-4"
-      } ${
-        mode === "day"
-          ? "bg-gradient-to-b from-[#1E3A5F] via-[#172B49] to-[#0F172A]"
-          : "bg-gradient-to-b from-[#0B1120] to-[#0F172A]"
       }`}
     >
-      {/* Subtle Architectural Skyline Backdrop */}
       <svg
         viewBox="0 0 400 84"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full opacity-20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full opacity-15"
       >
         <rect x="18" y="38" width="22" height="46" rx="2" fill="#38BDF8" />
-        <rect x="46" y="24" width="28" height="60" rx="2" fill="#F97316" />
+        <rect x="46" y="24" width="28" height="60" rx="2" fill="#8B4513" />
         <rect x="82" y="44" width="20" height="40" rx="2" fill="#34D399" />
-        <polygon points="116,52 136,36 156,52" fill="#FBBF24" />
+        <polygon points="116,52 136,36 156,52" fill="#A0522D" />
         <rect x="120" y="52" width="32" height="32" fill="#38BDF8" />
         <rect x="268" y="30" width="26" height="54" rx="2" fill="#38BDF8" />
-        <rect x="300" y="18" width="32" height="66" rx="2" fill="#F97316" />
+        <rect x="300" y="18" width="32" height="66" rx="2" fill="#8B4513" />
         <rect x="338" y="40" width="24" height="44" rx="2" fill="#34D399" />
       </svg>
 
-      <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F97316]/20 border border-[#F97316]/40 text-[#F97316]">
-            <Icon name="building" className="w-4 h-4" />
-          </span>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#F97316]">
-                Realo
+      <div className="relative z-10 space-y-2.5">
+        {/* Top Row: Brand Identity + Stage Pill + Dictionary Action */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#8B4513]/25 border border-[#A0522D]/45 text-[#D4A373]">
+              <Icon name="building" className="w-4 h-4" />
+            </span>
+            <span className="text-sm font-extrabold uppercase tracking-wider text-[#D4A373]">
+              Realo
+            </span>
+            {stageBadge && (
+              <span className="rounded-full bg-[#8B4513]/25 border border-[#A0522D]/35 px-2.5 py-0.5 text-[10px] font-bold text-[#E6CCB2] whitespace-nowrap">
+                {stageBadge}
               </span>
-              {stageBadge && (
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-bold text-slate-200">
-                  {stageBadge}
-                </span>
-              )}
-              <span className="text-[10px] text-slate-400">·</span>
-              <span className="text-xs font-bold text-white truncate">
-                {greeting}
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-300 truncate">{subtitle}</p>
+            )}
           </div>
-        </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onOpenDictionary}
-            className="relative flex items-center gap-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-amber-400/45 px-3 py-1.5 text-[11px] font-extrabold text-amber-200 shadow-md hover:bg-amber-400/25 active:scale-95 transition"
+            className="relative flex shrink-0 items-center gap-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#D4A373]/45 px-3 py-1.5 text-[11px] font-extrabold text-[#E6CCB2] shadow-md hover:bg-[#8B4513]/30 active:scale-95 transition"
           >
-            <Icon name="book" className="w-3.5 h-3.5 text-[#F97316]" />
-            <span>Dictionary · {unlockedTermsCount}</span>
+            <Icon name="book" className="w-3.5 h-3.5 text-[#D4A373]" />
+            <span>{`Dictionary · ${unlockedTermsCount}`}</span>
             {hasNewTerms && (
-              <span className="h-2 w-2 rounded-full bg-[#F97316] animate-ping" />
+              <span className="h-2 w-2 rounded-full bg-[#D4A373] animate-ping" />
             )}
           </button>
-
-          <button
-            type="button"
-            onClick={onToggleMode}
-            aria-label="Toggle atmosphere theme"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition"
-          >
-            <Icon name={mode === "day" ? "moon" : "sun"} className="w-4 h-4" />
-          </button>
         </div>
-      </div>
 
-      <div className="relative z-10">{children}</div>
+        {/* Second Row: Full-Width Uncluttered Title & Subtitle */}
+        <div className="min-w-0">
+          <h1 className="text-base font-extrabold tracking-tight text-white leading-snug break-words">
+            {greeting}
+          </h1>
+          <p className="text-xs text-slate-300 leading-snug mt-0.5 break-words">
+            {subtitle}
+          </p>
+        </div>
+
+        {children && <div className="pt-0.5">{children}</div>}
+      </div>
     </header>
   );
 }
@@ -1811,37 +1718,30 @@ function AtmosphericHeader({
 // ============================================================================
 
 export default function RealoSimulator() {
-  // App Entry Flow State: "onboarding" -> "auth" -> "game"
   const [screen, setScreen] = useState("onboarding");
-  const [onboardingStep, setOnboardingStep] = useState(0); // 0 | 1 | 2
+  const [onboardingStep, setOnboardingStep] = useState(0);
   const [swipeStartX, setSwipeStartX] = useState(null);
   const [swipeDeltaX, setSwipeDeltaX] = useState(0);
 
-  // Firebase Auth + Cloud Firestore Account State
-  const [authUser, setAuthUser] = useState(null); // null | { uid, name, email }
-  const [authMode, setAuthMode] = useState("signup"); // "signup" | "signin"
+  const [authUser, setAuthUser] = useState(null);
+  const [authMode, setAuthMode] = useState("signup");
   const [authFormName, setAuthFormName] = useState("");
   const [authFormEmail, setAuthFormEmail] = useState("");
   const [authFormPin, setAuthFormPin] = useState("");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Navigation & Theme
-  const [activeTab, setActiveTab] = useState("home"); // "home" | "deal" | "profile"
-  const [themeMode, setThemeMode] = useState("day");
+  const [activeTab, setActiveTab] = useState("home");
 
-  // Annual Pass Subscription & Multi-Currency Gateway State
   const [isAnnualMember, setIsAnnualMember] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState("NGN"); // "NGN" | "USD" | "GBP" | "EUR"
+  const [selectedCurrency, setSelectedCurrency] = useState("NGN");
   const [showAnnualGateway, setShowAnnualGateway] = useState(false);
   const [pendingNextStage, setPendingNextStage] = useState(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
-  // Unlimited Free Virtual Bank Teller Modal
   const [showBankTeller, setShowBankTeller] = useState(false);
 
-  // Career, Avatar & Wallet State ($2,500 calibrated Stage 1 starting balance)
-  const [startingPath, setStartingPath] = useState("hustler"); // "hustler" | "investor"
+  const [startingPath, setStartingPath] = useState("hustler");
   const [avatarName, setAvatarName] = useState("Alex Mercer");
   const [companyName, setCompanyName] = useState("Sunrise Homes Ltd");
   const [walletCash, setWalletCash] = useState(DEFAULT_STARTING_BALANCE);
@@ -1853,12 +1753,10 @@ export default function RealoSimulator() {
   const [passedStages, setPassedStages] = useState([]);
   const [companyValuation, setCompanyValuation] = useState(0);
 
-  // Portfolio & Hired Team
   const [portfolio, setPortfolio] = useState([]);
   const [hiredStaff, setHiredStaff] = useState([]);
   const [selectedGalleryTier, setSelectedGalleryTier] = useState(1);
 
-  // Modals & Dictionary State
   const [lowCashModal, setLowCashModal] = useState(null);
   const [activeTermPopup, setActiveTermPopup] = useState(null);
   const [showDictionaryDrawer, setShowDictionaryDrawer] = useState(false);
@@ -1868,40 +1766,34 @@ export default function RealoSimulator() {
   const [evolutionModal, setEvolutionModal] = useState(null);
   const [toast, setToast] = useState("");
 
-  // 5-Second Fade-In Dictionary Notification Banner
   const [dictNoticeMounted, setDictNoticeMounted] = useState(false);
   const [dictNoticeVisible, setDictNoticeVisible] = useState(false);
 
-  // 5-Card One-Card-Per-Screen Deal Room State (Cards 1 -> 2 -> 3 -> 4 -> 5)
   const [activeDeal, setActiveDeal] = useState(() => buildStage(1, "hustler"));
-  const [cardStep, setCardStep] = useState(1); // 1 | 2 | 3 | 4 | 5
+  const [cardStep, setCardStep] = useState(1);
   const [useBankLoan, setUseBankLoan] = useState(false);
   const [upfrontPaid, setUpfrontPaid] = useState(0);
   const [burnPaid, setBurnPaid] = useState(0);
   const [checkPaid, setCheckPaid] = useState(0);
 
-  // Card 2: 4-Option Due Diligence & Rival Heat
   const [rivalHeat, setRivalHeat] = useState(20);
   const [snatchedByRival, setSnatchedByRival] = useState(false);
   const [safetyAnswered, setSafetyAnswered] = useState(false);
-  const [auditLevel, setAuditLevel] = useState("none"); // "full" | "quick" | "escrow" | "none"
+  const [auditLevel, setAuditLevel] = useState("none");
   const [caughtTrap, setCaughtTrap] = useState(false);
   const [safetyFeedback, setSafetyFeedback] = useState("");
 
-  // Card 4: 3-Round Progressive Buyer Negotiation & Price Adjustment
   const [askingSliderPrice, setAskingSliderPrice] = useState(18000);
   const [liveTrust, setLiveTrust] = useState(40);
-  const [negotiationRound, setNegotiationRound] = useState(1); // 1 | 2 | 3
+  const [negotiationRound, setNegotiationRound] = useState(1);
   const [offerPrice, setOfferPrice] = useState(18000);
   const [customChatText, setCustomChatText] = useState("");
   const [buyerAgreed, setBuyerAgreed] = useState(false);
   const [buyerWalkedAway, setBuyerWalkedAway] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
 
-  // Card 5: Deal Settlement & Autopsy
   const [report, setReport] = useState(null);
 
-  // Sync game state to Cloud Firestore whenever a signed-in user progresses
   const persistCloudProgress = async (uid, overrides = {}) => {
     if (!uid) return;
     try {
@@ -2019,7 +1911,6 @@ export default function RealoSimulator() {
     return Math.round(((totalAssets - base) / base) * 100);
   }, [walletCash, totalCapitalInjected, portfolio]);
 
-  // Stage-Expanding Dictionary (5 new terms unlocked per tier)
   const unlockedDictionary = useMemo(() => {
     const maxTier = Math.max(currentTier, activeDeal.tierId || 1);
     return DICTIONARY_LIST.filter((d) => d.tier <= maxTier);
@@ -2096,7 +1987,6 @@ export default function RealoSimulator() {
     setShowDictionaryDrawer(true);
   }
 
-  // Onboarding Proceed, Replay & Touch/Mouse Swipe Handlers
   function handleOnboardingProceed() {
     if (onboardingStep < ONBOARDING_SLIDES.length - 1) {
       setOnboardingStep((s) => s + 1);
@@ -2239,7 +2129,6 @@ export default function RealoSimulator() {
     showToast("Signed out. Sign in anytime to continue.");
   }
 
-  // Free Path A & Path B Selection on Stage 1 (Zero Paywall on Path A/B)
   function handleSelectCareerPath(pathChoice) {
     setStartingPath(pathChoice);
     let nextCash = walletCash;
@@ -2275,7 +2164,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Wallet "+ Bank Money" Button Handler
   function handleWalletPlusClick() {
     if (isAnnualMember) {
       setShowBankTeller(true);
@@ -2285,7 +2173,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Simulated Paystack / Stripe Annual Pass Activation
   function handleConfirmAnnualPayment() {
     if (isProcessingPayment) return;
     setIsProcessingPayment(true);
@@ -2293,6 +2180,10 @@ export default function RealoSimulator() {
       setIsProcessingPayment(false);
       setIsAnnualMember(true);
       setShowAnnualGateway(false);
+
+      if (authUser?.uid) {
+        persistCloudProgress(authUser.uid, { hasAnnualPass: true });
+      }
 
       if (pendingNextStage && pendingNextStage >= 2) {
         const target = pendingNextStage;
@@ -2310,7 +2201,6 @@ export default function RealoSimulator() {
     }, 650);
   }
 
-  // Free Virtual Bank Deposit (Logs refill on ledger so Net Growth % remains fair)
   function handleFreeBankDeposit(amount) {
     const nextCash = walletCash + amount;
     const nextInjected = totalCapitalInjected + amount;
@@ -2389,7 +2279,6 @@ export default function RealoSimulator() {
     triggerDictionaryBanner();
   }
 
-  // Card 2: 4-Option Due Diligence Decision (Options A, B, C, D)
   const diligenceOptions = useMemo(() => {
     const baseCost = activeDeal.safetyCard.checkCost;
     const fullCost = Math.round(baseCost * 1.8);
@@ -2435,7 +2324,7 @@ export default function RealoSimulator() {
           10 - Math.round(surveyorDiscount / 2)
         )}% Rival Heat`,
         desc: "Locks the deal fast with an Escrow clawback clause—shields 70% of penalty risk.",
-        tone: "amber",
+        tone: "brown",
       },
       {
         id: "none",
@@ -2507,7 +2396,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Card 3 -> Card 4: Commit Capital & Enter 3-Round Buyer Trust Negotiation
   function handleCommitAllocationToNegotiation() {
     const upfront = activeDeal.isCommission
       ? 0
@@ -2575,7 +2463,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Tier 4+ Hold for Rental Income option
   function handleHoldForRentalIncome() {
     const closingCosts =
       activeDeal.stageNumber >= 6
@@ -2640,7 +2527,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Card 4: 3-Round Progressive Buyer Conversation
   const currentRoundPrompts = useMemo(() => {
     const hasVerifiedProof = auditLevel === "full" || auditLevel === "quick";
     if (negotiationRound === 1) {
@@ -2726,7 +2612,6 @@ export default function RealoSimulator() {
       ];
     }
 
-    // Round 3: Final Closing Terms
     return [
       {
         id: "r3_hold_firm",
@@ -2860,7 +2745,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Card 4 -> Card 5: Deal Settlement & Autopsy Summary
   function handleSettleDeal() {
     const grossIn = activeDeal.isCommission
       ? Math.round(offerPrice * activeDeal.commissionRate)
@@ -2943,7 +2827,6 @@ export default function RealoSimulator() {
     setCardStep(5);
   }
 
-  // Card 5 -> Seamless "Collect & Next Stage" Progression (Paywall triggers after Stage 1!)
   function handleCollectAndNextStage() {
     if (!report) return;
 
@@ -2983,7 +2866,6 @@ export default function RealoSimulator() {
         });
       }
 
-      // Paywall triggers when transitioning from Stage 1 to Stage 2 if not yet subscribed
       if (activeDeal.stageNumber === 1 && !isAnnualMember) {
         setPendingNextStage(2);
         setShowAnnualGateway(true);
@@ -3116,7 +2998,7 @@ export default function RealoSimulator() {
     if (label === "Looks Cheap")
       return "bg-[#34D399]/20 text-[#34D399] border-[#34D399]/30";
     if (label === "Way Too High")
-      return "bg-[#F97316]/20 text-[#F97316] border-[#F97316]/30";
+      return "bg-[#8B4513]/25 text-[#D4A373] border-[#A0522D]/40";
     return "bg-[#7DD3FC]/20 text-[#7DD3FC] border-[#7DD3FC]/30";
   };
 
@@ -3134,11 +3016,10 @@ export default function RealoSimulator() {
   }, [unlockedDictionary, dictSearch, dictTierFilter]);
 
   return (
-    <div className="h-[100dvh] w-full bg-[#0B1120] flex items-center justify-center overflow-hidden font-sans antialiased">
-      {/* Viewport-Locked Mobile-First Container so Bottom Navigation Stays Pinned */}
-      <div className="max-w-md w-full mx-auto h-[100dvh] md:h-[820px] md:max-h-[840px] bg-[#0F172A] text-white md:rounded-[36px] md:border md:border-white/10 shadow-2xl overflow-hidden flex flex-col relative">
+    <div className="h-[100dvh] w-full flex items-center justify-center overflow-hidden font-sans antialiased bg-[#0B1120] text-white">
+      <div className="max-w-md w-full mx-auto h-[100dvh] md:h-[820px] md:max-h-[840px] md:rounded-[36px] shadow-2xl overflow-hidden flex flex-col relative bg-[#0F172A] text-white md:border md:border-white/10">
         {/* ============================================================== */}
-        {/* SCREEN 1: 3-SLIDE SWIPEABLE STARTUP ONBOARDING                 */}
+        {/* SCREEN 1: 5-SLIDE SWIPEABLE STARTUP ONBOARDING                 */}
         {/* ============================================================== */}
         {screen === "onboarding" &&
           (() => {
@@ -3155,10 +3036,9 @@ export default function RealoSimulator() {
                 onMouseLeave={handleSwipeEnd}
                 className="absolute inset-0 z-50 flex flex-col justify-between bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-6 overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
               >
-                {/* Top Brand Bar & Slide Counter */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F97316]/15 border border-[#F97316]/35 text-[#F97316]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#8B4513]/25 border border-[#A0522D]/40 text-[#D4A373]">
                       <Icon name="building" className="w-4 h-4" />
                     </span>
                     <span className="text-sm font-extrabold tracking-tight text-white">
@@ -3177,7 +3057,6 @@ export default function RealoSimulator() {
                   </div>
                 </div>
 
-                {/* Touch / Mouse Horizontal Swipeable Carousel */}
                 <div className="my-auto overflow-hidden py-3">
                   <div
                     className="flex"
@@ -3203,7 +3082,7 @@ export default function RealoSimulator() {
                           </div>
 
                           <div className="space-y-2 px-1">
-                            <span className="inline-block rounded-full bg-[#F97316]/15 border border-[#F97316]/30 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                            <span className="inline-block rounded-full bg-[#8B4513]/20 border border-[#A0522D]/35 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#D4A373]">
                               {item.badge}
                             </span>
                             <h1 className="text-2xl font-extrabold tracking-tight text-white">
@@ -3217,7 +3096,7 @@ export default function RealoSimulator() {
                           <div
                             className={`rounded-2xl p-3.5 text-left border ${
                               last
-                                ? "bg-[#F97316]/10 border-[#F97316]/35"
+                                ? "bg-[#8B4513]/15 border-[#A0522D]/40"
                                 : "bg-white/[0.03] border-white/10"
                             }`}
                           >
@@ -3225,8 +3104,8 @@ export default function RealoSimulator() {
                               <span
                                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                                   last
-                                    ? "bg-[#F97316]/20 text-[#F97316]"
-                                    : "bg-amber-400/15 text-amber-300"
+                                    ? "bg-[#8B4513]/25 text-[#D4A373]"
+                                    : "bg-[#D4A373]/15 text-[#D4A373]"
                                 }`}
                               >
                                 <Icon
@@ -3250,9 +3129,7 @@ export default function RealoSimulator() {
                   </div>
                 </div>
 
-                {/* Bottom Swipe Direction Cue, Dots + Proceed & Replay Controls */}
                 <div className="space-y-3 pt-2 text-center">
-                  {/* Clear Directional Slide Cue */}
                   <div className="flex items-center justify-center gap-3">
                     {onboardingStep > 0 && (
                       <button
@@ -3263,7 +3140,7 @@ export default function RealoSimulator() {
                         }}
                         className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/15 px-3 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/10 active:scale-95 transition"
                       >
-                        <Icon name="chevronLeft" className="w-3.5 h-3.5 text-amber-300" />
+                        <Icon name="chevronLeft" className="w-3.5 h-3.5 text-[#D4A373]" />
                         <span>Slide</span>
                       </button>
                     )}
@@ -3280,7 +3157,7 @@ export default function RealoSimulator() {
                           aria-label={`Go to onboarding slide ${idx + 1}`}
                           className={`h-2 rounded-full transition-all ${
                             idx === onboardingStep
-                              ? "w-6 bg-[#F97316]"
+                              ? "w-6 bg-[#A0522D]"
                               : "w-2 bg-white/25 hover:bg-white/40"
                           }`}
                         />
@@ -3299,7 +3176,7 @@ export default function RealoSimulator() {
                         className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/15 px-3 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/10 active:scale-95 transition"
                       >
                         <span>Slide</span>
-                        <Icon name="chevronRight" className="w-3.5 h-3.5 text-amber-300" />
+                        <Icon name="chevronRight" className="w-3.5 h-3.5 text-[#D4A373]" />
                       </button>
                     )}
                   </div>
@@ -3311,7 +3188,7 @@ export default function RealoSimulator() {
                         e.stopPropagation();
                         handleOnboardingProceed();
                       }}
-                      className="bg-transparent border-0 shadow-none px-4 py-1.5 text-base font-semibold tracking-wide text-[#F97316] hover:text-amber-300 active:scale-95 transition"
+                      className="bg-transparent border-0 shadow-none px-4 py-1.5 text-base font-semibold tracking-wide text-[#D4A373] hover:text-[#E6CCB2] active:scale-95 transition"
                     >
                       {slide.cta}
                     </button>
@@ -3340,7 +3217,6 @@ export default function RealoSimulator() {
         {/* ============================================================== */}
         {screen === "auth" && (
           <div className="absolute inset-0 z-50 flex flex-col justify-between bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-6 overflow-y-auto">
-            {/* Top Bar: Back to Slides Link */}
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
@@ -3354,7 +3230,7 @@ export default function RealoSimulator() {
                 <span>Back to Slides</span>
               </button>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#D4A373]">
                 Realo
               </span>
             </div>
@@ -3362,7 +3238,6 @@ export default function RealoSimulator() {
             <div className="my-auto py-4 space-y-4">
               <AuthHeroIllustration mode={authMode} />
 
-              {/* Heading */}
               <div className="space-y-1">
                 <h1 className="text-2xl font-extrabold tracking-tight text-white">
                   {authMode === "signup"
@@ -3375,7 +3250,6 @@ export default function RealoSimulator() {
                 </p>
               </div>
 
-              {/* Two Clean Tabs: Sign Up vs Sign In */}
               <div className="grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.04] border border-white/10 p-1">
                 <button
                   type="button"
@@ -3385,7 +3259,7 @@ export default function RealoSimulator() {
                   }}
                   className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
                     authMode === "signup"
-                      ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120] shadow"
+                      ? "bg-gradient-to-r from-[#A0522D] to-[#6B3410] text-white shadow"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -3399,7 +3273,7 @@ export default function RealoSimulator() {
                   }}
                   className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
                     authMode === "signin"
-                      ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120] shadow"
+                      ? "bg-gradient-to-r from-[#A0522D] to-[#6B3410] text-white shadow"
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -3407,7 +3281,6 @@ export default function RealoSimulator() {
                 </button>
               </div>
 
-              {/* Credential Form */}
               <form onSubmit={handleAuthFormSubmit} className="space-y-3">
                 {authMode === "signup" && (
                   <div>
@@ -3419,7 +3292,7 @@ export default function RealoSimulator() {
                       value={authFormName}
                       onChange={(e) => setAuthFormName(e.target.value)}
                       placeholder="e.g. Alex Mercer"
-                      className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/50 focus:outline-none"
+                      className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
                     />
                   </div>
                 )}
@@ -3433,7 +3306,7 @@ export default function RealoSimulator() {
                     value={authFormEmail}
                     onChange={(e) => setAuthFormEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/50 focus:outline-none"
+                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
                   />
                 </div>
 
@@ -3446,12 +3319,12 @@ export default function RealoSimulator() {
                     value={authFormPin}
                     onChange={(e) => setAuthFormPin(e.target.value)}
                     placeholder="At least 6 characters"
-                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-amber-400/50 focus:outline-none"
+                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
                   />
                 </div>
 
                 {authError && (
-                  <p className="rounded-xl bg-[#F97316]/15 border border-[#F97316]/30 px-3 py-2 text-[11px] font-semibold text-[#F97316]">
+                  <p className="rounded-xl bg-[#8B4513]/20 border border-[#A0522D]/40 px-3 py-2 text-[11px] font-semibold text-[#E6CCB2]">
                     {authError}
                   </p>
                 )}
@@ -3459,7 +3332,7 @@ export default function RealoSimulator() {
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-xs font-extrabold text-white shadow-lg hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition"
+                  className="w-full rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3.5 text-xs font-extrabold text-white shadow-lg hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition"
                 >
                   {authLoading
                     ? "Connecting..."
@@ -3477,7 +3350,7 @@ export default function RealoSimulator() {
         {/* 5-SECOND FADE-IN DICTIONARY NOTIFICATION BANNER */}
         {screen === "game" && dictNoticeMounted && (
           <div
-            className={`absolute top-3 left-3 right-3 z-50 rounded-2xl bg-[#0B1120]/95 border border-[#F97316]/50 px-3.5 py-2.5 shadow-2xl transition-all duration-500 ${
+            className={`absolute top-3 left-3 right-3 z-50 rounded-2xl bg-[#0B1120]/95 border border-[#A0522D]/50 px-3.5 py-2.5 shadow-2xl transition-all duration-500 ${
               dictNoticeVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-2 pointer-events-none"
@@ -3486,10 +3359,10 @@ export default function RealoSimulator() {
             <div className="flex items-start gap-2.5">
               <Icon
                 name="book"
-                className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5"
+                className="w-4 h-4 text-[#D4A373] shrink-0 mt-0.5"
               />
               <p className="text-[11px] text-slate-100 leading-snug flex-1">
-                <strong className="text-[#F97316]">
+                <strong className="text-[#D4A373]">
                   Realo Dictionary ({unlockedDictionary.length}/30 Terms):
                 </strong>{" "}
                 Tap any glowing word or the top <strong>Dictionary</strong>{" "}
@@ -3518,17 +3391,13 @@ export default function RealoSimulator() {
         )}
 
         {/* Independently Scrolling Main Workspace Above Fixed Bottom Dock */}
-        <main className="flex-1 min-h-0 overflow-y-auto pb-24">
+        <main className="flex-1 min-h-0 overflow-y-auto pb-24 bg-[#0F172A] text-white">
           {/* ============================================================== */}
           {/* TAB 1: HOME — DUAL-PATH SELECTOR & 30-STAGE ROADMAP            */}
           {/* ============================================================== */}
           {activeTab === "home" && (
             <div className="flex flex-col">
               <AtmosphericHeader
-                mode={themeMode}
-                onToggleMode={() =>
-                  setThemeMode((m) => (m === "day" ? "night" : "day"))
-                }
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
@@ -3538,12 +3407,12 @@ export default function RealoSimulator() {
               >
                 <div className="bg-[#162238]/95 border border-white/10 text-white rounded-2xl p-4 shadow-lg">
                   <div className="flex items-center justify-between text-xs gap-1.5">
-                    <span className="flex items-center gap-1.5 font-bold text-amber-300">
-                      <Icon name="wallet" className="w-3.5 h-3.5 text-[#F97316]" />
+                    <span className="flex items-center gap-1.5 font-bold text-[#D4A373]">
+                      <Icon name="wallet" className="w-3.5 h-3.5 text-[#A0522D]" />
                       {bracketTier.toUpperCase()} BRACKET
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <span className="rounded-full bg-[#0B1120] border border-white/10 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+                      <span className="rounded-full bg-[#0B1120] border border-white/10 px-2.5 py-0.5 text-[10px] font-extrabold text-[#D4A373]">
                         {isAnnualMember ? "Annual ✓" : "Free Trial"}
                       </span>
                       <button
@@ -3551,7 +3420,7 @@ export default function RealoSimulator() {
                         onClick={handleSignOut}
                         aria-label="Sign Out"
                         title="Sign Out"
-                        className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-200 hover:bg-[#F97316] hover:text-white transition"
+                        className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-slate-200 hover:bg-[#8B4513] hover:text-white transition"
                       >
                         <Icon name="logout" className="w-3 h-3" />
                         <span>Sign Out</span>
@@ -3570,7 +3439,7 @@ export default function RealoSimulator() {
                           className={
                             netGrowthPct >= 0
                               ? "text-[#34D399]"
-                              : "text-[#F97316]"
+                              : "text-[#D4A373]"
                           }
                         >
                           {netGrowthPct >= 0 ? "+" : ""}
@@ -3585,7 +3454,7 @@ export default function RealoSimulator() {
                       className={`flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-md active:scale-95 transition ${
                         isAnnualMember
                           ? "bg-[#059669] hover:bg-[#047857]"
-                          : "bg-[#F97316] hover:bg-[#EA580C]"
+                          : "bg-[#8B4513] hover:bg-[#6B3410]"
                       }`}
                     >
                       <Icon name="plus" className="w-3.5 h-3.5" />
@@ -3596,7 +3465,6 @@ export default function RealoSimulator() {
               </AtmosphericHeader>
 
               <div className="space-y-5 px-5 pt-2">
-                {/* DUAL-PATH START SELECTOR (BOTH FREE ON STAGE 1 — NO PAYWALL) */}
                 {unlockedStage <= 5 && (
                   <section className="space-y-2.5">
                     <div className="flex items-center justify-between">
@@ -3616,18 +3484,18 @@ export default function RealoSimulator() {
                         onClick={() => handleSelectCareerPath("hustler")}
                         className={`rounded-2xl p-3.5 text-left transition relative border ${
                           startingPath === "hustler"
-                            ? "bg-[#1E293B] text-white border-[#F97316] shadow-md"
+                            ? "bg-[#1E293B] text-white border-[#8B4513] shadow-md"
                             : "bg-[#162238] text-slate-300 border-white/5 hover:bg-[#1E2E4A]"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#D4A373]">
                             Path A · Free
                           </span>
                           {startingPath === "hustler" && (
                             <Icon
                               name="check"
-                              className="w-3.5 h-3.5 text-[#F97316]"
+                              className="w-3.5 h-3.5 text-[#A0522D]"
                             />
                           )}
                         </div>
@@ -3645,7 +3513,7 @@ export default function RealoSimulator() {
                         onClick={() => handleSelectCareerPath("investor")}
                         className={`rounded-2xl p-3.5 text-left transition relative border ${
                           startingPath === "investor"
-                            ? "bg-[#1E293B] text-white border-[#F97316] shadow-md"
+                            ? "bg-[#1E293B] text-white border-[#8B4513] shadow-md"
                             : "bg-[#162238] text-slate-300 border-white/5 hover:bg-[#1E2E4A]"
                         }`}
                       >
@@ -3656,7 +3524,7 @@ export default function RealoSimulator() {
                           {startingPath === "investor" && (
                             <Icon
                               name="check"
-                              className="w-3.5 h-3.5 text-[#F97316]"
+                              className="w-3.5 h-3.5 text-[#A0522D]"
                             />
                           )}
                         </div>
@@ -3672,7 +3540,6 @@ export default function RealoSimulator() {
                   </section>
                 )}
 
-                {/* Current Stage Quick Launch Card */}
                 {(() => {
                   const currentDeal = buildStage(unlockedStage, startingPath);
                   const needsPass = unlockedStage >= 2 && !isAnnualMember;
@@ -3686,7 +3553,7 @@ export default function RealoSimulator() {
                             : currentTierObj.unlockTag}
                         </span>
                         <span className="text-[11px] text-slate-400">
-                          Stage {unlockedStage} / 30
+                          {`Stage ${unlockedStage} / 30`}
                         </span>
                       </div>
                       <h3 className="text-sm font-bold text-white">
@@ -3702,19 +3569,22 @@ export default function RealoSimulator() {
                       <button
                         type="button"
                         onClick={() => openStage(unlockedStage, startingPath)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition"
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition"
                       >
                         {needsPass ? (
                           <>
                             <Icon name="lock" className="w-3.5 h-3.5" />
-                            Unlock Annual Pass to Play Stage {unlockedStage}
+                            <span>{`Unlock Annual Pass to Play Stage ${unlockedStage}`}</span>
                           </>
                         ) : (
                           <>
-                            Play Stage {unlockedStage}
-                            {unlockedStage === 1 && !isAnnualMember
-                              ? " (Free Trial)"
-                              : ""}
+                            <span>
+                              {`Play Stage ${unlockedStage}${
+                                unlockedStage === 1 && !isAnnualMember
+                                  ? " (Free Trial)"
+                                  : ""
+                              }`}
+                            </span>
                             <Icon name="chevronRight" className="w-4 h-4" />
                           </>
                         )}
@@ -3723,7 +3593,6 @@ export default function RealoSimulator() {
                   );
                 })()}
 
-                {/* 6 PROGRESSIVE TIERS (30 STAGES) */}
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
                     <h2 className="text-sm font-bold text-white">
@@ -3758,7 +3627,7 @@ export default function RealoSimulator() {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                               {tier.range} · {tier.avatarTitle}
                             </span>
                             <h3 className="text-sm font-bold text-white mt-0.5">
@@ -3800,7 +3669,7 @@ export default function RealoSimulator() {
                                   onClick={() => openStage(num, startingPath)}
                                   className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs transition ${
                                     current && !locked
-                                      ? "bg-[#F97316] text-white shadow-md"
+                                      ? "bg-[#8B4513] text-white shadow-md"
                                       : passed
                                       ? "bg-[#0B1120] text-slate-200 hover:bg-[#101829]"
                                       : "bg-[#0B1120]/60 text-slate-400"
@@ -3812,7 +3681,7 @@ export default function RealoSimulator() {
                                         passed
                                           ? "bg-[#34D399]/20 text-[#34D399]"
                                           : current && !locked
-                                          ? "bg-white text-[#EA580C]"
+                                          ? "bg-white text-[#6B3410]"
                                           : "bg-white/5 text-slate-400"
                                       }`}
                                     >
@@ -3863,10 +3732,6 @@ export default function RealoSimulator() {
           {activeTab === "deal" && (
             <div className="flex flex-col">
               <AtmosphericHeader
-                mode={themeMode}
-                onToggleMode={() =>
-                  setThemeMode((m) => (m === "day" ? "night" : "day"))
-                }
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
@@ -3890,7 +3755,7 @@ export default function RealoSimulator() {
                     <div
                       key={step}
                       className={`h-1.5 flex-1 rounded-full transition-all ${
-                        step <= cardStep ? "bg-[#F97316]" : "bg-white/20"
+                        step <= cardStep ? "bg-[#A0522D]" : "bg-white/20"
                       }`}
                     />
                   ))}
@@ -3898,35 +3763,32 @@ export default function RealoSimulator() {
               </AtmosphericHeader>
 
               <div className="space-y-4 px-5 pt-2">
-                {/* 1-SENTENCE CO-PILOT MENTOR STRIP */}
-                <div className="rounded-2xl bg-[#0B1120]/90 border border-amber-400/25 px-3.5 py-2.5 flex items-start justify-between gap-2">
+                <div className="rounded-2xl bg-[#0B1120]/90 border border-[#D4A373]/25 px-3.5 py-2.5 flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5">
                     <Icon
                       name="sparkles"
-                      className="w-4 h-4 text-amber-300 shrink-0 mt-0.5"
+                      className="w-4 h-4 text-[#D4A373] shrink-0 mt-0.5"
                     />
                     <p className="text-[11px] text-slate-100 leading-snug">
-                      <strong className="text-amber-300">Co-Pilot Tip:</strong>{" "}
+                      <strong className="text-[#D4A373]">Co-Pilot Tip:</strong>{" "}
                       {coPilotTip}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={handleOpenDictionary}
-                    className="shrink-0 rounded-lg bg-[#162238] border border-amber-400/30 px-2.5 py-1 text-[10px] font-bold text-[#FDE047] hover:bg-[#1E2E4A]"
+                    className="shrink-0 rounded-lg bg-[#162238] border border-[#D4A373]/30 px-2.5 py-1 text-[10px] font-bold text-[#E6CCB2] hover:bg-[#1E2E4A]"
                   >
                     Terms
                   </button>
                 </div>
 
-                {/* ========================================================== */}
-                {/* CARD 1: DEAL BRIEF & MARKET SCAN                           */}
-                {/* ========================================================== */}
+                {/* CARD 1: DEAL BRIEF & MARKET SCAN */}
                 {cardStep === 1 && (
                   <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
                     <PropertySceneSVG deal={activeDeal} />
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                         {activeDeal.pathLabel}
                       </span>
                       <span
@@ -3942,7 +3804,7 @@ export default function RealoSimulator() {
                       <h2 className="text-base font-bold text-white">
                         {activeDeal.title}
                       </h2>
-                      <p className="text-[10px] font-semibold text-amber-300 mt-0.5">
+                      <p className="text-[10px] font-semibold text-[#D4A373] mt-0.5">
                         {activeDeal.regionTag}
                       </p>
                     </div>
@@ -3984,7 +3846,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={() => setCardStep(2)}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
                       Run Due Diligence
                       <Icon name="chevronRight" className="w-4 h-4" />
@@ -3992,16 +3854,14 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 2: HIGH-STAKES DUE DILIGENCE (OPTIONS A, B, C, D)     */}
-                {/* ========================================================== */}
+                {/* CARD 2: HIGH-STAKES DUE DILIGENCE */}
                 {cardStep === 2 && (
                   <>
                     {snatchedByRival ? (
-                      <div className="rounded-2xl bg-[#F97316]/15 border border-[#F97316]/30 p-5 text-center space-y-3">
+                      <div className="rounded-2xl bg-[#8B4513]/20 border border-[#A0522D]/40 p-5 text-center space-y-3">
                         <Icon
                           name="flame"
-                          className="mx-auto w-10 h-10 text-[#F97316]"
+                          className="mx-auto w-10 h-10 text-[#D4A373]"
                         />
                         <h3 className="text-base font-bold text-white">
                           A Rival Snatched the Deal!
@@ -4018,9 +3878,9 @@ export default function RealoSimulator() {
                         <button
                           type="button"
                           onClick={() => openStage(activeDeal.stageNumber)}
-                          className="w-full rounded-xl bg-[#F97316] py-3 text-xs font-bold text-white"
+                          className="w-full rounded-xl bg-[#8B4513] py-3 text-xs font-bold text-white"
                         >
-                          Replay Stage {activeDeal.stageNumber}
+                          {`Replay Stage ${activeDeal.stageNumber}`}
                         </button>
                       </div>
                     ) : (
@@ -4028,7 +3888,7 @@ export default function RealoSimulator() {
                         <DealStepVisualBanner step={2} />
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="flex items-center gap-1 font-bold text-[#F97316]">
+                            <span className="flex items-center gap-1 font-bold text-[#D4A373]">
                               <Icon name="flame" className="w-3.5 h-3.5" />
                               <Term
                                 word="Rival Heat"
@@ -4049,7 +3909,7 @@ export default function RealoSimulator() {
                               style={{
                                 width: `${rivalHeat}%`,
                                 backgroundColor:
-                                  rivalHeat >= 75 ? "#F97316" : "#FBBF24",
+                                  rivalHeat >= 75 ? "#8B4513" : "#A0522D",
                               }}
                             />
                           </div>
@@ -4072,15 +3932,15 @@ export default function RealoSimulator() {
                                 emerald:
                                   "bg-[#34D399]/10 border-[#34D399]/30 hover:bg-[#34D399]/20 text-white",
                                 sky: "bg-[#38BDF8]/10 border-[#38BDF8]/30 hover:bg-[#38BDF8]/20 text-white",
-                                amber:
-                                  "bg-amber-400/10 border-amber-400/30 hover:bg-amber-400/20 text-white",
-                                rose: "bg-[#F97316]/10 border-[#F97316]/30 hover:bg-[#F97316]/20 text-white",
+                                brown:
+                                  "bg-[#D4A373]/10 border-[#D4A373]/30 hover:bg-[#D4A373]/20 text-white",
+                                rose: "bg-[#8B4513]/15 border-[#A0522D]/35 hover:bg-[#8B4513]/25 text-white",
                               };
                               const badgeColors = {
                                 emerald: "text-[#34D399]",
                                 sky: "text-[#7DD3FC]",
-                                amber: "text-amber-300",
-                                rose: "text-[#F97316]",
+                                brown: "text-[#D4A373]",
+                                rose: "text-[#E6CCB2]",
                               };
                               return (
                                 <button
@@ -4116,7 +3976,7 @@ export default function RealoSimulator() {
                               className={`rounded-xl p-3.5 text-xs leading-relaxed ${
                                 caughtTrap
                                   ? "bg-[#34D399]/15 text-[#34D399]"
-                                  : "bg-[#F97316]/15 text-[#F97316]"
+                                  : "bg-[#8B4513]/20 text-[#E6CCB2]"
                               }`}
                             >
                               {safetyFeedback}
@@ -4125,7 +3985,7 @@ export default function RealoSimulator() {
                             <button
                               type="button"
                               onClick={() => setCardStep(3)}
-                              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
+                              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                             >
                               Capital &amp; Structure Allocation
                               <Icon name="chevronRight" className="w-4 h-4" />
@@ -4137,14 +3997,12 @@ export default function RealoSimulator() {
                   </>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 3: CAPITAL & STRUCTURE ALLOCATION                     */}
-                {/* ========================================================== */}
+                {/* CARD 3: CAPITAL & STRUCTURE ALLOCATION */}
                 {cardStep === 3 && (
                   <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
                     <DealStepVisualBanner step={3} />
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                         {activeDeal.isCommission
                           ? "Path A · Agency / Wholesaling Structure"
                           : "Path B · Direct Capital Allocation"}
@@ -4180,7 +4038,7 @@ export default function RealoSimulator() {
                         <span className="text-slate-400">
                           Monthly Operating Burn (Transport &amp; Filings)
                         </span>
-                        <span className="font-bold text-[#F97316]">
+                        <span className="font-bold text-[#D4A373]">
                           -${activeDeal.monthlyBurn.toLocaleString()}
                         </span>
                       </div>
@@ -4201,7 +4059,6 @@ export default function RealoSimulator() {
                       </div>
                     </div>
 
-                    {/* Bank Loan Option Unlocks at Tier 3 (Stage 11+) */}
                     {!activeDeal.isCommission &&
                       activeDeal.stageNumber >= 11 && (
                         <div className="grid grid-cols-2 gap-2">
@@ -4210,7 +4067,7 @@ export default function RealoSimulator() {
                             onClick={() => setUseBankLoan(false)}
                             className={`rounded-xl p-3 text-left text-xs transition ${
                               !useBankLoan
-                                ? "bg-[#F97316] text-white"
+                                ? "bg-[#8B4513] text-white"
                                 : "bg-[#0B1120] text-slate-400"
                             }`}
                           >
@@ -4224,7 +4081,7 @@ export default function RealoSimulator() {
                             onClick={() => setUseBankLoan(true)}
                             className={`rounded-xl p-3 text-left text-xs transition ${
                               useBankLoan
-                                ? "bg-[#F97316] text-white"
+                                ? "bg-[#8B4513] text-white"
                                 : "bg-[#0B1120] text-slate-400"
                             }`}
                           >
@@ -4249,7 +4106,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleCommitAllocationToNegotiation}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
                       Commit &amp; Enter Buyer Negotiation
                       <Icon name="chevronRight" className="w-4 h-4" />
@@ -4257,12 +4114,9 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 4: 3-ROUND PROGRESSIVE BUYER TRUST NEGOTIATION        */}
-                {/* ========================================================== */}
+                {/* CARD 4: 3-ROUND PROGRESSIVE BUYER TRUST NEGOTIATION */}
                 {cardStep === 4 && (
                   <div className="space-y-3">
-                    {/* Optional Tier 4+ Rental Hold Banner */}
                     {!activeDeal.isCommission &&
                       activeDeal.stageNumber >= 16 &&
                       negotiationRound === 1 &&
@@ -4294,7 +4148,6 @@ export default function RealoSimulator() {
 
                     <DealStepVisualBanner step={4} />
 
-                    {/* Target Price & Live Buyer Trust Bar */}
                     <div className="rounded-2xl bg-[#162238] border border-white/10 p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-white">
@@ -4323,8 +4176,8 @@ export default function RealoSimulator() {
                                 liveTrust >= 68
                                   ? "#34D399"
                                   : liveTrust >= 55
-                                  ? "#FBBF24"
-                                  : "#F97316",
+                                  ? "#A0522D"
+                                  : "#8B4513",
                             }}
                           />
                         </div>
@@ -4339,7 +4192,6 @@ export default function RealoSimulator() {
                         </div>
                       </div>
 
-                      {/* Adjustable Offer / Commission Strategy Slider in Round 1 */}
                       {negotiationRound === 1 &&
                         !buyerAgreed &&
                         !buyerWalkedAway && (
@@ -4370,26 +4222,25 @@ export default function RealoSimulator() {
                               onChange={(e) =>
                                 handleUpdateSliderPrice(Number(e.target.value))
                               }
-                              className="w-full accent-[#F97316]"
+                              className="w-full accent-[#A0522D]"
                             />
                           </div>
                         )}
                     </div>
 
-                    {/* 3-Round Objection Chat Feed */}
                     <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                       {chatHistory.map((msg, idx) => (
                         <div
                           key={idx}
                           className={`rounded-2xl p-3 text-xs leading-relaxed ${
                             msg.role === "user"
-                              ? "ml-6 bg-[#F97316] text-white"
+                              ? "ml-6 bg-[#8B4513] text-white"
                               : "mr-6 bg-[#162238] text-slate-100 border border-white/10"
                           }`}
                         >
                           <p>{msg.text}</p>
                           {msg.badge && (
-                            <p className="mt-1 text-[10px] font-semibold text-amber-300">
+                            <p className="mt-1 text-[10px] font-semibold text-[#E6CCB2]">
                               {msg.badge}
                             </p>
                           )}
@@ -4410,10 +4261,9 @@ export default function RealoSimulator() {
                       <button
                         type="button"
                         onClick={() => openStage(activeDeal.stageNumber)}
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F97316] py-3.5 text-sm font-extrabold text-white shadow-lg"
+                        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#8B4513] py-3.5 text-sm font-extrabold text-white shadow-lg"
                       >
-                        Buyer Walked Away · Replay Stage{" "}
-                        {activeDeal.stageNumber}
+                        {`Buyer Walked Away · Replay Stage ${activeDeal.stageNumber}`}
                       </button>
                     ) : (
                       <div className="space-y-2">
@@ -4440,12 +4290,12 @@ export default function RealoSimulator() {
                             value={customChatText}
                             onChange={(e) => setCustomChatText(e.target.value)}
                             placeholder={`Round ${negotiationRound}: Write a convincing reply...`}
-                            className="flex-1 rounded-xl bg-[#0B1120] border border-white/10 px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-400/40 focus:outline-none"
+                            className="flex-1 rounded-xl bg-[#0B1120] border border-white/10 px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-[#D4A373]/45 focus:outline-none"
                           />
                           <button
                             type="submit"
                             aria-label="Send reply"
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F97316] text-white"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#8B4513] text-white"
                           >
                             <Icon name="send" className="w-4 h-4" />
                           </button>
@@ -4455,16 +4305,14 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 5: DEAL SETTLEMENT & AUTOPSY                          */}
-                {/* ========================================================== */}
+                {/* CARD 5: DEAL SETTLEMENT & AUTOPSY */}
                 {cardStep === 5 && report && (
                   <div className="space-y-4">
                     <div
                       className={`flex items-center justify-between rounded-2xl p-4 border ${
                         report.passed
                           ? "bg-[#162238] border-[#34D399]/30"
-                          : "bg-[#F97316]/15 border-[#F97316]/30"
+                          : "bg-[#8B4513]/20 border-[#A0522D]/40"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -4479,7 +4327,7 @@ export default function RealoSimulator() {
                             className={`text-xl font-extrabold ${
                               report.netProfit >= 0
                                 ? "text-[#34D399]"
-                                : "text-[#F97316]"
+                                : "text-[#D4A373]"
                             }`}
                           >
                             {report.netProfit >= 0 ? "+" : "-"}$
@@ -4520,13 +4368,13 @@ export default function RealoSimulator() {
                         {
                           label: "Monthly Operating Burn",
                           val: report.burnPaid,
-                          color: "#F97316",
+                          color: "#8B4513",
                           sign: "-",
                         },
                         {
                           label: "Due Diligence Fee",
                           val: report.checkPaid,
-                          color: "#FBBF24",
+                          color: "#A0522D",
                           sign: "-",
                         },
                         {
@@ -4583,7 +4431,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleCollectAndNextStage}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
                       {report.passed
                         ? activeDeal.stageNumber === 1 && !isAnnualMember
@@ -4607,10 +4455,6 @@ export default function RealoSimulator() {
           {activeTab === "profile" && (
             <div className="flex flex-col">
               <AtmosphericHeader
-                mode={themeMode}
-                onToggleMode={() =>
-                  setThemeMode((m) => (m === "day" ? "night" : "day"))
-                }
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
@@ -4621,7 +4465,6 @@ export default function RealoSimulator() {
               />
 
               <div className="space-y-4 px-5 pt-2">
-                {/* Current Evolving Avatar Hero Card */}
                 <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
                   <div className="flex items-center gap-3.5">
                     <EvolvingAvatarSVG tier={currentTier} size={92} />
@@ -4630,7 +4473,7 @@ export default function RealoSimulator() {
                         <span className="inline-block rounded-full bg-[#34D399]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#34D399]">
                           {currentTierObj.avatarTitle}
                         </span>
-                        <span className="rounded-md bg-[#0B1120] px-2 py-0.5 text-[10px] font-extrabold text-amber-300">
+                        <span className="rounded-md bg-[#0B1120] px-2 py-0.5 text-[10px] font-extrabold text-[#D4A373]">
                           {isAnnualMember ? "ANNUAL PASS" : "STAGE 1 FREE"}
                         </span>
                       </div>
@@ -4652,10 +4495,9 @@ export default function RealoSimulator() {
                     </div>
                   </div>
 
-                  {/* Account Status & Sign Out */}
                   <div className="rounded-xl bg-[#0B1120]/90 border border-white/10 p-3 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                         Realo Account · {bracketTier} Bracket
                       </p>
                       <p className="text-[11px] text-slate-300 truncate mt-0.5">
@@ -4665,14 +4507,13 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#F97316]/15 border border-[#F97316]/35 px-3 py-1.5 text-[10px] font-extrabold text-[#F97316] hover:bg-[#F97316] hover:text-white transition"
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#8B4513]/20 border border-[#A0522D]/40 px-3 py-1.5 text-[10px] font-extrabold text-[#E6CCB2] hover:bg-[#8B4513] hover:text-white transition"
                     >
                       <Icon name="logout" className="w-3.5 h-3.5" />
                       <span>Sign Out</span>
                     </button>
                   </div>
 
-                  {/* Evolution Progress Bar */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-bold text-white">
@@ -4684,7 +4525,7 @@ export default function RealoSimulator() {
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#0B1120]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#F97316] to-[#34D399] transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[#8B4513] to-[#34D399] transition-all duration-500"
                         style={{ width: `${evolutionProgress.pct}%` }}
                       />
                     </div>
@@ -4693,7 +4534,6 @@ export default function RealoSimulator() {
                     </p>
                   </div>
 
-                  {/* Key Career Stats */}
                   <div className="grid grid-cols-3 gap-2 text-center pt-1">
                     <div className="rounded-xl bg-[#0B1120] p-2.5">
                       <p className="text-[10px] text-slate-400">Net Growth</p>
@@ -4701,7 +4541,7 @@ export default function RealoSimulator() {
                         className={`text-xs font-extrabold ${
                           netGrowthPct >= 0
                             ? "text-[#34D399]"
-                            : "text-[#F97316]"
+                            : "text-[#D4A373]"
                         }`}
                       >
                         {netGrowthPct >= 0 ? "+" : ""}
@@ -4710,20 +4550,19 @@ export default function RealoSimulator() {
                     </div>
                     <div className="rounded-xl bg-[#0B1120] p-2.5">
                       <p className="text-[10px] text-slate-400">Bracket</p>
-                      <p className="text-xs font-extrabold text-amber-300">
+                      <p className="text-xs font-extrabold text-[#D4A373]">
                         {bracketTier}
                       </p>
                     </div>
                     <div className="rounded-xl bg-[#0B1120] p-2.5">
                       <p className="text-[10px] text-slate-400">Terms Learned</p>
-                      <p className="text-xs font-extrabold text-[#FDE047]">
+                      <p className="text-xs font-extrabold text-[#D99B52]">
                         {unlockedDictionary.length}/{DICTIONARY_LIST.length}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* FUTURE VERSIONS OF YOU — 2-COLUMN AVATAR EVOLUTION GRID */}
                 <section className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
@@ -4734,8 +4573,8 @@ export default function RealoSimulator() {
                         Tap any tier to preview who you can become
                       </p>
                     </div>
-                    <span className="text-[10px] font-bold text-[#F97316]">
-                      Tier {currentTier}/6
+                    <span className="text-[10px] font-bold text-[#D4A373]">
+                      {`Tier ${currentTier}/6`}
                     </span>
                   </div>
 
@@ -4750,7 +4589,7 @@ export default function RealoSimulator() {
                           onClick={() => setSelectedGalleryTier(t.id)}
                           className={`w-full rounded-2xl p-3 text-center transition border ${
                             selected
-                              ? "bg-[#0B1120] border-[#F97316] shadow-md"
+                              ? "bg-[#0B1120] border-[#8B4513] shadow-md"
                               : "bg-[#0B1120]/60 border-white/5 hover:bg-[#0B1120]"
                           }`}
                         >
@@ -4783,13 +4622,13 @@ export default function RealoSimulator() {
                           </span>
                           <span
                             className={`text-[10px] font-bold ${
-                              isUnlocked ? "text-[#34D399]" : "text-[#F97316]"
+                              isUnlocked ? "text-[#34D399]" : "text-[#D4A373]"
                             }`}
                           >
                             {isUnlocked ? "Unlocked ✓" : "Future Goal"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-amber-300 font-semibold">
+                        <p className="text-[11px] text-[#D4A373] font-semibold">
                           {previewObj.unlockTag}
                         </p>
                         <p className="text-[11px] text-slate-300 leading-relaxed">
@@ -4800,13 +4639,12 @@ export default function RealoSimulator() {
                   })()}
                 </section>
 
-                {/* Tier 5+ Hiring Help */}
                 <section className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-white">
                       Your Support Team
                     </h3>
-                    <span className="text-[10px] font-bold text-[#F97316]">
+                    <span className="text-[10px] font-bold text-[#D4A373]">
                       {unlockedStage >= 21 ? "Unlocked ✓" : "Unlocks Stage 21"}
                     </span>
                   </div>
@@ -4837,7 +4675,7 @@ export default function RealoSimulator() {
                             className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold ${
                               hired
                                 ? "bg-[#34D399]/20 text-[#34D399]"
-                                : "bg-[#F97316] text-white"
+                                : "bg-[#8B4513] text-white"
                             }`}
                           >
                             {hired
@@ -4850,7 +4688,6 @@ export default function RealoSimulator() {
                   </div>
                 </section>
 
-                {/* Tier 6+ Real Estate Company, Demo Jump & Replay Onboarding */}
                 <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3">
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold uppercase text-slate-400">
@@ -4878,7 +4715,7 @@ export default function RealoSimulator() {
                     <button
                       type="button"
                       onClick={handleDemoJumpTier}
-                      className="rounded-xl bg-[#0B1120] px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:text-white"
+                      className="rounded-xl bg-[#0B1120] px-3 py-1.5 text-[11px] font-bold text-[#D4A373] hover:text-white"
                     >
                       Demo Jump: Next Tier
                     </button>
@@ -4898,19 +4735,19 @@ export default function RealoSimulator() {
         </main>
 
         {/* ============================================================== */}
-        {/* SLEEK OBSIDIAN & AMBER GLASSMORPHIC ANNUAL PASS PAYWALL MODAL  */}
+        {/* SLEEK OBSIDIAN & BROWN GLASSMORPHIC ANNUAL PASS PAYWALL MODAL  */}
         {/* ============================================================== */}
         {showAnnualGateway && (
           <div className="absolute inset-0 z-50 flex items-end justify-center bg-[#060911]/85 backdrop-blur-md">
-            <div className="relative w-full max-w-md max-h-[92%] overflow-y-auto rounded-t-[36px] bg-[#0B1120]/95 backdrop-blur-2xl border-t border-amber-400/30 p-6 shadow-[0_-20px_60px_rgba(0,0,0,0.8)] space-y-5">
+            <div className="relative w-full max-w-md max-h-[92%] overflow-y-auto rounded-t-[36px] bg-[#0B1120]/95 backdrop-blur-2xl border-t border-[#D4A373]/30 p-6 shadow-[0_-20px_60px_rgba(0,0,0,0.8)] space-y-5">
               <div
-                className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-32 w-64 rounded-full bg-amber-400/15 blur-3xl"
+                className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 h-32 w-64 rounded-full bg-[#8B4513]/20 blur-3xl"
                 aria-hidden="true"
               />
 
               <div className="relative flex items-start justify-between gap-3">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase text-amber-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B4513]/25 border border-[#A0522D]/35 px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase text-[#D4A373]">
                     <Icon name="crown" className="w-3 h-3" />
                     All-Access Membership
                   </span>
@@ -4932,10 +4769,9 @@ export default function RealoSimulator() {
                 </button>
               </div>
 
-              {/* Account Link Strip Inside Checkout */}
               <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#8B4513]/25 text-[#D4A373]">
                     <Icon name="user" className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -4954,7 +4790,6 @@ export default function RealoSimulator() {
                 </span>
               </div>
 
-              {/* Multi-Currency Selector */}
               <div className="space-y-2">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                   Billing Currency
@@ -4969,7 +4804,7 @@ export default function RealoSimulator() {
                         onClick={() => setSelectedCurrency(plan.code)}
                         className={`rounded-xl py-2 text-xs font-extrabold transition-all ${
                           active
-                            ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120] shadow-md"
+                            ? "bg-gradient-to-r from-[#A0522D] to-[#6B3410] text-white shadow-md"
                             : "text-slate-400 hover:text-white"
                         }`}
                       >
@@ -4980,7 +4815,6 @@ export default function RealoSimulator() {
                 </div>
               </div>
 
-              {/* Glass Price & Value Checklist Card */}
               <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-5 space-y-4">
                 <div className="flex items-baseline justify-between">
                   <div>
@@ -4995,7 +4829,7 @@ export default function RealoSimulator() {
                       {activePlan.monthlyEqv} · Single annual payment
                     </p>
                   </div>
-                  <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[10px] font-bold text-amber-300">
+                  <span className="rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[10px] font-bold text-[#D4A373]">
                     {activePlan.gateway}
                   </span>
                 </div>
@@ -5035,7 +4869,7 @@ export default function RealoSimulator() {
                   type="button"
                   disabled={isProcessingPayment}
                   onClick={handleConfirmAnnualPayment}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-[#F59E0B] to-[#F97316] py-4 text-sm font-extrabold text-[#0B1120] shadow-[0_10px_30px_rgba(249,115,22,0.35)] hover:brightness-105 active:scale-[0.99] disabled:opacity-60 transition"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#A0522D] via-[#8B4513] to-[#6B3410] py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(139,69,19,0.45)] hover:brightness-110 active:scale-[0.99] disabled:opacity-60 transition"
                 >
                   <Icon name="card" className="w-4 h-4" />
                   {isProcessingPayment
@@ -5111,7 +4945,7 @@ export default function RealoSimulator() {
         {/* ============================================================== */}
         {lowCashModal && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-[#060911]/85 p-5 backdrop-blur-md">
-            <div className="w-full max-w-sm rounded-3xl bg-[#0B1120]/95 border border-amber-400/30 p-5 space-y-4 shadow-2xl">
+            <div className="w-full max-w-sm rounded-3xl bg-[#0B1120]/95 border border-[#D4A373]/30 p-5 space-y-4 shadow-2xl">
               <div className="flex items-start justify-between">
                 <h3 className="text-base font-extrabold text-white">
                   Need More Wallet Cash
@@ -5127,7 +4961,7 @@ export default function RealoSimulator() {
 
               <p className="text-xs text-slate-200 leading-relaxed">
                 You need{" "}
-                <strong className="text-amber-300">
+                <strong className="text-[#D4A373]">
                   ${lowCashModal.needed.toLocaleString()}
                 </strong>{" "}
                 for <strong>{lowCashModal.reason}</strong>, and your wallet has{" "}
@@ -5145,7 +4979,7 @@ export default function RealoSimulator() {
                       setShowAnnualGateway(true);
                     }
                   }}
-                  className="w-full rounded-xl bg-gradient-to-r from-amber-400 to-[#F97316] py-3 text-xs font-extrabold text-[#0B1120]"
+                  className="w-full rounded-xl bg-gradient-to-r from-[#A0522D] to-[#6B3410] py-3 text-xs font-extrabold text-white"
                 >
                   {isAnnualMember
                     ? "Open Free Virtual Bank Teller"
@@ -5170,7 +5004,7 @@ export default function RealoSimulator() {
           <div className="absolute bottom-20 left-4 right-4 z-40 rounded-3xl bg-[#0B1120]/95 backdrop-blur-xl border border-white/15 p-4 shadow-2xl space-y-2.5 transition-all">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#8B4513]/25 text-[#D4A373]">
                   <Icon name="book" className="w-3.5 h-3.5" />
                 </span>
                 <div>
@@ -5178,7 +5012,7 @@ export default function RealoSimulator() {
                     {activeTermPopup.term}
                   </h4>
                   <span className="text-[10px] font-semibold text-slate-400">
-                    Stage Unlocked · Tier {activeTermPopup.tier}
+                    {`Stage Unlocked · Tier ${activeTermPopup.tier}`}
                   </span>
                 </div>
               </div>
@@ -5199,10 +5033,10 @@ export default function RealoSimulator() {
                 {activeTermPopup.meaning}
               </p>
             </div>
-            <p className="text-[11px] text-amber-200">
+            <p className="text-[11px] text-[#E6CCB2]">
               <strong>Example:</strong> {activeTermPopup.example}
             </p>
-            <div className="rounded-2xl bg-[#F97316]/15 border border-[#F97316]/25 px-3 py-2 text-[11px] text-amber-100">
+            <div className="rounded-2xl bg-[#8B4513]/20 border border-[#A0522D]/30 px-3 py-2 text-[11px] text-[#E6CCB2]">
               <strong>Real-World Warning:</strong> {activeTermPopup.tip}
             </div>
           </div>
@@ -5216,7 +5050,7 @@ export default function RealoSimulator() {
             <div className="w-full max-w-md h-[86%] flex flex-col rounded-t-[36px] bg-[#0B1120]/95 backdrop-blur-2xl border-t border-white/15 p-5 shadow-2xl">
               <div className="flex items-center justify-between mb-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-400/15 border border-amber-400/25 text-amber-300">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#8B4513]/25 border border-[#A0522D]/35 text-[#D4A373]">
                     <Icon name="book" className="w-4 h-4" />
                   </span>
                   <div>
@@ -5250,7 +5084,7 @@ export default function RealoSimulator() {
                       onClick={() => setDictTierFilter(String(t))}
                       className={`shrink-0 rounded-full px-3 py-1 text-[10px] font-extrabold transition ${
                         active
-                          ? "bg-gradient-to-r from-amber-400 to-[#F97316] text-[#0B1120]"
+                          ? "bg-gradient-to-r from-[#A0522D] to-[#6B3410] text-white"
                           : locked
                           ? "bg-white/[0.03] text-slate-600 cursor-not-allowed"
                           : "bg-white/[0.06] text-slate-300 hover:bg-white/10 hover:text-white"
@@ -5276,7 +5110,7 @@ export default function RealoSimulator() {
                   value={dictSearch}
                   onChange={(e) => setDictSearch(e.target.value)}
                   placeholder="Search terms (Rival Heat, Asking Price, C-of-O / Title)..."
-                  className="w-full rounded-2xl bg-white/[0.05] border border-white/10 pl-10 pr-3.5 py-2.5 text-xs text-white placeholder:text-slate-400 focus:border-amber-400/40 focus:outline-none"
+                  className="w-full rounded-2xl bg-white/[0.05] border border-white/10 pl-10 pr-3.5 py-2.5 text-xs text-white placeholder:text-slate-400 focus:border-[#D4A373]/45 focus:outline-none"
                 />
               </div>
 
@@ -5290,8 +5124,8 @@ export default function RealoSimulator() {
                       <p className="text-sm font-extrabold text-white">
                         {item.term}
                       </p>
-                      <span className="rounded-full bg-amber-400/15 border border-amber-400/25 px-2.5 py-0.5 text-[9px] font-bold text-amber-300">
-                        Stage Unlocked · Tier {item.tier}
+                      <span className="rounded-full bg-[#8B4513]/25 border border-[#A0522D]/35 px-2.5 py-0.5 text-[9px] font-bold text-[#E6CCB2]">
+                        {`Stage Unlocked · Tier ${item.tier}`}
                       </span>
                     </div>
                     <div>
@@ -5302,10 +5136,10 @@ export default function RealoSimulator() {
                         {item.meaning}
                       </p>
                     </div>
-                    <p className="text-[11px] text-amber-200">
+                    <p className="text-[11px] text-[#E6CCB2]">
                       <strong>Example:</strong> {item.example}
                     </p>
-                    <div className="rounded-xl bg-[#F97316]/15 border border-[#F97316]/20 px-3 py-2 text-[11px] text-amber-100">
+                    <div className="rounded-xl bg-[#8B4513]/20 border border-[#A0522D]/25 px-3 py-2 text-[11px] text-[#E6CCB2]">
                       <strong>Real-World Warning:</strong> {item.tip}
                     </div>
                   </div>
@@ -5323,7 +5157,7 @@ export default function RealoSimulator() {
             <div className="w-full max-w-sm rounded-3xl bg-[#0F172A] border border-[#34D399]/30 p-6 text-center space-y-4 shadow-2xl">
               <EvolvingAvatarSVG tier={evolutionModal.id} size={112} />
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#F97316]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#D4A373]">
                   Avatar Evolved!
                 </p>
                 <h2 className="mt-1 text-lg font-extrabold text-white">
@@ -5339,7 +5173,7 @@ export default function RealoSimulator() {
               <button
                 type="button"
                 onClick={() => setEvolutionModal(null)}
-                className="w-full rounded-2xl bg-gradient-to-r from-[#F97316] to-[#EA580C] py-3 text-xs font-bold text-white"
+                className="w-full rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3 text-xs font-bold text-white"
               >
                 Continue Career
               </button>
@@ -5350,7 +5184,7 @@ export default function RealoSimulator() {
         {/* ============================================================== */}
         {/* PERMANENTLY FIXED 3-ICON BOTTOM NAVIGATION BAR                 */}
         {/* ============================================================== */}
-        <nav className="shrink-0 z-30 flex items-center justify-around bg-[#0B1120] border-t border-white/10 px-6 py-3">
+        <nav className="shrink-0 z-30 flex items-center justify-around border-t px-6 py-3 bg-[#0B1120] border-white/10 text-white">
           {[
             { id: "home", label: "Home", icon: "home" },
             { id: "deal", label: "Deal Room", icon: "building" },
@@ -5368,11 +5202,11 @@ export default function RealoSimulator() {
                 <Icon
                   name={icon}
                   className="w-5 h-5 transition-colors"
-                  style={{ color: active ? "#F97316" : "#94A3B8" }}
+                  style={{ color: active ? "#A0522D" : "#94A3B8" }}
                 />
                 <span
                   className={`text-[10px] font-bold ${
-                    active ? "text-[#F97316]" : "text-slate-400"
+                    active ? "text-[#D4A373]" : "text-slate-400"
                   }`}
                 >
                   {label}
