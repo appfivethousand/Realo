@@ -41,12 +41,12 @@ const ONBOARDING_SLIDES = [
   },
   {
     step: "03 / 03",
-    badge: "All-Access Career",
+    badge: "Annual Pass · ₦15,000 / $29.99/yr",
     title: "Unlock All 30 Stages",
-    body: "1 Annual Pass (₦15,000 / $29.99/yr) gives unlimited free Bank Money and full career access",
-    pillLabel: "Annual Pass",
-    pillValue: "₦15,000 / $29.99 per year · Unlimited Bank Money",
-    cta: "Proceed →",
+    body: "Start Stage 1 free, then unlock Stages 2–30 + unlimited free Bank Money for one annual fee of ₦15,000 ($29.99 / £24.99 / €27.99 per year).",
+    pillLabel: "Annual Fee Rate (1 Payment / Year)",
+    pillValue: "₦15,000 / $29.99 · £24.99 · €27.99 per year",
+    cta: "Get Started →",
   },
 ];
 
@@ -904,125 +904,546 @@ function Icon({ name, className = "w-4 h-4", style }) {
 
 function MinimalOnboardingIllustration({ index }) {
   if (index === 0) {
+    // Slide 1: Isometric Neighborhood & $2,500 Safe Flight Simulator
     return (
-      <svg viewBox="0 0 320 150" className="w-full h-36 mx-auto">
+      <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
-          <linearGradient id="sky0" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1E293B" />
+          <linearGradient id="obSky0" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1E3A5F" />
+            <stop offset="65%" stopColor="#0F172A" />
             <stop offset="100%" stopColor="#0B1120" />
           </linearGradient>
+          <linearGradient id="obRoof0" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FB923C" />
+            <stop offset="100%" stopColor="#EA580C" />
+          </linearGradient>
+          <linearGradient id="obGlass0" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.12" />
+          </linearGradient>
         </defs>
-        <rect width="320" height="150" rx="18" fill="url(#sky0)" />
-        <circle cx="245" cy="42" r="22" fill="#F97316" fillOpacity="0.22" />
-        <circle cx="245" cy="42" r="12" fill="#F97316" />
-        <rect x="44" y="64" width="34" height="62" rx="4" fill="#1E3A5F" />
-        <rect x="86" y="48" width="42" height="78" rx="4" fill="#254B7A" />
-        <rect x="96" y="60" width="8" height="8" rx="1.5" fill="#FDE047" />
-        <rect x="110" y="60" width="8" height="8" rx="1.5" fill="#FDE047" />
-        <rect x="96" y="76" width="8" height="8" rx="1.5" fill="#7DD3FC" />
-        <polygon points="150,82 185,56 220,82" fill="#F97316" />
-        <rect x="158" y="82" width="54" height="44" rx="3" fill="#334155" />
-        <rect x="179" y="98" width="12" height="28" rx="2" fill="#FDE047" />
-        <line
-          x1="28"
-          y1="126"
-          x2="292"
-          y2="126"
-          stroke="#475569"
-          strokeWidth="2"
-        />
+        <rect width="340" height="164" rx="20" fill="url(#obSky0)" />
+        {/* Subtle Architectural Grid */}
+        <g stroke="#38BDF8" strokeOpacity="0.08" strokeWidth="1">
+          <line x1="0" y1="32" x2="340" y2="32" />
+          <line x1="0" y1="64" x2="340" y2="64" />
+          <line x1="0" y1="96" x2="340" y2="96" />
+          <line x1="68" y1="0" x2="68" y2="164" />
+          <line x1="170" y1="0" x2="170" y2="164" />
+          <line x1="272" y1="0" x2="272" y2="164" />
+        </g>
+        {/* Warm Sun & Halo */}
+        <circle cx="272" cy="40" r="26" fill="#F97316" fillOpacity="0.16" />
+        <circle cx="272" cy="40" r="14" fill="#FBBF24" />
+        {/* Background Skyline */}
+        <rect x="28" y="68" width="32" height="68" rx="4" fill="#172B49" />
+        <rect x="66" y="46" width="40" height="90" rx="5" fill="#1E3A5F" />
+        <rect x="75" y="58" width="8" height="8" rx="1.5" fill="#FDE047" />
+        <rect x="89" y="58" width="8" height="8" rx="1.5" fill="#7DD3FC" />
+        <rect x="75" y="74" width="8" height="8" rx="1.5" fill="#7DD3FC" />
+        <rect x="89" y="74" width="8" height="8" rx="1.5" fill="#FDE047" />
+        <rect x="75" y="90" width="8" height="8" rx="1.5" fill="#FDE047" />
+        {/* Modern Duplex Hero House */}
+        <polygon points="122,82 170,48 218,82" fill="url(#obRoof0)" />
+        <polygon points="170,48 218,82 208,82 170,55" fill="#9A3412" fillOpacity="0.45" />
+        <rect x="132" y="82" width="76" height="54" rx="4" fill="#1E293B" stroke="#334155" strokeWidth="1.2" />
+        <rect x="142" y="92" width="22" height="18" rx="2.5" fill="url(#obGlass0)" stroke="#38BDF8" strokeWidth="1" />
+        <rect x="176" y="100" width="18" height="36" rx="2.5" fill="#FBBF24" />
+        <circle cx="190" cy="118" r="1.8" fill="#0B1120" />
+        {/* Landscaping */}
+        <circle cx="116" cy="126" r="10" fill="#10B981" />
+        <circle cx="123" cy="129" r="7" fill="#34D399" />
+        <rect x="115" y="131" width="2.5" height="6" fill="#78350F" />
+        {/* Floating $2,500 Virtual Cash Shield Badge */}
+        <g transform="translate(226, 74)">
+          <rect x="0" y="0" width="86" height="44" rx="11" fill="#0B1120" stroke="#34D399" strokeWidth="1.5" />
+          <circle cx="18" cy="22" r="10" fill="#34D399" fillOpacity="0.2" />
+          <text x="18" y="26" textAnchor="middle" fill="#34D399" fontSize="11" fontWeight="bold">$</text>
+          <text x="34" y="19" fill="#94A3B8" fontSize="7.5" fontWeight="bold">VIRTUAL</text>
+          <text x="34" y="31" fill="#FFFFFF" fontSize="11" fontWeight="bold">$2,500</text>
+        </g>
+        {/* Ground Street Line */}
+        <line x1="18" y1="136" x2="322" y2="136" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="40" y1="144" x2="90" y2="144" stroke="#334155" strokeWidth="2" strokeDasharray="8 6" />
+        <line x1="150" y1="144" x2="290" y2="144" stroke="#334155" strokeWidth="2" strokeDasharray="8 6" />
       </svg>
     );
   }
   if (index === 1) {
+    // Slide 2: Title Deed C-of-O Verification & Magnifying Glass Audit
     return (
-      <svg viewBox="0 0 320 150" className="w-full h-36 mx-auto">
-        <rect width="320" height="150" rx="18" fill="#0F172A" />
-        <rect
-          x="84"
-          y="24"
-          width="92"
-          height="104"
-          rx="10"
-          fill="#1E293B"
-          stroke="#38BDF8"
-          strokeWidth="1.5"
-        />
-        <line x1="100" y1="46" x2="156" y2="46" stroke="#94A3B8" strokeWidth="3" />
-        <line x1="100" y1="62" x2="146" y2="62" stroke="#64748B" strokeWidth="2.5" />
-        <line x1="100" y1="76" x2="140" y2="76" stroke="#64748B" strokeWidth="2.5" />
-        <circle cx="116" cy="102" r="10" fill="#34D399" fillOpacity="0.25" />
-        <polyline
-          points="111,102 115,106 122,98"
-          fill="none"
-          stroke="#34D399"
-          strokeWidth="2.5"
-        />
-        <circle
-          cx="188"
-          cy="74"
-          r="26"
-          fill="#0B1120"
-          stroke="#F97316"
-          strokeWidth="3.5"
-        />
-        <line
-          x1="207"
-          y1="93"
-          x2="228"
-          y2="114"
-          stroke="#F97316"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <polyline
-          points="178,74 185,81 199,67"
-          fill="none"
-          stroke="#34D399"
-          strokeWidth="3"
-        />
+      <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
+        <defs>
+          <linearGradient id="obSky1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#0F172A" />
+            <stop offset="100%" stopColor="#172554" />
+          </linearGradient>
+        </defs>
+        <rect width="340" height="164" rx="20" fill="url(#obSky1)" />
+        {/* Blueprint Land Grid */}
+        <rect x="26" y="24" width="110" height="116" rx="12" fill="#0B1120" stroke="#38BDF8" strokeOpacity="0.3" strokeWidth="1.2" />
+        <g stroke="#38BDF8" strokeOpacity="0.18" strokeWidth="1">
+          <line x1="48" y1="24" x2="48" y2="140" />
+          <line x1="70" y1="24" x2="70" y2="140" />
+          <line x1="92" y1="24" x2="92" y2="140" />
+          <line x1="114" y1="24" x2="114" y2="140" />
+          <line x1="26" y1="52" x2="136" y2="52" />
+          <line x1="26" y1="82" x2="136" y2="82" />
+          <line x1="26" y1="112" x2="136" y2="112" />
+        </g>
+        {/* Survey Corner Beacons */}
+        <polygon points="48,52 114,44 120,108 44,114" fill="#34D399" fillOpacity="0.15" stroke="#34D399" strokeWidth="1.8" />
+        <circle cx="48" cy="52" r="4" fill="#F97316" />
+        <circle cx="114" cy="44" r="4" fill="#F97316" />
+        <circle cx="120" cy="108" r="4" fill="#F97316" />
+        <circle cx="44" cy="114" r="4" fill="#F97316" />
+        <text x="81" y="83" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="bold">PLOT 600SQM</text>
+
+        {/* Title Deed / C-of-O Document */}
+        <rect x="154" y="22" width="106" height="120" rx="12" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.6" />
+        <rect x="168" y="34" width="52" height="12" rx="4" fill="#FBBF24" fillOpacity="0.2" />
+        <text x="194" y="43" textAnchor="middle" fill="#FDE047" fontSize="8" fontWeight="bold">C-OF-O DEED</text>
+        <line x1="168" y1="58" x2="244" y2="58" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="168" y1="72" x2="232" y2="72" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
+        <line x1="168" y1="86" x2="220" y2="86" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
+        {/* Official Registry Seal */}
+        <circle cx="186" cy="114" r="14" fill="#34D399" fillOpacity="0.2" stroke="#34D399" strokeWidth="1.5" />
+        <polyline points="180,114 184,118 193,109" fill="none" stroke="#34D399" strokeWidth="2.5" strokeLinecap="round" />
+
+        {/* Magnifying Glass */}
+        <circle cx="256" cy="86" r="28" fill="#0B1120" fillOpacity="0.92" stroke="#F97316" strokeWidth="4" />
+        <line x1="276" y1="106" x2="302" y2="132" stroke="#F97316" strokeWidth="6" strokeLinecap="round" />
+        <polyline points="245,86 253,94 268,78" fill="none" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
+  // Slide 3: 6-Tier Evolution Skyline & Mogul Vault
   return (
-    <svg viewBox="0 0 320 150" className="w-full h-36 mx-auto">
-      <rect width="320" height="150" rx="18" fill="#0F172A" />
-      <circle cx="160" cy="76" r="54" fill="#F97316" fillOpacity="0.12" />
-      <rect
-        x="114"
-        y="46"
-        width="92"
-        height="76"
-        rx="14"
-        fill="#1E293B"
-        stroke="#FBBF24"
-        strokeWidth="2"
-      />
-      <circle
-        cx="160"
-        cy="84"
-        r="18"
-        fill="#0B1120"
-        stroke="#F97316"
-        strokeWidth="3"
-      />
-      <circle cx="160" cy="84" r="5" fill="#FBBF24" />
-      <path
-        d="M136 36l12 8 12-12 12 12 12-8-3 10h-42l-3-10z"
-        fill="#FBBF24"
-      />
+    <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
+      <defs>
+        <linearGradient id="obSky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1E1B4B" />
+          <stop offset="100%" stopColor="#0B1120" />
+        </linearGradient>
+        <linearGradient id="obGold2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FDE047" />
+          <stop offset="100%" stopColor="#F97316" />
+        </linearGradient>
+      </defs>
+      <rect width="340" height="164" rx="20" fill="url(#obSky2)" />
+      <circle cx="170" cy="82" r="64" fill="#F97316" fillOpacity="0.1" />
+      {/* Progressive Growth Steps (Tier 1 -> Tier 6) */}
+      <rect x="34" y="112" width="34" height="28" rx="4" fill="#1E3A5F" />
+      <rect x="74" y="96" width="34" height="44" rx="4" fill="#0284C7" />
+      <rect x="114" y="78" width="34" height="62" rx="4" fill="#0D9488" />
+      {/* Sovereign High-Rise Tower */}
+      <rect x="154" y="42" width="44" height="98" rx="5" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.8" />
+      <rect x="163" y="54" width="10" height="10" rx="1.5" fill="#FDE047" />
+      <rect x="179" y="54" width="10" height="10" rx="1.5" fill="#FDE047" />
+      <rect x="163" y="72" width="10" height="10" rx="1.5" fill="#38BDF8" />
+      <rect x="179" y="72" width="10" height="10" rx="1.5" fill="#FDE047" />
+      <rect x="163" y="90" width="10" height="10" rx="1.5" fill="#FDE047" />
+      <rect x="179" y="90" width="10" height="10" rx="1.5" fill="#38BDF8" />
+      {/* Crown on Tower */}
+      <path d="M161 36l8 5 7-9 7 9 8-5-2 6h-26l-2-6z" fill="url(#obGold2)" />
+      {/* Ascending Profit Arrow */}
+      <path d="M36 102 Q 95 78 145 36" fill="none" stroke="#34D399" strokeWidth="3" strokeLinecap="round" />
+      <polygon points="148,32 136,35 144,44" fill="#34D399" />
+      {/* Annual Pass Fee Rate Card */}
+      <g transform="translate(206, 48)">
+        <rect x="0" y="0" width="110" height="76" rx="14" fill="#0B1120" stroke="#FBBF24" strokeWidth="1.6" />
+        <text x="12" y="18" fill="#FBBF24" fontSize="7.5" fontWeight="bold">ANNUAL PASS RATE</text>
+        <text x="12" y="34" fill="#FFFFFF" fontSize="12.5" fontWeight="bold">₦15,000 / yr</text>
+        <text x="12" y="47" fill="#94A3B8" fontSize="8.5" fontWeight="bold">$29.99 · £24.99 · €27.99</text>
+        <rect x="12" y="55" width="86" height="12" rx="6" fill="#34D399" fillOpacity="0.2" />
+        <text x="55" y="63.5" textAnchor="middle" fill="#34D399" fontSize="7.5" fontWeight="bold">30 STAGES + FREE BANK</text>
+      </g>
+      <line x1="20" y1="140" x2="320" y2="140" stroke="#475569" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function AuthHeroIllustration({ mode = "signup" }) {
+  return (
+    <svg viewBox="0 0 340 108" className="w-full h-24 mx-auto">
+      <defs>
+        <linearGradient id="authGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#1E3A5F" />
+          <stop offset="55%" stopColor="#0F172A" />
+          <stop offset="100%" stopColor="#1E1B4B" />
+        </linearGradient>
+      </defs>
+      <rect width="340" height="108" rx="18" fill="url(#authGrad)" stroke="#334155" strokeOpacity="0.6" />
+      {/* Mini Skyline */}
+      <rect x="22" y="44" width="24" height="48" rx="3" fill="#1E293B" />
+      <rect x="50" y="28" width="30" height="64" rx="4" fill="#254B7A" />
+      <rect x="57" y="38" width="6" height="6" rx="1" fill="#FDE047" />
+      <rect x="67" y="38" width="6" height="6" rx="1" fill="#38BDF8" />
+      <rect x="57" y="50" width="6" height="6" rx="1" fill="#38BDF8" />
+      <polygon points="86,58 112,38 138,58" fill="#F97316" />
+      <rect x="92" y="58" width="40" height="34" rx="3" fill="#334155" />
+      <rect x="107" y="70" width="10" height="22" rx="1.5" fill="#FBBF24" />
+      <line x1="14" y1="92" x2="152" y2="92" stroke="#475569" strokeWidth="2" />
+
+      {/* Novice Starter Key & Cloud Save Card */}
+      <g transform="translate(164, 18)">
+        <rect x="0" y="0" width="156" height="72" rx="14" fill="#0B1120" fillOpacity="0.9" stroke="#F97316" strokeOpacity="0.45" />
+        <circle cx="24" cy="24" r="11" fill="#F97316" fillOpacity="0.2" />
+        <circle cx="24" cy="21" r="4" fill="none" stroke="#F97316" strokeWidth="2" />
+        <line x1="24" y1="25" x2="24" y2="31" stroke="#F97316" strokeWidth="2" />
+        <text x="42" y="22" fill="#FDE047" fontSize="8.5" fontWeight="bold">
+          {mode === "signup" ? "FREE STARTER VAULT" : "CLOUD CAREER SYNC"}
+        </text>
+        <text x="42" y="34" fill="#FFFFFF" fontSize="11" fontWeight="bold">
+          $2,500 Virtual Capital
+        </text>
+        <rect x="14" y="46" width="128" height="16" rx="6" fill="#34D399" fillOpacity="0.16" />
+        <text x="78" y="57" textAnchor="middle" fill="#34D399" fontSize="8" fontWeight="bold">
+          {mode === "signup" ? "STAGE 1 FREE · NO CARD NEEDED" : "RESUME YOUR 30-STAGE JOURNEY"}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function PropertySceneSVG({ deal, compact = false }) {
+  const stageNum = deal?.stageNumber || 1;
+  const tierId = deal?.tierId || Math.min(6, Math.ceil(stageNum / 5));
+  const isCommission = Boolean(deal?.isCommission);
+  const titleLower = (deal?.title || "").toLowerCase();
+  const isLand =
+    !isCommission &&
+    (titleLower.includes("plot") ||
+      titleLower.includes("land") ||
+      titleLower.includes("allocation") ||
+      tierId === 1);
+
+  const tierThemes = {
+    1: { skyTop: "#1E3A5F", skyBot: "#0F172A", accent: "#38BDF8", badge: "STARTER ASSET" },
+    2: { skyTop: "#164E63", skyBot: "#0F172A", accent: "#34D399", badge: "GROWTH ASSET" },
+    3: { skyTop: "#3B2818", skyBot: "#0F172A", accent: "#FBBF24", badge: "PRIME MANDATE" },
+    4: { skyTop: "#1E293B", skyBot: "#0B1120", accent: "#34D399", badge: "RENTAL YIELD" },
+    5: { skyTop: "#2E1065", skyBot: "#0F172A", accent: "#F97316", badge: "DEVELOPMENT" },
+    6: { skyTop: "#291D0E", skyBot: "#0B1120", accent: "#FDE047", badge: "TROPHY FLAGSHIP" },
+  };
+  const theme = tierThemes[tierId] || tierThemes[1];
+
+  return (
+    <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0B1120]">
+      <svg
+        viewBox="0 0 360 132"
+        className={`w-full ${compact ? "h-24" : "h-32"} block`}
+      >
+        <defs>
+          <linearGradient id={`propSky-${stageNum}-${tierId}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={theme.skyTop} />
+            <stop offset="100%" stopColor={theme.skyBot} />
+          </linearGradient>
+        </defs>
+        <rect width="360" height="132" fill={`url(#propSky-${stageNum}-${tierId})`} />
+        {/* Architectural Blueprint Lines */}
+        <g stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1">
+          <line x1="0" y1="33" x2="360" y2="33" />
+          <line x1="0" y1="66" x2="360" y2="66" />
+          <line x1="0" y1="99" x2="360" y2="99" />
+          <line x1="90" y1="0" x2="90" y2="132" />
+          <line x1="180" y1="0" x2="180" y2="132" />
+          <line x1="270" y1="0" x2="270" y2="132" />
+        </g>
+
+        {/* Sun / Moon Orb */}
+        <circle cx="306" cy="30" r="18" fill={theme.accent} fillOpacity="0.18" />
+        <circle cx="306" cy="30" r="9" fill={theme.accent} />
+
+        {/* SCENE TYPE A: SURVEYED LAND PLOT & BEACONS */}
+        {isLand && (
+          <g>
+            {/* Distant Hills */}
+            <path d="M0 95 Q 80 72 170 92 T 360 88 L 360 132 L 0 132 Z" fill="#0F2922" />
+            {/* Isometric Surveyed Land Parcel */}
+            <polygon
+              points="76,108 134,74 252,74 214,108"
+              fill="#10B981"
+              fillOpacity="0.22"
+              stroke="#34D399"
+              strokeWidth="2"
+            />
+            {/* Grid Subdivision Lines */}
+            <line x1="105" y1="91" x2="233" y2="91" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
+            <line x1="172" y1="74" x2="145" y2="108" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
+            {/* 4 Corner Survey Beacons */}
+            {[
+              [76, 108],
+              [134, 74],
+              [252, 74],
+              [214, 108],
+            ].map(([bx, by], idx) => (
+              <g key={idx}>
+                <rect x={bx - 3} y={by - 10} width="6" height="10" rx="1.5" fill="#F97316" />
+                <circle cx={bx} cy={by - 11} r="2.5" fill="#FDE047" />
+              </g>
+            ))}
+            {/* Signboard */}
+            <rect x="262" y="76" width="4" height="32" fill="#94A3B8" />
+            <rect x="246" y="64" width="38" height="16" rx="3" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.2" />
+            <text x="265" y="74.5" textAnchor="middle" fill="#FDE047" fontSize="7" fontWeight="bold">
+              C-OF-O PLOT
+            </text>
+          </g>
+        )}
+
+        {/* SCENE TYPE B: RESIDENTIAL APARTMENT / DUPLEX (TIERS 1-3) */}
+        {!isLand && tierId <= 3 && (
+          <g>
+            <rect x="34" y="54" width="36" height="58" rx="4" fill="#172B49" />
+            <rect x="274" y="48" width="42" height="64" rx="4" fill="#172B49" />
+            {/* Main Residential Duplex */}
+            <polygon points="94,58 176,26 258,58" fill="#F97316" />
+            <polygon points="176,26 258,58 244,58 176,32" fill="#9A3412" fillOpacity="0.5" />
+            <rect x="108" y="58" width="136" height="54" rx="4" fill="#1E293B" stroke="#475569" strokeWidth="1.2" />
+            {/* Balcony & Windows */}
+            <rect x="122" y="68" width="28" height="16" rx="2.5" fill="#38BDF8" fillOpacity="0.35" stroke="#7DD3FC" strokeWidth="1" />
+            <rect x="202" y="68" width="28" height="16" rx="2.5" fill="#FDE047" fillOpacity="0.4" stroke="#FDE047" strokeWidth="1" />
+            <rect x="164" y="76" width="24" height="36" rx="3" fill="#FBBF24" />
+            <circle cx="182" cy="94" r="2" fill="#0B1120" />
+            {/* Trees */}
+            <circle cx="88" cy="100" r="11" fill="#10B981" />
+            <circle cx="264" cy="100" r="11" fill="#34D399" />
+          </g>
+        )}
+
+        {/* SCENE TYPE C: HIGH-RISE COMMERCIAL / SOVEREIGN TOWER (TIERS 4-6) */}
+        {!isLand && tierId >= 4 && (
+          <g>
+            {/* Left Mid-Rise */}
+            <rect x="44" y="46" width="48" height="66" rx="4" fill="#1E293B" stroke="#334155" />
+            <rect x="54" y="56" width="10" height="8" rx="1.5" fill="#38BDF8" />
+            <rect x="72" y="56" width="10" height="8" rx="1.5" fill="#FDE047" />
+            <rect x="54" y="72" width="10" height="8" rx="1.5" fill="#FDE047" />
+            <rect x="72" y="72" width="10" height="8" rx="1.5" fill="#38BDF8" />
+
+            {/* Central Flagship Glass Tower */}
+            <rect x="108" y="20" width="76" height="92" rx="6" fill="#0F172A" stroke={theme.accent} strokeWidth="1.8" />
+            <rect x="134" y="12" width="24" height="8" rx="2" fill={theme.accent} />
+            {[32, 48, 64, 80].map((wy, rIdx) => (
+              <g key={rIdx}>
+                <rect x="120" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 0 ? "#FDE047" : "#38BDF8"} fillOpacity="0.85" />
+                <rect x="139" y={wy} width="14" height="9" rx="1.5" fill="#38BDF8" fillOpacity="0.7" />
+                <rect x="158" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 1 ? "#FDE047" : "#34D399"} fillOpacity="0.85" />
+              </g>
+            ))}
+            <rect x="136" y="94" width="20" height="18" rx="2" fill={theme.accent} />
+
+            {/* Right Wing Complex */}
+            <rect x="196" y="42" width="64" height="70" rx="5" fill="#1E293B" stroke="#475569" />
+            <rect x="208" y="54" width="16" height="10" rx="2" fill="#34D399" fillOpacity="0.7" />
+            <rect x="232" y="54" width="16" height="10" rx="2" fill="#FDE047" fillOpacity="0.7" />
+            <rect x="208" y="72" width="16" height="10" rx="2" fill="#FDE047" fillOpacity="0.7" />
+            <rect x="232" y="72" width="16" height="10" rx="2" fill="#38BDF8" fillOpacity="0.7" />
+          </g>
+        )}
+
+        {/* Ground Horizon */}
+        <line x1="16" y1="112" x2="344" y2="112" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
+
+        {/* Top-Left Deal Blueprint Tag */}
+        <g transform="translate(12, 10)">
+          <rect x="0" y="0" width="106" height="20" rx="7" fill="#0B1120" fillOpacity="0.85" stroke={theme.accent} strokeOpacity="0.5" />
+          <circle cx="11" cy="10" r="3.5" fill={theme.accent} />
+          <text x="20" y="13" fill="#FFFFFF" fontSize="8" fontWeight="bold">
+            {isCommission ? "5% MANDATE" : theme.badge}
+          </text>
+        </g>
+
+        {/* Bottom-Right Yield / Stage Pill */}
+        <g transform="translate(246, 98)">
+          <rect x="0" y="0" width="102" height="22" rx="8" fill="#0B1120" fillOpacity="0.92" stroke="#34D399" strokeOpacity="0.55" />
+          <text x="51" y="14" textAnchor="middle" fill="#34D399" fontSize="8.5" fontWeight="bold">
+            STAGE {stageNum} · TIER {tierId}
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
+  if (step === 2) {
+    // Card 2: Registry & Title Inspection Banner
+    return (
+      <div className="rounded-xl bg-[#0B1120] border border-sky-400/20 p-2.5 flex items-center gap-3">
+        <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
+          <rect width="64" height="48" rx="10" fill="#162238" />
+          <rect x="12" y="8" width="26" height="32" rx="4" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.4" />
+          <line x1="17" y1="16" x2="32" y2="16" stroke="#94A3B8" strokeWidth="2" />
+          <line x1="17" y1="22" x2="29" y2="22" stroke="#64748B" strokeWidth="1.8" />
+          <circle cx="42" cy="26" r="11" fill="#0B1120" stroke="#F97316" strokeWidth="2.5" />
+          <line x1="50" y1="34" x2="57" y2="41" stroke="#F97316" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M38 26l3 3 6-6" fill="none" stroke="#34D399" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+        <div className="min-w-0">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">
+            Field Inspection &amp; Title Audit
+          </p>
+          <p className="text-[11px] text-slate-300 leading-snug">
+            Verify ownership claims before committing cash—or move fast if the coast is clear.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 3) {
+    // Card 3: Escrow & Capital Allocation Visual
+    return (
+      <div className="rounded-xl bg-[#0B1120] border border-amber-400/20 p-2.5 flex items-center gap-3">
+        <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
+          <rect width="64" height="48" rx="10" fill="#162238" />
+          <rect x="10" y="14" width="44" height="24" rx="6" fill="#1E293B" stroke="#FBBF24" strokeWidth="1.5" />
+          <circle cx="32" cy="26" r="7" fill="#0B1120" stroke="#34D399" strokeWidth="2" />
+          <text x="32" y="29" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="bold">$</text>
+          <path d="M22 14v-3a10 10 0 0 1 20 0v3" fill="none" stroke="#FBBF24" strokeWidth="2" />
+        </svg>
+        <div className="min-w-0">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+            Deal Structuring &amp; Escrow
+          </p>
+          <p className="text-[11px] text-slate-300 leading-snug">
+            Lock in your capital slice and operating budget cleanly before meeting the buyer.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 4) {
+    // Card 4: Buyer Closing Table Visual
+    return (
+      <div className="rounded-xl bg-[#0B1120] border border-emerald-400/20 p-2.5 flex items-center gap-3">
+        <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
+          <rect width="64" height="48" rx="10" fill="#162238" />
+          <circle cx="21" cy="18" r="6" fill="#38BDF8" />
+          <path d="M11 36c1.5-8 18.5-8 20 0" fill="#0284C7" />
+          <circle cx="43" cy="18" r="6" fill="#FBBF24" />
+          <path d="M33 36c1.5-8 18.5-8 20 0" fill="#F97316" />
+          <circle cx="32" cy="28" r="6" fill="#34D399" />
+          <polyline points="29,28 31,30 35,26" fill="none" stroke="#0B1120" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <div className="min-w-0">
+          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#34D399]">
+            Live Closing Negotiation
+          </p>
+          <p className="text-[11px] text-slate-300 leading-snug">
+            Answer buyer concerns transparently to boost trust and close at your target price.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Card 5: Settlement Celebration / Lesson Visual
+  return (
+    <svg viewBox="0 0 64 64" className="w-14 h-14 shrink-0">
+      <rect width="64" height="64" rx="16" fill={passed ? "#064E3B" : "#431407"} />
+      <circle cx="32" cy="32" r="22" fill={passed ? "#34D399" : "#F97316"} fillOpacity="0.2" />
+      {passed ? (
+        <>
+          <path d="M22 20h20v10c0 6-4.5 10-10 10s-10-4-10-10V20z" fill="#FBBF24" />
+          <rect x="29" y="40" width="6" height="6" fill="#FBBF24" />
+          <rect x="23" y="46" width="18" height="4" rx="2" fill="#34D399" />
+          <polyline points="27,29 31,33 38,25" fill="none" stroke="#0B1120" strokeWidth="2.5" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <polygon points="32,16 48,44 16,44" fill="#F97316" />
+          <line x1="32" y1="25" x2="32" y2="34" stroke="#0B1120" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="32" cy="39" r="2" fill="#0B1120" />
+        </>
+      )}
     </svg>
   );
 }
 
 function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
   const palettes = {
-    1: { bg: "#1E3A5F", suit: "#2563EB", accent: "#38BDF8", hat: false },
-    2: { bg: "#164E63", suit: "#0284C7", accent: "#34D399", hat: false },
-    3: { bg: "#3F2E1D", suit: "#D97706", accent: "#FDE047", hat: true },
-    4: { bg: "#1E293B", suit: "#334155", accent: "#34D399", hat: false },
-    5: { bg: "#31102F", suit: "#7C3AED", accent: "#F97316", hat: false },
-    6: { bg: "#291D0E", suit: "#0B1120", accent: "#FBBF24", hat: false },
+    1: {
+      bgTop: "#1E3A5F",
+      bgBot: "#0F172A",
+      suit: "#2563EB",
+      shirt: "#E2E8F0",
+      accent: "#38BDF8",
+      skin: "#D99B66",
+      hair: "#0F172A",
+      hat: false,
+      glasses: false,
+      crown: false,
+      pin: "R1",
+    },
+    2: {
+      bgTop: "#164E63",
+      bgBot: "#0F172A",
+      suit: "#0284C7",
+      shirt: "#F8FAFC",
+      accent: "#34D399",
+      skin: "#D99B66",
+      hair: "#0F172A",
+      hat: false,
+      glasses: true,
+      crown: false,
+      pin: "R2",
+    },
+    3: {
+      bgTop: "#451A03",
+      bgBot: "#0F172A",
+      suit: "#D97706",
+      shirt: "#FEF3C7",
+      accent: "#FDE047",
+      skin: "#D99B66",
+      hair: "#0F172A",
+      hat: true,
+      glasses: false,
+      crown: false,
+      pin: "R3",
+    },
+    4: {
+      bgTop: "#1E293B",
+      bgBot: "#090D16",
+      suit: "#334155",
+      shirt: "#FFFFFF",
+      accent: "#34D399",
+      skin: "#D99B66",
+      hair: "#0F172A",
+      hat: false,
+      glasses: true,
+      crown: false,
+      pin: "R4",
+    },
+    5: {
+      bgTop: "#3B0764",
+      bgBot: "#0F172A",
+      suit: "#6D28D9",
+      shirt: "#F8FAFC",
+      accent: "#F97316",
+      skin: "#D99B66",
+      hair: "#0F172A",
+      hat: false,
+      glasses: true,
+      crown: false,
+      pin: "R5",
+    },
+    6: {
+      bgTop: "#422006",
+      bgBot: "#090D16",
+      suit: "#0F172A",
+      shirt: "#FEF08A",
+      accent: "#FBBF24",
+      skin: "#D99B66",
+      hair: "#0F172A",
+      hat: false,
+      glasses: false,
+      crown: true,
+      pin: "VIP",
+    },
   };
   const p = palettes[tier] || palettes[1];
 
@@ -1032,40 +1453,78 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
       className={`mx-auto rounded-2xl overflow-hidden flex items-center justify-center border ${
         locked
           ? "border-white/10 opacity-55 grayscale"
-          : "border-amber-400/35 shadow-lg"
+          : "border-amber-400/45 shadow-lg"
       }`}
     >
       <svg viewBox="0 0 100 100" className="w-full h-full">
-        <rect width="100" height="100" fill={p.bg} />
-        <circle cx="80" cy="22" r="14" fill={p.accent} fillOpacity="0.2" />
-        <path d="M20 96c3-22 57-22 60 0" fill={p.suit} />
-        <polygon points="44,74 56,74 52,96 48,96" fill={p.accent} />
-        <rect x="44" y="56" width="12" height="12" rx="4" fill="#F1C27D" />
-        <circle cx="50" cy="43" r="16" fill="#F1C27D" />
+        <defs>
+          <linearGradient id={`avBg-${tier}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={p.bgTop} />
+            <stop offset="100%" stopColor={p.bgBot} />
+          </linearGradient>
+        </defs>
+        <rect width="100" height="100" fill={`url(#avBg-${tier})`} />
+
+        {/* Architectural Skyline Silhouette Behind Avatar */}
+        <rect x="8" y="42" width="14" height="58" rx="2" fill="#FFFFFF" fillOpacity="0.06" />
+        <rect x="76" y="34" width="16" height="66" rx="2" fill="#FFFFFF" fillOpacity="0.08" />
+        <circle cx="80" cy="20" r="12" fill={p.accent} fillOpacity="0.22" />
+
+        {/* Tailored Suit Shoulders & Lapels */}
+        <path d="M16 98c4-24 64-24 68 0" fill={p.suit} />
+        <polygon points="39,72 61,72 55,98 45,98" fill={p.shirt} />
+        <polygon points="47,73 53,73 52,96 48,96" fill={p.accent} />
+        {/* Lapel Cuts */}
+        <polyline points="39,72 46,86 45,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
+        <polyline points="61,72 54,86 55,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
+
+        {/* Neck & Head */}
+        <rect x="44" y="56" width="12" height="13" rx="5" fill={p.skin} />
+        <circle cx="50" cy="43" r="16" fill={p.skin} />
+
+        {/* Headwear / Styled Hair */}
         {p.hat ? (
-          <path d="M32 38c2-12 34-12 36 0H32z" fill="#FBBF24" />
+          <g>
+            <path d="M31 37c3-13 35-13 38 0H31z" fill="#FBBF24" />
+            <rect x="28" y="36" width="44" height="3.5" rx="1.5" fill="#F59E0B" />
+          </g>
         ) : (
-          <path d="M34 39c2-13 30-13 32 0-6-5-26-5-32 0z" fill="#0F172A" />
+          <path d="M34 39c2-14 30-14 32 0-6-5-26-5-32 0z" fill={p.hair} />
         )}
-        {tier === 6 && (
-          <path d="M38 24l6 4 6-6 6 6 6-4-2 6H40l-2-6z" fill="#FBBF24" />
+
+        {/* Tier 6 Sovereign Crown */}
+        {p.crown && (
+          <path d="M37 24l6.5 4.5L50 21l6.5 7.5L63 24l-2 6.5H39L37 24z" fill="#FBBF24" />
         )}
+
+        {/* Eyes & Optional Executive Frames */}
         <circle cx="44" cy="43" r="1.8" fill="#0F172A" />
         <circle cx="56" cy="43" r="1.8" fill="#0F172A" />
+        {p.glasses && (
+          <g stroke={p.accent} strokeWidth="1.2" fill="none">
+            <rect x="39" y="39.5" width="9" height="6.5" rx="1.5" />
+            <rect x="52" y="39.5" width="9" height="6.5" rx="1.5" />
+            <line x1="48" y1="42.5" x2="52" y2="42.5" />
+          </g>
+        )}
+
+        {/* Confident Smile */}
         <path
-          d="M45 49c3 3 7 3 10 0"
+          d="M45 50c3 3 7 3 10 0"
           fill="none"
           stroke="#0F172A"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
-        <rect x="8" y="8" width="24" height="14" rx="5" fill="#0B1120" />
+
+        {/* Tier Badge Pill */}
+        <rect x="7" y="7" width="26" height="14" rx="5" fill="#0B1120" fillOpacity="0.9" stroke={p.accent} strokeOpacity="0.5" />
         <text
           x="20"
-          y="18"
+          y="16.5"
           textAnchor="middle"
           fill={p.accent}
-          fontSize="8"
+          fontSize="7.5"
           fontWeight="bold"
         >
           T{tier}
@@ -1166,7 +1625,24 @@ function AtmosphericHeader({
           : "bg-gradient-to-b from-[#0B1120] to-[#0F172A]"
       }`}
     >
-      <div className="flex items-center justify-between gap-2 mb-3">
+      {/* Subtle Architectural Skyline Backdrop */}
+      <svg
+        viewBox="0 0 400 84"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full opacity-20"
+      >
+        <rect x="18" y="38" width="22" height="46" rx="2" fill="#38BDF8" />
+        <rect x="46" y="24" width="28" height="60" rx="2" fill="#F97316" />
+        <rect x="82" y="44" width="20" height="40" rx="2" fill="#34D399" />
+        <polygon points="116,52 136,36 156,52" fill="#FBBF24" />
+        <rect x="120" y="52" width="32" height="32" fill="#38BDF8" />
+        <rect x="268" y="30" width="26" height="54" rx="2" fill="#38BDF8" />
+        <rect x="300" y="18" width="32" height="66" rx="2" fill="#F97316" />
+        <rect x="338" y="40" width="24" height="44" rx="2" fill="#34D399" />
+      </svg>
+
+      <div className="relative z-10 flex items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2 min-w-0">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F97316]/20 border border-[#F97316]/40 text-[#F97316]">
             <Icon name="building" className="w-4 h-4" />
@@ -1214,7 +1690,7 @@ function AtmosphericHeader({
         </div>
       </div>
 
-      {children}
+      <div className="relative z-10">{children}</div>
     </header>
   );
 }
@@ -2663,25 +3139,58 @@ export default function RealoSimulator() {
                   </div>
                 </div>
 
-                {/* Bottom Dots + Borderless Text-Only Proceed & Replay Controls */}
-                <div className="space-y-3.5 pt-2 text-center">
-                  <div className="flex items-center justify-center gap-2">
-                    {ONBOARDING_SLIDES.map((_, idx) => (
+                {/* Bottom Swipe Direction Cue, Dots + Proceed & Replay Controls */}
+                <div className="space-y-3 pt-2 text-center">
+                  {/* Clear Directional Slide Cue */}
+                  <div className="flex items-center justify-center gap-3">
+                    {onboardingStep > 0 && (
                       <button
-                        key={idx}
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setOnboardingStep(idx);
+                          setOnboardingStep((s) => Math.max(0, s - 1));
                         }}
-                        aria-label={`Go to onboarding slide ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all ${
-                          idx === onboardingStep
-                            ? "w-6 bg-[#F97316]"
-                            : "w-2 bg-white/25 hover:bg-white/40"
-                        }`}
-                      />
-                    ))}
+                        className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/15 px-3 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/10 active:scale-95 transition"
+                      >
+                        <Icon name="chevronLeft" className="w-3.5 h-3.5 text-amber-300" />
+                        <span>Slide</span>
+                      </button>
+                    )}
+
+                    <div className="flex items-center justify-center gap-2">
+                      {ONBOARDING_SLIDES.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOnboardingStep(idx);
+                          }}
+                          aria-label={`Go to onboarding slide ${idx + 1}`}
+                          className={`h-2 rounded-full transition-all ${
+                            idx === onboardingStep
+                              ? "w-6 bg-[#F97316]"
+                              : "w-2 bg-white/25 hover:bg-white/40"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {onboardingStep < ONBOARDING_SLIDES.length - 1 && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setOnboardingStep((s) =>
+                            Math.min(ONBOARDING_SLIDES.length - 1, s + 1)
+                          );
+                        }}
+                        className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/15 px-3 py-1 text-[11px] font-bold text-slate-200 hover:bg-white/10 active:scale-95 transition"
+                      >
+                        <span>Slide</span>
+                        <Icon name="chevronRight" className="w-3.5 h-3.5 text-amber-300" />
+                      </button>
+                    )}
                   </div>
 
                   <div className="flex flex-col items-center gap-2">
@@ -2740,6 +3249,8 @@ export default function RealoSimulator() {
             </div>
 
             <div className="my-auto py-4 space-y-4">
+              <AuthHeroIllustration mode={authMode} />
+
               {/* Heading */}
               <div className="space-y-1">
                 <h1 className="text-2xl font-extrabold tracking-tight text-white">
@@ -3055,7 +3566,8 @@ export default function RealoSimulator() {
                   const currentDeal = buildStage(unlockedStage, startingPath);
                   const needsPass = unlockedStage >= 2 && !isAnnualMember;
                   return (
-                    <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-2.5">
+                    <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3">
+                      <PropertySceneSVG deal={currentDeal} compact />
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#34D399]">
                           {unlockedStage === 1 && !isAnnualMember
@@ -3300,7 +3812,8 @@ export default function RealoSimulator() {
                 {/* CARD 1: DEAL BRIEF & MARKET SCAN                           */}
                 {/* ========================================================== */}
                 {cardStep === 1 && (
-                  <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-4">
+                  <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
+                    <PropertySceneSVG deal={activeDeal} />
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">
                         {activeDeal.pathLabel}
@@ -3401,6 +3914,7 @@ export default function RealoSimulator() {
                       </div>
                     ) : (
                       <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
+                        <DealStepVisualBanner step={2} />
                         <div className="space-y-1.5">
                           <div className="flex items-center justify-between text-xs">
                             <span className="flex items-center gap-1 font-bold text-[#F97316]">
@@ -3516,7 +4030,8 @@ export default function RealoSimulator() {
                 {/* CARD 3: CAPITAL & STRUCTURE ALLOCATION                     */}
                 {/* ========================================================== */}
                 {cardStep === 3 && (
-                  <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-4">
+                  <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
+                    <DealStepVisualBanner step={3} />
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                         {activeDeal.isCommission
@@ -3665,6 +4180,8 @@ export default function RealoSimulator() {
                           </button>
                         </div>
                       )}
+
+                    <DealStepVisualBanner step={4} />
 
                     {/* Target Price & Live Buyer Trust Bar */}
                     <div className="rounded-2xl bg-[#162238] border border-white/10 p-3.5 space-y-2.5">
@@ -3840,15 +4357,7 @@ export default function RealoSimulator() {
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div
-                          className={`flex h-12 w-12 items-center justify-center rounded-2xl text-sm font-extrabold ${
-                            report.passed
-                              ? "bg-[#34D399] text-[#0B1120]"
-                              : "bg-[#F97316] text-white"
-                          }`}
-                        >
-                          {report.grade}
-                        </div>
+                        <DealStepVisualBanner step={5} passed={report.passed} />
                         <div>
                           <p className="text-[11px] font-bold uppercase text-slate-400">
                             {report.passed
