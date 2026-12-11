@@ -902,19 +902,6 @@ function Icon({ name, className = "w-4 h-4", style }) {
           <line x1="2" y1="21" x2="22" y2="21" />
         </svg>
       );
-    case "sun":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-        </svg>
-      );
-    case "moon":
-      return (
-        <svg {...props}>
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-        </svg>
-      );
     default:
       return null;
   }
@@ -922,7 +909,6 @@ function Icon({ name, className = "w-4 h-4", style }) {
 
 function MinimalOnboardingIllustration({ index }) {
   if (index === 0) {
-    // Slide 1: Isometric Neighborhood & $2,500 Safe Flight Simulator
     return (
       <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
@@ -941,7 +927,6 @@ function MinimalOnboardingIllustration({ index }) {
           </linearGradient>
         </defs>
         <rect width="340" height="164" rx="20" fill="url(#obSky0)" />
-        {/* Subtle Architectural Grid */}
         <g stroke="#38BDF8" strokeOpacity="0.08" strokeWidth="1">
           <line x1="0" y1="32" x2="340" y2="32" />
           <line x1="0" y1="64" x2="340" y2="64" />
@@ -950,10 +935,8 @@ function MinimalOnboardingIllustration({ index }) {
           <line x1="170" y1="0" x2="170" y2="164" />
           <line x1="272" y1="0" x2="272" y2="164" />
         </g>
-        {/* Warm Sun & Halo */}
         <circle cx="272" cy="40" r="26" fill="#8B4513" fillOpacity="0.16" />
         <circle cx="272" cy="40" r="14" fill="#A0522D" />
-        {/* Background Skyline */}
         <rect x="28" y="68" width="32" height="68" rx="4" fill="#172B49" />
         <rect x="66" y="46" width="40" height="90" rx="5" fill="#1E3A5F" />
         <rect x="75" y="58" width="8" height="8" rx="1.5" fill="#D99B52" />
@@ -961,18 +944,15 @@ function MinimalOnboardingIllustration({ index }) {
         <rect x="75" y="74" width="8" height="8" rx="1.5" fill="#7DD3FC" />
         <rect x="89" y="74" width="8" height="8" rx="1.5" fill="#D99B52" />
         <rect x="75" y="90" width="8" height="8" rx="1.5" fill="#D99B52" />
-        {/* Modern Duplex Hero House */}
         <polygon points="122,82 170,48 218,82" fill="url(#obRoof0)" />
         <polygon points="170,48 218,82 208,82 170,55" fill="#9A3412" fillOpacity="0.45" />
         <rect x="132" y="82" width="76" height="54" rx="4" fill="#1E293B" stroke="#334155" strokeWidth="1.2" />
         <rect x="142" y="92" width="22" height="18" rx="2.5" fill="url(#obGlass0)" stroke="#38BDF8" strokeWidth="1" />
         <rect x="176" y="100" width="18" height="36" rx="2.5" fill="#A0522D" />
         <circle cx="190" cy="118" r="1.8" fill="#0B1120" />
-        {/* Landscaping */}
         <circle cx="116" cy="126" r="10" fill="#10B981" />
         <circle cx="123" cy="129" r="7" fill="#34D399" />
         <rect x="115" y="131" width="2.5" height="6" fill="#78350F" />
-        {/* Floating $2,500 Virtual Cash Shield Badge */}
         <g transform="translate(226, 74)">
           <rect x="0" y="0" width="86" height="44" rx="11" fill="#0B1120" stroke="#34D399" strokeWidth="1.5" />
           <circle cx="18" cy="22" r="10" fill="#34D399" fillOpacity="0.2" />
@@ -980,7 +960,6 @@ function MinimalOnboardingIllustration({ index }) {
           <text x="34" y="19" fill="#94A3B8" fontSize="7.5" fontWeight="bold">VIRTUAL</text>
           <text x="34" y="31" fill="#FFFFFF" fontSize="11" fontWeight="bold">$2,500</text>
         </g>
-        {/* Ground Street Line */}
         <line x1="18" y1="136" x2="322" y2="136" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
         <line x1="40" y1="144" x2="90" y2="144" stroke="#334155" strokeWidth="2" strokeDasharray="8 6" />
         <line x1="150" y1="144" x2="290" y2="144" stroke="#334155" strokeWidth="2" strokeDasharray="8 6" />
@@ -988,7 +967,6 @@ function MinimalOnboardingIllustration({ index }) {
     );
   }
   if (index === 1) {
-    // Slide 2: Title Deed C-of-O Verification & Magnifying Glass Audit
     return (
       <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
@@ -998,7 +976,6 @@ function MinimalOnboardingIllustration({ index }) {
           </linearGradient>
         </defs>
         <rect width="340" height="164" rx="20" fill="url(#obSky1)" />
-        {/* Blueprint Land Grid */}
         <rect x="26" y="24" width="110" height="116" rx="12" fill="#0B1120" stroke="#38BDF8" strokeOpacity="0.3" strokeWidth="1.2" />
         <g stroke="#38BDF8" strokeOpacity="0.18" strokeWidth="1">
           <line x1="48" y1="24" x2="48" y2="140" />
@@ -1009,7 +986,6 @@ function MinimalOnboardingIllustration({ index }) {
           <line x1="26" y1="82" x2="136" y2="82" />
           <line x1="26" y1="112" x2="136" y2="112" />
         </g>
-        {/* Survey Corner Beacons */}
         <polygon points="48,52 114,44 120,108 44,114" fill="#34D399" fillOpacity="0.15" stroke="#34D399" strokeWidth="1.8" />
         <circle cx="48" cy="52" r="4" fill="#8B4513" />
         <circle cx="114" cy="44" r="4" fill="#8B4513" />
@@ -1017,18 +993,15 @@ function MinimalOnboardingIllustration({ index }) {
         <circle cx="44" cy="114" r="4" fill="#8B4513" />
         <text x="81" y="83" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="bold">PLOT 600SQM</text>
 
-        {/* Title Deed / C-of-O Document */}
         <rect x="154" y="22" width="106" height="120" rx="12" fill="#1E293B" stroke="#A0522D" strokeWidth="1.6" />
         <rect x="168" y="34" width="52" height="12" rx="4" fill="#A0522D" fillOpacity="0.2" />
         <text x="194" y="43" textAnchor="middle" fill="#D99B52" fontSize="8" fontWeight="bold">C-OF-O DEED</text>
         <line x1="168" y1="58" x2="244" y2="58" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
         <line x1="168" y1="72" x2="232" y2="72" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
         <line x1="168" y1="86" x2="220" y2="86" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
-        {/* Official Registry Seal */}
         <circle cx="186" cy="114" r="14" fill="#34D399" fillOpacity="0.2" stroke="#34D399" strokeWidth="1.5" />
         <polyline points="180,114 184,118 193,109" fill="none" stroke="#34D399" strokeWidth="2.5" strokeLinecap="round" />
 
-        {/* Magnifying Glass */}
         <circle cx="256" cy="86" r="28" fill="#0B1120" fillOpacity="0.92" stroke="#8B4513" strokeWidth="4" />
         <line x1="276" y1="106" x2="302" y2="132" stroke="#8B4513" strokeWidth="6" strokeLinecap="round" />
         <polyline points="245,86 253,94 268,78" fill="none" stroke="#34D399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1036,7 +1009,6 @@ function MinimalOnboardingIllustration({ index }) {
     );
   }
   if (index === 2) {
-    // Slide 3: Built-In Realo Terms / Dictionary Promotion Visual
     return (
       <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
         <defs>
@@ -1046,7 +1018,6 @@ function MinimalOnboardingIllustration({ index }) {
           </linearGradient>
         </defs>
         <rect width="340" height="164" rx="20" fill="url(#obDictBg)" />
-        {/* Floating Glowing Term Pills on Left */}
         <g transform="translate(18, 22)">
           <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#D99B52" strokeWidth="1.4" />
           <circle cx="14" cy="14" r="4" fill="#D99B52" />
@@ -1072,10 +1043,8 @@ function MinimalOnboardingIllustration({ index }) {
           TAP ANY GLOWING TERM
         </text>
 
-        {/* Connector Beam */}
         <path d="M136 36 C 148 36, 148 56, 158 56" fill="none" stroke="#D99B52" strokeWidth="2" strokeDasharray="3 3" />
 
-        {/* Live Plain-English Definition Popover Card on Right */}
         <g transform="translate(156, 18)">
           <rect x="0" y="0" width="166" height="128" rx="16" fill="#0F172A" stroke="#D4A373" strokeWidth="1.6" />
           <rect x="12" y="12" width="76" height="15" rx="5" fill="#D4A373" fillOpacity="0.22" />
@@ -1091,7 +1060,6 @@ function MinimalOnboardingIllustration({ index }) {
           <text x="12" y="67" fill="#CBD5E1" fontSize="8">
             owns the land at the registry.
           </text>
-          {/* Scam Warning Box */}
           <rect x="12" y="77" width="142" height="38" rx="8" fill="#431407" stroke="#8B4513" strokeOpacity="0.5" />
           <text x="20" y="90" fill="#D99B52" fontSize="7.5" fontWeight="bold">
             REAL-WORLD WARNING
@@ -1105,7 +1073,6 @@ function MinimalOnboardingIllustration({ index }) {
   }
 
   if (index === 3) {
-    // Slide 4: Future Avatars Grid Showcase (All 6 Career Tiers)
     return (
       <div className="rounded-2xl bg-gradient-to-b from-[#172554] to-[#0B1120] p-3">
         <div className="grid grid-cols-3 gap-2">
@@ -1128,7 +1095,6 @@ function MinimalOnboardingIllustration({ index }) {
     );
   }
 
-  // Slide 5: 6-Tier Evolution Skyline & Mogul Vault
   return (
     <svg viewBox="0 0 340 164" className="w-full h-40 mx-auto">
       <defs>
@@ -1143,11 +1109,9 @@ function MinimalOnboardingIllustration({ index }) {
       </defs>
       <rect width="340" height="164" rx="20" fill="url(#obSky2)" />
       <circle cx="170" cy="82" r="64" fill="#8B4513" fillOpacity="0.1" />
-      {/* Progressive Growth Steps (Tier 1 -> Tier 6) */}
       <rect x="34" y="112" width="34" height="28" rx="4" fill="#1E3A5F" />
       <rect x="74" y="96" width="34" height="44" rx="4" fill="#0284C7" />
       <rect x="114" y="78" width="34" height="62" rx="4" fill="#0D9488" />
-      {/* Sovereign High-Rise Tower */}
       <rect x="154" y="42" width="44" height="98" rx="5" fill="#1E293B" stroke="#A0522D" strokeWidth="1.8" />
       <rect x="163" y="54" width="10" height="10" rx="1.5" fill="#D99B52" />
       <rect x="179" y="54" width="10" height="10" rx="1.5" fill="#D99B52" />
@@ -1155,12 +1119,9 @@ function MinimalOnboardingIllustration({ index }) {
       <rect x="179" y="72" width="10" height="10" rx="1.5" fill="#D99B52" />
       <rect x="163" y="90" width="10" height="10" rx="1.5" fill="#D99B52" />
       <rect x="179" y="90" width="10" height="10" rx="1.5" fill="#38BDF8" />
-      {/* Crown on Tower */}
       <path d="M161 36l8 5 7-9 7 9 8-5-2 6h-26l-2-6z" fill="url(#obGold2)" />
-      {/* Ascending Profit Arrow */}
       <path d="M36 102 Q 95 78 145 36" fill="none" stroke="#34D399" strokeWidth="3" strokeLinecap="round" />
       <polygon points="148,32 136,35 144,44" fill="#34D399" />
-      {/* Annual Pass Fee Rate Card */}
       <g transform="translate(206, 48)">
         <rect x="0" y="0" width="110" height="76" rx="14" fill="#0B1120" stroke="#A0522D" strokeWidth="1.6" />
         <text x="12" y="18" fill="#A0522D" fontSize="7.5" fontWeight="bold">ANNUAL PASS RATE</text>
@@ -1185,7 +1146,6 @@ function AuthHeroIllustration({ mode = "signup" }) {
         </linearGradient>
       </defs>
       <rect width="340" height="108" rx="18" fill="url(#authGrad)" stroke="#334155" strokeOpacity="0.6" />
-      {/* Mini Skyline */}
       <rect x="22" y="44" width="24" height="48" rx="3" fill="#1E293B" />
       <rect x="50" y="28" width="30" height="64" rx="4" fill="#254B7A" />
       <rect x="57" y="38" width="6" height="6" rx="1" fill="#D99B52" />
@@ -1196,7 +1156,6 @@ function AuthHeroIllustration({ mode = "signup" }) {
       <rect x="107" y="70" width="10" height="22" rx="1.5" fill="#A0522D" />
       <line x1="14" y1="92" x2="152" y2="92" stroke="#475569" strokeWidth="2" />
 
-      {/* Novice Starter Key & Cloud Save Card */}
       <g transform="translate(164, 18)">
         <rect x="0" y="0" width="156" height="72" rx="14" fill="#0B1120" fillOpacity="0.9" stroke="#8B4513" strokeOpacity="0.45" />
         <circle cx="24" cy="24" r="11" fill="#8B4513" fillOpacity="0.2" />
@@ -1252,7 +1211,6 @@ function PropertySceneSVG({ deal, compact = false }) {
           </linearGradient>
         </defs>
         <rect width="360" height="132" fill={`url(#propSky-${stageNum}-${tierId})`} />
-        {/* Architectural Blueprint Lines */}
         <g stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1">
           <line x1="0" y1="33" x2="360" y2="33" />
           <line x1="0" y1="66" x2="360" y2="66" />
@@ -1262,16 +1220,12 @@ function PropertySceneSVG({ deal, compact = false }) {
           <line x1="270" y1="0" x2="270" y2="132" />
         </g>
 
-        {/* Sun / Moon Orb */}
         <circle cx="306" cy="30" r="18" fill={theme.accent} fillOpacity="0.18" />
         <circle cx="306" cy="30" r="9" fill={theme.accent} />
 
-        {/* SCENE TYPE A: SURVEYED LAND PLOT & BEACONS */}
         {isLand && (
           <g>
-            {/* Distant Hills */}
             <path d="M0 95 Q 80 72 170 92 T 360 88 L 360 132 L 0 132 Z" fill="#0F2922" />
-            {/* Isometric Surveyed Land Parcel */}
             <polygon
               points="76,108 134,74 252,74 214,108"
               fill="#10B981"
@@ -1279,10 +1233,8 @@ function PropertySceneSVG({ deal, compact = false }) {
               stroke="#34D399"
               strokeWidth="2"
             />
-            {/* Grid Subdivision Lines */}
             <line x1="105" y1="91" x2="233" y2="91" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
             <line x1="172" y1="74" x2="145" y2="108" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
-            {/* 4 Corner Survey Beacons */}
             {[
               [76, 108],
               [134, 74],
@@ -1294,7 +1246,6 @@ function PropertySceneSVG({ deal, compact = false }) {
                 <circle cx={bx} cy={by - 11} r="2.5" fill="#D99B52" />
               </g>
             ))}
-            {/* Signboard */}
             <rect x="262" y="76" width="4" height="32" fill="#94A3B8" />
             <rect x="246" y="64" width="38" height="16" rx="3" fill="#1E293B" stroke="#A0522D" strokeWidth="1.2" />
             <text x="265" y="74.5" textAnchor="middle" fill="#D99B52" fontSize="7" fontWeight="bold">
@@ -1303,37 +1254,30 @@ function PropertySceneSVG({ deal, compact = false }) {
           </g>
         )}
 
-        {/* SCENE TYPE B: RESIDENTIAL APARTMENT / DUPLEX (TIERS 1-3) */}
         {!isLand && tierId <= 3 && (
           <g>
             <rect x="34" y="54" width="36" height="58" rx="4" fill="#172B49" />
             <rect x="274" y="48" width="42" height="64" rx="4" fill="#172B49" />
-            {/* Main Residential Duplex */}
             <polygon points="94,58 176,26 258,58" fill="#8B4513" />
             <polygon points="176,26 258,58 244,58 176,32" fill="#9A3412" fillOpacity="0.5" />
             <rect x="108" y="58" width="136" height="54" rx="4" fill="#1E293B" stroke="#475569" strokeWidth="1.2" />
-            {/* Balcony & Windows */}
             <rect x="122" y="68" width="28" height="16" rx="2.5" fill="#38BDF8" fillOpacity="0.35" stroke="#7DD3FC" strokeWidth="1" />
             <rect x="202" y="68" width="28" height="16" rx="2.5" fill="#D99B52" fillOpacity="0.4" stroke="#D99B52" strokeWidth="1" />
             <rect x="164" y="76" width="24" height="36" rx="3" fill="#A0522D" />
             <circle cx="182" cy="94" r="2" fill="#0B1120" />
-            {/* Trees */}
             <circle cx="88" cy="100" r="11" fill="#10B981" />
             <circle cx="264" cy="100" r="11" fill="#34D399" />
           </g>
         )}
 
-        {/* SCENE TYPE C: HIGH-RISE COMMERCIAL / SOVEREIGN TOWER (TIERS 4-6) */}
         {!isLand && tierId >= 4 && (
           <g>
-            {/* Left Mid-Rise */}
             <rect x="44" y="46" width="48" height="66" rx="4" fill="#1E293B" stroke="#334155" />
             <rect x="54" y="56" width="10" height="8" rx="1.5" fill="#38BDF8" />
             <rect x="72" y="56" width="10" height="8" rx="1.5" fill="#D99B52" />
             <rect x="54" y="72" width="10" height="8" rx="1.5" fill="#D99B52" />
             <rect x="72" y="72" width="10" height="8" rx="1.5" fill="#38BDF8" />
 
-            {/* Central Flagship Glass Tower */}
             <rect x="108" y="20" width="76" height="92" rx="6" fill="#0F172A" stroke={theme.accent} strokeWidth="1.8" />
             <rect x="134" y="12" width="24" height="8" rx="2" fill={theme.accent} />
             {[32, 48, 64, 80].map((wy, rIdx) => (
@@ -1345,7 +1289,6 @@ function PropertySceneSVG({ deal, compact = false }) {
             ))}
             <rect x="136" y="94" width="20" height="18" rx="2" fill={theme.accent} />
 
-            {/* Right Wing Complex */}
             <rect x="196" y="42" width="64" height="70" rx="5" fill="#1E293B" stroke="#475569" />
             <rect x="208" y="54" width="16" height="10" rx="2" fill="#34D399" fillOpacity="0.7" />
             <rect x="232" y="54" width="16" height="10" rx="2" fill="#D99B52" fillOpacity="0.7" />
@@ -1354,10 +1297,8 @@ function PropertySceneSVG({ deal, compact = false }) {
           </g>
         )}
 
-        {/* Ground Horizon */}
         <line x1="16" y1="112" x2="344" y2="112" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
 
-        {/* Top-Left Deal Blueprint Tag */}
         <g transform="translate(12, 10)">
           <rect x="0" y="0" width="106" height="20" rx="7" fill="#0B1120" fillOpacity="0.85" stroke={theme.accent} strokeOpacity="0.5" />
           <circle cx="11" cy="10" r="3.5" fill={theme.accent} />
@@ -1366,7 +1307,6 @@ function PropertySceneSVG({ deal, compact = false }) {
           </text>
         </g>
 
-        {/* Bottom-Right Yield / Stage Pill */}
         <g transform="translate(246, 98)">
           <rect x="0" y="0" width="102" height="22" rx="8" fill="#0B1120" fillOpacity="0.92" stroke="#34D399" strokeOpacity="0.55" />
           <text x="51" y="14" textAnchor="middle" fill="#34D399" fontSize="8.5" fontWeight="bold">
@@ -1380,7 +1320,6 @@ function PropertySceneSVG({ deal, compact = false }) {
 
 function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
   if (step === 2) {
-    // Card 2: Registry & Title Inspection Banner
     return (
       <div className="rounded-xl bg-[#0B1120] border border-sky-400/20 p-2.5 flex items-center gap-3">
         <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
@@ -1405,7 +1344,6 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
   }
 
   if (step === 3) {
-    // Card 3: Escrow & Capital Allocation Visual
     return (
       <div className="rounded-xl bg-[#0B1120] border border-amber-400/20 p-2.5 flex items-center gap-3">
         <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
@@ -1428,7 +1366,6 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
   }
 
   if (step === 4) {
-    // Card 4: Buyer Closing Table Visual
     return (
       <div className="rounded-xl bg-[#0B1120] border border-emerald-400/20 p-2.5 flex items-center gap-3">
         <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
@@ -1452,7 +1389,6 @@ function DealStepVisualBanner({ step, isTrap = false, passed = true }) {
     );
   }
 
-  // Card 5: Settlement Celebration / Lesson Visual
   return (
     <svg viewBox="0 0 64 64" className="w-14 h-14 shrink-0">
       <rect width="64" height="64" rx="16" fill={passed ? "#064E3B" : "#431407"} />
@@ -1576,24 +1512,19 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
         </defs>
         <rect width="100" height="100" fill={`url(#avBg-${tier})`} />
 
-        {/* Architectural Skyline Silhouette Behind Avatar */}
         <rect x="8" y="42" width="14" height="58" rx="2" fill="#FFFFFF" fillOpacity="0.06" />
         <rect x="76" y="34" width="16" height="66" rx="2" fill="#FFFFFF" fillOpacity="0.08" />
         <circle cx="80" cy="20" r="12" fill={p.accent} fillOpacity="0.22" />
 
-        {/* Tailored Suit Shoulders & Lapels */}
         <path d="M16 98c4-24 64-24 68 0" fill={p.suit} />
         <polygon points="39,72 61,72 55,98 45,98" fill={p.shirt} />
         <polygon points="47,73 53,73 52,96 48,96" fill={p.accent} />
-        {/* Lapel Cuts */}
         <polyline points="39,72 46,86 45,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
         <polyline points="61,72 54,86 55,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
 
-        {/* Neck & Head */}
         <rect x="44" y="56" width="12" height="13" rx="5" fill={p.skin} />
         <circle cx="50" cy="43" r="16" fill={p.skin} />
 
-        {/* Headwear / Styled Hair */}
         {p.hat ? (
           <g>
             <path d="M31 37c3-13 35-13 38 0H31z" fill="#A0522D" />
@@ -1603,12 +1534,10 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
           <path d="M34 39c2-14 30-14 32 0-6-5-26-5-32 0z" fill={p.hair} />
         )}
 
-        {/* Tier 6 Sovereign Crown */}
         {p.crown && (
           <path d="M37 24l6.5 4.5L50 21l6.5 7.5L63 24l-2 6.5H39L37 24z" fill="#A0522D" />
         )}
 
-        {/* Eyes & Optional Executive Frames */}
         <circle cx="44" cy="43" r="1.8" fill="#0F172A" />
         <circle cx="56" cy="43" r="1.8" fill="#0F172A" />
         {p.glasses && (
@@ -1619,7 +1548,6 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
           </g>
         )}
 
-        {/* Confident Smile */}
         <path
           d="M45 50c3 3 7 3 10 0"
           fill="none"
@@ -1628,7 +1556,6 @@ function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
           strokeLinecap="round"
         />
 
-        {/* Tier Badge Pill */}
         <rect x="7" y="7" width="26" height="14" rx="5" fill="#0B1120" fillOpacity="0.9" stroke={p.accent} strokeOpacity="0.5" />
         <text
           x="20"
@@ -1715,8 +1642,6 @@ function RichText({ text, onSelectTerm, currentTier = 6 }) {
 }
 
 function AtmosphericHeader({
-  mode,
-  onToggleMode,
   onOpenDictionary,
   unlockedTermsCount,
   hasNewTerms,
@@ -1728,15 +1653,10 @@ function AtmosphericHeader({
 }) {
   return (
     <header
-      className={`relative overflow-hidden px-5 border-b transition-colors ${
+      className={`relative overflow-hidden px-5 border-b bg-gradient-to-b from-[#0B1120] to-[#0F172A] border-white/10 text-white ${
         compact ? "pt-4 pb-3" : "pt-5 pb-4"
-      } ${
-        mode === "day"
-          ? "bg-gradient-to-b from-[#FFFDF9] via-[#F7F2EA] to-[#FAF8F5] border-[#E5DEC9] text-[#1C1917]"
-          : "bg-gradient-to-b from-[#0B1120] to-[#0F172A] border-white/10 text-white"
       }`}
     >
-      {/* Subtle Architectural Skyline Backdrop */}
       <svg
         viewBox="0 0 400 84"
         preserveAspectRatio="none"
@@ -1784,19 +1704,10 @@ function AtmosphericHeader({
             className="relative flex items-center gap-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-amber-400/45 px-3 py-1.5 text-[11px] font-extrabold text-amber-200 shadow-md hover:bg-amber-400/25 active:scale-95 transition"
           >
             <Icon name="book" className="w-3.5 h-3.5 text-[#8B4513]" />
-            <span>Dictionary · {unlockedTermsCount}</span>
+            <span>{`Dictionary · ${unlockedTermsCount}`}</span>
             {hasNewTerms && (
               <span className="h-2 w-2 rounded-full bg-[#8B4513] animate-ping" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleMode}
-            aria-label="Toggle atmosphere theme"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition"
-          >
-            <Icon name={mode === "day" ? "moon" : "sun"} className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -1811,37 +1722,30 @@ function AtmosphericHeader({
 // ============================================================================
 
 export default function RealoSimulator() {
-  // App Entry Flow State: "onboarding" -> "auth" -> "game"
   const [screen, setScreen] = useState("onboarding");
-  const [onboardingStep, setOnboardingStep] = useState(0); // 0 | 1 | 2
+  const [onboardingStep, setOnboardingStep] = useState(0);
   const [swipeStartX, setSwipeStartX] = useState(null);
   const [swipeDeltaX, setSwipeDeltaX] = useState(0);
 
-  // Firebase Auth + Cloud Firestore Account State
-  const [authUser, setAuthUser] = useState(null); // null | { uid, name, email }
-  const [authMode, setAuthMode] = useState("signup"); // "signup" | "signin"
+  const [authUser, setAuthUser] = useState(null);
+  const [authMode, setAuthMode] = useState("signup");
   const [authFormName, setAuthFormName] = useState("");
   const [authFormEmail, setAuthFormEmail] = useState("");
   const [authFormPin, setAuthFormPin] = useState("");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Navigation & Theme
-  const [activeTab, setActiveTab] = useState("home"); // "home" | "deal" | "profile"
-  const [themeMode, setThemeMode] = useState("day");
+  const [activeTab, setActiveTab] = useState("home");
 
-  // Annual Pass Subscription & Multi-Currency Gateway State
   const [isAnnualMember, setIsAnnualMember] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState("NGN"); // "NGN" | "USD" | "GBP" | "EUR"
+  const [selectedCurrency, setSelectedCurrency] = useState("NGN");
   const [showAnnualGateway, setShowAnnualGateway] = useState(false);
   const [pendingNextStage, setPendingNextStage] = useState(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
-  // Unlimited Free Virtual Bank Teller Modal
   const [showBankTeller, setShowBankTeller] = useState(false);
 
-  // Career, Avatar & Wallet State ($2,500 calibrated Stage 1 starting balance)
-  const [startingPath, setStartingPath] = useState("hustler"); // "hustler" | "investor"
+  const [startingPath, setStartingPath] = useState("hustler");
   const [avatarName, setAvatarName] = useState("Alex Mercer");
   const [companyName, setCompanyName] = useState("Sunrise Homes Ltd");
   const [walletCash, setWalletCash] = useState(DEFAULT_STARTING_BALANCE);
@@ -1853,12 +1757,10 @@ export default function RealoSimulator() {
   const [passedStages, setPassedStages] = useState([]);
   const [companyValuation, setCompanyValuation] = useState(0);
 
-  // Portfolio & Hired Team
   const [portfolio, setPortfolio] = useState([]);
   const [hiredStaff, setHiredStaff] = useState([]);
   const [selectedGalleryTier, setSelectedGalleryTier] = useState(1);
 
-  // Modals & Dictionary State
   const [lowCashModal, setLowCashModal] = useState(null);
   const [activeTermPopup, setActiveTermPopup] = useState(null);
   const [showDictionaryDrawer, setShowDictionaryDrawer] = useState(false);
@@ -1868,40 +1770,34 @@ export default function RealoSimulator() {
   const [evolutionModal, setEvolutionModal] = useState(null);
   const [toast, setToast] = useState("");
 
-  // 5-Second Fade-In Dictionary Notification Banner
   const [dictNoticeMounted, setDictNoticeMounted] = useState(false);
   const [dictNoticeVisible, setDictNoticeVisible] = useState(false);
 
-  // 5-Card One-Card-Per-Screen Deal Room State (Cards 1 -> 2 -> 3 -> 4 -> 5)
   const [activeDeal, setActiveDeal] = useState(() => buildStage(1, "hustler"));
-  const [cardStep, setCardStep] = useState(1); // 1 | 2 | 3 | 4 | 5
+  const [cardStep, setCardStep] = useState(1);
   const [useBankLoan, setUseBankLoan] = useState(false);
   const [upfrontPaid, setUpfrontPaid] = useState(0);
   const [burnPaid, setBurnPaid] = useState(0);
   const [checkPaid, setCheckPaid] = useState(0);
 
-  // Card 2: 4-Option Due Diligence & Rival Heat
   const [rivalHeat, setRivalHeat] = useState(20);
   const [snatchedByRival, setSnatchedByRival] = useState(false);
   const [safetyAnswered, setSafetyAnswered] = useState(false);
-  const [auditLevel, setAuditLevel] = useState("none"); // "full" | "quick" | "escrow" | "none"
+  const [auditLevel, setAuditLevel] = useState("none");
   const [caughtTrap, setCaughtTrap] = useState(false);
   const [safetyFeedback, setSafetyFeedback] = useState("");
 
-  // Card 4: 3-Round Progressive Buyer Negotiation & Price Adjustment
   const [askingSliderPrice, setAskingSliderPrice] = useState(18000);
   const [liveTrust, setLiveTrust] = useState(40);
-  const [negotiationRound, setNegotiationRound] = useState(1); // 1 | 2 | 3
+  const [negotiationRound, setNegotiationRound] = useState(1);
   const [offerPrice, setOfferPrice] = useState(18000);
   const [customChatText, setCustomChatText] = useState("");
   const [buyerAgreed, setBuyerAgreed] = useState(false);
   const [buyerWalkedAway, setBuyerWalkedAway] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
 
-  // Card 5: Deal Settlement & Autopsy
   const [report, setReport] = useState(null);
 
-  // Sync game state to Cloud Firestore whenever a signed-in user progresses
   const persistCloudProgress = async (uid, overrides = {}) => {
     if (!uid) return;
     try {
@@ -2019,7 +1915,6 @@ export default function RealoSimulator() {
     return Math.round(((totalAssets - base) / base) * 100);
   }, [walletCash, totalCapitalInjected, portfolio]);
 
-  // Stage-Expanding Dictionary (5 new terms unlocked per tier)
   const unlockedDictionary = useMemo(() => {
     const maxTier = Math.max(currentTier, activeDeal.tierId || 1);
     return DICTIONARY_LIST.filter((d) => d.tier <= maxTier);
@@ -2096,7 +1991,6 @@ export default function RealoSimulator() {
     setShowDictionaryDrawer(true);
   }
 
-  // Onboarding Proceed, Replay & Touch/Mouse Swipe Handlers
   function handleOnboardingProceed() {
     if (onboardingStep < ONBOARDING_SLIDES.length - 1) {
       setOnboardingStep((s) => s + 1);
@@ -2239,7 +2133,6 @@ export default function RealoSimulator() {
     showToast("Signed out. Sign in anytime to continue.");
   }
 
-  // Free Path A & Path B Selection on Stage 1 (Zero Paywall on Path A/B)
   function handleSelectCareerPath(pathChoice) {
     setStartingPath(pathChoice);
     let nextCash = walletCash;
@@ -2275,7 +2168,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Wallet "+ Bank Money" Button Handler
   function handleWalletPlusClick() {
     if (isAnnualMember) {
       setShowBankTeller(true);
@@ -2285,7 +2177,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Simulated Paystack / Stripe Annual Pass Activation
   function handleConfirmAnnualPayment() {
     if (isProcessingPayment) return;
     setIsProcessingPayment(true);
@@ -2293,6 +2184,10 @@ export default function RealoSimulator() {
       setIsProcessingPayment(false);
       setIsAnnualMember(true);
       setShowAnnualGateway(false);
+
+      if (authUser?.uid) {
+        persistCloudProgress(authUser.uid, { hasAnnualPass: true });
+      }
 
       if (pendingNextStage && pendingNextStage >= 2) {
         const target = pendingNextStage;
@@ -2310,7 +2205,6 @@ export default function RealoSimulator() {
     }, 650);
   }
 
-  // Free Virtual Bank Deposit (Logs refill on ledger so Net Growth % remains fair)
   function handleFreeBankDeposit(amount) {
     const nextCash = walletCash + amount;
     const nextInjected = totalCapitalInjected + amount;
@@ -2389,7 +2283,6 @@ export default function RealoSimulator() {
     triggerDictionaryBanner();
   }
 
-  // Card 2: 4-Option Due Diligence Decision (Options A, B, C, D)
   const diligenceOptions = useMemo(() => {
     const baseCost = activeDeal.safetyCard.checkCost;
     const fullCost = Math.round(baseCost * 1.8);
@@ -2507,7 +2400,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Card 3 -> Card 4: Commit Capital & Enter 3-Round Buyer Trust Negotiation
   function handleCommitAllocationToNegotiation() {
     const upfront = activeDeal.isCommission
       ? 0
@@ -2575,7 +2467,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Tier 4+ Hold for Rental Income option
   function handleHoldForRentalIncome() {
     const closingCosts =
       activeDeal.stageNumber >= 6
@@ -2640,7 +2531,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Card 4: 3-Round Progressive Buyer Conversation
   const currentRoundPrompts = useMemo(() => {
     const hasVerifiedProof = auditLevel === "full" || auditLevel === "quick";
     if (negotiationRound === 1) {
@@ -2726,7 +2616,6 @@ export default function RealoSimulator() {
       ];
     }
 
-    // Round 3: Final Closing Terms
     return [
       {
         id: "r3_hold_firm",
@@ -2860,7 +2749,6 @@ export default function RealoSimulator() {
     }
   }
 
-  // Card 4 -> Card 5: Deal Settlement & Autopsy Summary
   function handleSettleDeal() {
     const grossIn = activeDeal.isCommission
       ? Math.round(offerPrice * activeDeal.commissionRate)
@@ -2943,7 +2831,6 @@ export default function RealoSimulator() {
     setCardStep(5);
   }
 
-  // Card 5 -> Seamless "Collect & Next Stage" Progression (Paywall triggers after Stage 1!)
   function handleCollectAndNextStage() {
     if (!report) return;
 
@@ -2983,7 +2870,6 @@ export default function RealoSimulator() {
         });
       }
 
-      // Paywall triggers when transitioning from Stage 1 to Stage 2 if not yet subscribed
       if (activeDeal.stageNumber === 1 && !isAnnualMember) {
         setPendingNextStage(2);
         setShowAnnualGateway(true);
@@ -3134,11 +3020,10 @@ export default function RealoSimulator() {
   }, [unlockedDictionary, dictSearch, dictTierFilter]);
 
   return (
-    <div className={`h-[100dvh] w-full flex items-center justify-center overflow-hidden font-sans antialiased transition-colors ${themeMode === "day" ? "bg-[#F3EFEA] text-[#1C1917]" : "bg-[#0B1120] text-white"}`}>
-      {/* Viewport-Locked Mobile-First Container so Bottom Navigation Stays Pinned */}
-      <div className={`max-w-md w-full mx-auto h-[100dvh] md:h-[820px] md:max-h-[840px] md:rounded-[36px] shadow-2xl overflow-hidden flex flex-col relative transition-colors ${themeMode === "day" ? "bg-[#FAF8F5] text-[#1C1917] md:border md:border-[#D6CFC4]" : "bg-[#0F172A] text-white md:border md:border-white/10"}`}>
+    <div className="h-[100dvh] w-full flex items-center justify-center overflow-hidden font-sans antialiased bg-[#0B1120] text-white">
+      <div className="max-w-md w-full mx-auto h-[100dvh] md:h-[820px] md:max-h-[840px] md:rounded-[36px] shadow-2xl overflow-hidden flex flex-col relative bg-[#0F172A] text-white md:border md:border-white/10">
         {/* ============================================================== */}
-        {/* SCREEN 1: 3-SLIDE SWIPEABLE STARTUP ONBOARDING                 */}
+        {/* SCREEN 1: 5-SLIDE SWIPEABLE STARTUP ONBOARDING                 */}
         {/* ============================================================== */}
         {screen === "onboarding" &&
           (() => {
@@ -3155,7 +3040,6 @@ export default function RealoSimulator() {
                 onMouseLeave={handleSwipeEnd}
                 className="absolute inset-0 z-50 flex flex-col justify-between bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-6 overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
               >
-                {/* Top Brand Bar & Slide Counter */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#8B4513]/15 border border-[#8B4513]/35 text-[#8B4513]">
@@ -3177,7 +3061,6 @@ export default function RealoSimulator() {
                   </div>
                 </div>
 
-                {/* Touch / Mouse Horizontal Swipeable Carousel */}
                 <div className="my-auto overflow-hidden py-3">
                   <div
                     className="flex"
@@ -3250,9 +3133,7 @@ export default function RealoSimulator() {
                   </div>
                 </div>
 
-                {/* Bottom Swipe Direction Cue, Dots + Proceed & Replay Controls */}
                 <div className="space-y-3 pt-2 text-center">
-                  {/* Clear Directional Slide Cue */}
                   <div className="flex items-center justify-center gap-3">
                     {onboardingStep > 0 && (
                       <button
@@ -3340,7 +3221,6 @@ export default function RealoSimulator() {
         {/* ============================================================== */}
         {screen === "auth" && (
           <div className="absolute inset-0 z-50 flex flex-col justify-between bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-6 overflow-y-auto">
-            {/* Top Bar: Back to Slides Link */}
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
@@ -3362,7 +3242,6 @@ export default function RealoSimulator() {
             <div className="my-auto py-4 space-y-4">
               <AuthHeroIllustration mode={authMode} />
 
-              {/* Heading */}
               <div className="space-y-1">
                 <h1 className="text-2xl font-extrabold tracking-tight text-white">
                   {authMode === "signup"
@@ -3375,7 +3254,6 @@ export default function RealoSimulator() {
                 </p>
               </div>
 
-              {/* Two Clean Tabs: Sign Up vs Sign In */}
               <div className="grid grid-cols-2 gap-1 rounded-2xl bg-white/[0.04] border border-white/10 p-1">
                 <button
                   type="button"
@@ -3407,7 +3285,6 @@ export default function RealoSimulator() {
                 </button>
               </div>
 
-              {/* Credential Form */}
               <form onSubmit={handleAuthFormSubmit} className="space-y-3">
                 {authMode === "signup" && (
                   <div>
@@ -3518,17 +3395,13 @@ export default function RealoSimulator() {
         )}
 
         {/* Independently Scrolling Main Workspace Above Fixed Bottom Dock */}
-        <main className={`flex-1 min-h-0 overflow-y-auto pb-24 transition-colors ${themeMode === "day" ? "bg-[#FAF8F5] text-[#1C1917]" : "bg-[#0F172A] text-white"}">
+        <main className="flex-1 min-h-0 overflow-y-auto pb-24 bg-[#0F172A] text-white">
           {/* ============================================================== */}
           {/* TAB 1: HOME — DUAL-PATH SELECTOR & 30-STAGE ROADMAP            */}
           {/* ============================================================== */}
           {activeTab === "home" && (
             <div className="flex flex-col">
               <AtmosphericHeader
-                mode={themeMode}
-                onToggleMode={() =>
-                  setThemeMode((m) => (m === "day" ? "night" : "day"))
-                }
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
@@ -3596,7 +3469,6 @@ export default function RealoSimulator() {
               </AtmosphericHeader>
 
               <div className="space-y-5 px-5 pt-2">
-                {/* DUAL-PATH START SELECTOR (BOTH FREE ON STAGE 1 — NO PAYWALL) */}
                 {unlockedStage <= 5 && (
                   <section className="space-y-2.5">
                     <div className="flex items-center justify-between">
@@ -3672,7 +3544,6 @@ export default function RealoSimulator() {
                   </section>
                 )}
 
-                {/* Current Stage Quick Launch Card */}
                 {(() => {
                   const currentDeal = buildStage(unlockedStage, startingPath);
                   const needsPass = unlockedStage >= 2 && !isAnnualMember;
@@ -3686,7 +3557,7 @@ export default function RealoSimulator() {
                             : currentTierObj.unlockTag}
                         </span>
                         <span className="text-[11px] text-slate-400">
-                          Stage {unlockedStage} / 30
+                          {`Stage ${unlockedStage} / 30`}
                         </span>
                       </div>
                       <h3 className="text-sm font-bold text-white">
@@ -3707,14 +3578,17 @@ export default function RealoSimulator() {
                         {needsPass ? (
                           <>
                             <Icon name="lock" className="w-3.5 h-3.5" />
-                            Unlock Annual Pass to Play Stage {unlockedStage}
+                            <span>{`Unlock Annual Pass to Play Stage ${unlockedStage}`}</span>
                           </>
                         ) : (
                           <>
-                            Play Stage {unlockedStage}
-                            {unlockedStage === 1 && !isAnnualMember
-                              ? " (Free Trial)"
-                              : ""}
+                            <span>
+                              {`Play Stage ${unlockedStage}${
+                                unlockedStage === 1 && !isAnnualMember
+                                  ? " (Free Trial)"
+                                  : ""
+                              }`}
+                            </span>
                             <Icon name="chevronRight" className="w-4 h-4" />
                           </>
                         )}
@@ -3723,7 +3597,6 @@ export default function RealoSimulator() {
                   );
                 })()}
 
-                {/* 6 PROGRESSIVE TIERS (30 STAGES) */}
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
                     <h2 className="text-sm font-bold text-white">
@@ -3863,10 +3736,6 @@ export default function RealoSimulator() {
           {activeTab === "deal" && (
             <div className="flex flex-col">
               <AtmosphericHeader
-                mode={themeMode}
-                onToggleMode={() =>
-                  setThemeMode((m) => (m === "day" ? "night" : "day"))
-                }
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
@@ -3898,7 +3767,6 @@ export default function RealoSimulator() {
               </AtmosphericHeader>
 
               <div className="space-y-4 px-5 pt-2">
-                {/* 1-SENTENCE CO-PILOT MENTOR STRIP */}
                 <div className="rounded-2xl bg-[#0B1120]/90 border border-amber-400/25 px-3.5 py-2.5 flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2.5">
                     <Icon
@@ -3919,9 +3787,7 @@ export default function RealoSimulator() {
                   </button>
                 </div>
 
-                {/* ========================================================== */}
-                {/* CARD 1: DEAL BRIEF & MARKET SCAN                           */}
-                {/* ========================================================== */}
+                {/* CARD 1: DEAL BRIEF & MARKET SCAN */}
                 {cardStep === 1 && (
                   <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
                     <PropertySceneSVG deal={activeDeal} />
@@ -3992,9 +3858,7 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 2: HIGH-STAKES DUE DILIGENCE (OPTIONS A, B, C, D)     */}
-                {/* ========================================================== */}
+                {/* CARD 2: HIGH-STAKES DUE DILIGENCE */}
                 {cardStep === 2 && (
                   <>
                     {snatchedByRival ? (
@@ -4020,7 +3884,7 @@ export default function RealoSimulator() {
                           onClick={() => openStage(activeDeal.stageNumber)}
                           className="w-full rounded-xl bg-[#8B4513] py-3 text-xs font-bold text-white"
                         >
-                          Replay Stage {activeDeal.stageNumber}
+                          {`Replay Stage ${activeDeal.stageNumber}`}
                         </button>
                       </div>
                     ) : (
@@ -4137,9 +4001,7 @@ export default function RealoSimulator() {
                   </>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 3: CAPITAL & STRUCTURE ALLOCATION                     */}
-                {/* ========================================================== */}
+                {/* CARD 3: CAPITAL & STRUCTURE ALLOCATION */}
                 {cardStep === 3 && (
                   <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
                     <DealStepVisualBanner step={3} />
@@ -4201,7 +4063,6 @@ export default function RealoSimulator() {
                       </div>
                     </div>
 
-                    {/* Bank Loan Option Unlocks at Tier 3 (Stage 11+) */}
                     {!activeDeal.isCommission &&
                       activeDeal.stageNumber >= 11 && (
                         <div className="grid grid-cols-2 gap-2">
@@ -4257,12 +4118,9 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 4: 3-ROUND PROGRESSIVE BUYER TRUST NEGOTIATION        */}
-                {/* ========================================================== */}
+                {/* CARD 4: 3-ROUND PROGRESSIVE BUYER TRUST NEGOTIATION */}
                 {cardStep === 4 && (
                   <div className="space-y-3">
-                    {/* Optional Tier 4+ Rental Hold Banner */}
                     {!activeDeal.isCommission &&
                       activeDeal.stageNumber >= 16 &&
                       negotiationRound === 1 &&
@@ -4294,7 +4152,6 @@ export default function RealoSimulator() {
 
                     <DealStepVisualBanner step={4} />
 
-                    {/* Target Price & Live Buyer Trust Bar */}
                     <div className="rounded-2xl bg-[#162238] border border-white/10 p-3.5 space-y-2.5">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-white">
@@ -4339,7 +4196,6 @@ export default function RealoSimulator() {
                         </div>
                       </div>
 
-                      {/* Adjustable Offer / Commission Strategy Slider in Round 1 */}
                       {negotiationRound === 1 &&
                         !buyerAgreed &&
                         !buyerWalkedAway && (
@@ -4376,7 +4232,6 @@ export default function RealoSimulator() {
                         )}
                     </div>
 
-                    {/* 3-Round Objection Chat Feed */}
                     <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                       {chatHistory.map((msg, idx) => (
                         <div
@@ -4412,8 +4267,7 @@ export default function RealoSimulator() {
                         onClick={() => openStage(activeDeal.stageNumber)}
                         className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#8B4513] py-3.5 text-sm font-extrabold text-white shadow-lg"
                       >
-                        Buyer Walked Away · Replay Stage{" "}
-                        {activeDeal.stageNumber}
+                        {`Buyer Walked Away · Replay Stage ${activeDeal.stageNumber}`}
                       </button>
                     ) : (
                       <div className="space-y-2">
@@ -4455,9 +4309,7 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
-                {/* ========================================================== */}
-                {/* CARD 5: DEAL SETTLEMENT & AUTOPSY                          */}
-                {/* ========================================================== */}
+                {/* CARD 5: DEAL SETTLEMENT & AUTOPSY */}
                 {cardStep === 5 && report && (
                   <div className="space-y-4">
                     <div
@@ -4607,10 +4459,6 @@ export default function RealoSimulator() {
           {activeTab === "profile" && (
             <div className="flex flex-col">
               <AtmosphericHeader
-                mode={themeMode}
-                onToggleMode={() =>
-                  setThemeMode((m) => (m === "day" ? "night" : "day"))
-                }
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
@@ -4621,7 +4469,6 @@ export default function RealoSimulator() {
               />
 
               <div className="space-y-4 px-5 pt-2">
-                {/* Current Evolving Avatar Hero Card */}
                 <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3.5">
                   <div className="flex items-center gap-3.5">
                     <EvolvingAvatarSVG tier={currentTier} size={92} />
@@ -4652,7 +4499,6 @@ export default function RealoSimulator() {
                     </div>
                   </div>
 
-                  {/* Account Status & Sign Out */}
                   <div className="rounded-xl bg-[#0B1120]/90 border border-white/10 p-3 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
@@ -4672,7 +4518,6 @@ export default function RealoSimulator() {
                     </button>
                   </div>
 
-                  {/* Evolution Progress Bar */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="font-bold text-white">
@@ -4693,7 +4538,6 @@ export default function RealoSimulator() {
                     </p>
                   </div>
 
-                  {/* Key Career Stats */}
                   <div className="grid grid-cols-3 gap-2 text-center pt-1">
                     <div className="rounded-xl bg-[#0B1120] p-2.5">
                       <p className="text-[10px] text-slate-400">Net Growth</p>
@@ -4723,7 +4567,6 @@ export default function RealoSimulator() {
                   </div>
                 </div>
 
-                {/* FUTURE VERSIONS OF YOU — 2-COLUMN AVATAR EVOLUTION GRID */}
                 <section className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
@@ -4735,7 +4578,7 @@ export default function RealoSimulator() {
                       </p>
                     </div>
                     <span className="text-[10px] font-bold text-[#8B4513]">
-                      Tier {currentTier}/6
+                      {`Tier ${currentTier}/6`}
                     </span>
                   </div>
 
@@ -4800,7 +4643,6 @@ export default function RealoSimulator() {
                   })()}
                 </section>
 
-                {/* Tier 5+ Hiring Help */}
                 <section className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-white">
@@ -4850,7 +4692,6 @@ export default function RealoSimulator() {
                   </div>
                 </section>
 
-                {/* Tier 6+ Real Estate Company, Demo Jump & Replay Onboarding */}
                 <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-3">
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-bold uppercase text-slate-400">
@@ -4932,7 +4773,6 @@ export default function RealoSimulator() {
                 </button>
               </div>
 
-              {/* Account Link Strip Inside Checkout */}
               <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
@@ -4954,7 +4794,6 @@ export default function RealoSimulator() {
                 </span>
               </div>
 
-              {/* Multi-Currency Selector */}
               <div className="space-y-2">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                   Billing Currency
@@ -4980,7 +4819,6 @@ export default function RealoSimulator() {
                 </div>
               </div>
 
-              {/* Glass Price & Value Checklist Card */}
               <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-5 space-y-4">
                 <div className="flex items-baseline justify-between">
                   <div>
@@ -5178,7 +5016,7 @@ export default function RealoSimulator() {
                     {activeTermPopup.term}
                   </h4>
                   <span className="text-[10px] font-semibold text-slate-400">
-                    Stage Unlocked · Tier {activeTermPopup.tier}
+                    {`Stage Unlocked · Tier ${activeTermPopup.tier}`}
                   </span>
                 </div>
               </div>
@@ -5291,7 +5129,7 @@ export default function RealoSimulator() {
                         {item.term}
                       </p>
                       <span className="rounded-full bg-amber-400/15 border border-amber-400/25 px-2.5 py-0.5 text-[9px] font-bold text-amber-300">
-                        Stage Unlocked · Tier {item.tier}
+                        {`Stage Unlocked · Tier ${item.tier}`}
                       </span>
                     </div>
                     <div>
@@ -5350,7 +5188,7 @@ export default function RealoSimulator() {
         {/* ============================================================== */}
         {/* PERMANENTLY FIXED 3-ICON BOTTOM NAVIGATION BAR                 */}
         {/* ============================================================== */}
-        <nav className={`shrink-0 z-30 flex items-center justify-around border-t px-6 py-3 transition-colors ${themeMode === "day" ? "bg-white border-[#E5DEC9] text-[#1C1917]" : "bg-[#0B1120] border-white/10 text-white"}">
+        <nav className="shrink-0 z-30 flex items-center justify-around border-t px-6 py-3 bg-[#0B1120] border-white/10 text-white">
           {[
             { id: "home", label: "Home", icon: "home" },
             { id: "deal", label: "Deal Room", icon: "building" },
