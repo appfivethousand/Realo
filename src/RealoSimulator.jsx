@@ -1568,9 +1568,14 @@ function RichText({ text, onSelectTerm, currentTier = 6 }) {
 
   if (!text) return null;
 
-  const escaped = unlockedTerms.map((t) =>
-    t.term.replace(/[.*+?^${}()|[\]\]/g, "\$&")
-  );
+  const specialChars = [".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "|", "[", "]", "\\"];
+  const escaped = unlockedTerms.map((t) => {
+    let out = t.term;
+    for (const ch of specialChars) {
+      out = out.split(ch).join("\\" + ch);
+    }
+    return out;
+  });
   if (escaped.length === 0) return <span>{text}</span>;
 
   const regex = new RegExp(`(${escaped.join("|")})`, "gi");
