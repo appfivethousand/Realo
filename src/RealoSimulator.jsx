@@ -59,11 +59,11 @@ const ONBOARDING_SLIDES = [
   },
   {
     step: "05 / 05",
-    badge: "Annual Pass · ₦15,000 / $29.99/yr",
+    badge: "Annual Pass · ₦15,000 / year",
     title: "Unlock All 30 Stages",
-    body: "Start Stage 1 free, then unlock Stages 2–30 + unlimited free Bank Money for one annual fee of ₦15,000 ($29.99 / £24.99 / €27.99 per year).",
+    body: "Start Stage 1 free, then unlock Stages 2–30 + unlimited free Bank Money for one annual fee of ₦15,000 per year.",
     pillLabel: "Annual Fee Rate (1 Payment / Year)",
-    pillValue: "₦15,000 / $29.99 · £24.99 · €27.99 per year",
+    pillValue: "₦15,000 per year",
     cta: "Get Started →",
   },
 ];
@@ -76,30 +76,6 @@ const ANNUAL_PLANS = {
     monthlyEqv: "~₦1,250 / mo",
     gateway: "Paystack",
     methods: "Cards, Bank Transfer & USSD",
-  },
-  USD: {
-    code: "USD",
-    flag: "🇺🇸",
-    priceText: "$29.99",
-    monthlyEqv: "~$2.50 / mo",
-    gateway: "Stripe",
-    methods: "Visa, Mastercard, Apple Pay & Google Pay",
-  },
-  GBP: {
-    code: "GBP",
-    flag: "🇬🇧",
-    priceText: "£24.99",
-    monthlyEqv: "~£2.08 / mo",
-    gateway: "Stripe",
-    methods: "UK Debit/Credit Cards & Apple Pay",
-  },
-  EUR: {
-    code: "EUR",
-    flag: "🇪🇺",
-    priceText: "€27.99",
-    monthlyEqv: "~€2.33 / mo",
-    gateway: "Stripe",
-    methods: "SEPA, Visa & Mastercard",
   },
 };
 
@@ -1734,7 +1710,6 @@ export default function RealoSimulator() {
   const [activeTab, setActiveTab] = useState("home");
 
   const [isAnnualMember, setIsAnnualMember] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState("NGN");
   const [showAnnualGateway, setShowAnnualGateway] = useState(false);
   const [pendingNextStage, setPendingNextStage] = useState(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
@@ -1853,8 +1828,21 @@ export default function RealoSimulator() {
             }
             if (Array.isArray(d.portfolio)) setPortfolio(d.portfolio);
             if (Array.isArray(d.hiredStaff)) setHiredStaff(d.hiredStaff);
-            if (typeof d.hasAnnualPass === "boolean") {
-              setIsAnnualMember(d.hasAnnualPass);
+            const passExpiry = d.passExpiresAt?.toDate
+              ? d.passExpiresAt.toDate()
+              : d.passExpiresAt
+                ? new Date(d.passExpiresAt)
+                : null;
+            const returningFromPaystack =
+              typeof window !== "undefined" &&
+              new URLSearchParams(window.location.search).get("paystack") === "verify";
+            if (!returningFromPaystack) {
+              setIsAnnualMember(
+                d.hasAnnualPass === true &&
+                passExpiry instanceof Date &&
+                !Number.isNaN(passExpiry.getTime()) &&
+                passExpiry.getTime() > Date.now()
+              );
             }
           } else {
             await setDoc(userRef, {
@@ -1886,7 +1874,57 @@ export default function RealoSimulator() {
     return () => unsubscribe();
   }, []);
 
-  const activePlan = ANNUAL_PLANS[selectedCurrency] || ANNUAL_PLANS.NGN;
+  useEffect(() => {
+    if (!authUser?.uid || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("paystack") !== "verify") return;
+    const reference = params.get("reference") || params.get("trxref");
+    if (!reference) {
+      window.history.replaceState({}, "", window.location.pathname);
+      showToast("Payment reference was not found. Contact support if you were charged.");
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const idToken = await auth.currentUser?.getIdToken();
+        if (!idToken) throw new Error("Please sign in again to verify your payment.");
+        const response = await fetch("/api/paystack/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({ reference }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.status !== "success") {
+          throw new Error(result.error || "Payment has not been confirmed yet.");
+        }
+        if (cancelled) return;
+        if (result.passActive !== true) {
+          throw new Error("This payment was already processed, but the Annual Pass is no longer active. Please purchase a new annual pass.");
+        }
+        setIsAnnualMember(true);
+        setShowAnnualGateway(false);
+        setShowBankTeller(true);
+        showToast("Payment confirmed! Your Annual Pass is now active.");
+      } catch (error) {
+        if (!cancelled) {
+          console.error("Paystack verification error:", error);
+          showToast(error.message || "We could not verify the payment yet. Please retry.");
+        }
+      } finally {
+        if (!cancelled) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [authUser?.uid]);
+
+  const activePlan = ANNUAL_PLANS.NGN;
 
   const currentTier = useMemo(
     () => Math.min(6, Math.ceil(unlockedStage / 5)),
@@ -2173,32 +2211,34 @@ export default function RealoSimulator() {
     }
   }
 
-  function handleConfirmAnnualPayment() {
+  async function handleConfirmAnnualPayment() {
     if (isProcessingPayment) return;
+    if (!auth.currentUser || !authUser?.uid) {
+      showToast("Please sign in before purchasing the Annual Pass.");
+      return;
+    }
+
     setIsProcessingPayment(true);
-    setTimeout(() => {
+    try {
+      const idToken = await auth.currentUser.getIdToken();
+      const response = await fetch("/api/paystack/initialize", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ plan: "annual_pass" }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.authorization_url) {
+        throw new Error(result.error || "Unable to start Paystack checkout.");
+      }
+      window.location.assign(result.authorization_url);
+    } catch (error) {
+      console.error("Paystack initialization error:", error);
+      showToast(error.message || "Payment could not be started. Please try again.");
       setIsProcessingPayment(false);
-      setIsAnnualMember(true);
-      setShowAnnualGateway(false);
-
-      if (authUser?.uid) {
-        persistCloudProgress(authUser.uid, { hasAnnualPass: true });
-      }
-
-      if (pendingNextStage && pendingNextStage >= 2) {
-        const target = pendingNextStage;
-        setPendingNextStage(null);
-        openStage(target, startingPath, Math.max(unlockedStage, target), true);
-        showToast(
-          `Annual Pass Active! Advancing directly into Stage ${target}.`
-        );
-      } else {
-        setShowBankTeller(true);
-        showToast(
-          "Annual Pass Active! All 30 stages & Free Virtual Bank unlocked."
-        );
-      }
-    }, 650);
+    }
   }
 
   function handleFreeBankDeposit(amount) {
@@ -4790,29 +4830,11 @@ export default function RealoSimulator() {
                 </span>
               </div>
 
-              <div className="space-y-2">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <div className="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                   Billing Currency
-                </p>
-                <div className="grid grid-cols-4 gap-1 rounded-2xl bg-white/[0.04] border border-white/10 p-1">
-                  {Object.values(ANNUAL_PLANS).map((plan) => {
-                    const active = selectedCurrency === plan.code;
-                    return (
-                      <button
-                        key={plan.code}
-                        type="button"
-                        onClick={() => setSelectedCurrency(plan.code)}
-                        className={`rounded-xl py-2 text-xs font-extrabold transition-all ${
-                          active
-                            ? "bg-gradient-to-r from-[#A0522D] to-[#6B3410] text-white shadow-md"
-                            : "text-slate-400 hover:text-white"
-                        }`}
-                      >
-                        {plan.flag} {plan.code}
-                      </button>
-                    );
-                  })}
-                </div>
+                </span>
+                <span className="text-xs font-extrabold text-white">🇳🇬 NGN · Paystack</span>
               </div>
 
               <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-5 space-y-4">
