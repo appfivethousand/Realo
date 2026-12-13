@@ -1683,7 +1683,7 @@ function AtmosphericHeader({
 // ============================================================================
 
 export default function RealoSimulator() {
-  const [screen, setScreen] = useState("onboarding");
+  const [screen, setScreen] = useState("loading");
   const [onboardingStep, setOnboardingStep] = useState(0);
   const [swipeStartX, setSwipeStartX] = useState(null);
   const [swipeDeltaX, setSwipeDeltaX] = useState(0);
@@ -1805,9 +1805,39 @@ export default function RealoSimulator() {
             if (d.avatarName) setAvatarName(d.avatarName);
             if (d.companyName) setCompanyName(d.companyName);
             if (d.startingPath) setStartingPath(d.startingPath);
-            if (typeof d.walletCash === "number") setWalletCash(d.walletCash);
-            if (typeof d.totalCapitalInjected === "number") {
-              setTotalCapitalInjected(d.totalCapitalInjected);
+            const savedPassExpiry = d.passExpiresAt?.toDate
+              ? d.passExpiresAt.toDate()
+              : d.passExpiresAt
+                ? new Date(d.passExpiresAt)
+                : null;
+            const activePass =
+              d.hasAnnualPass === true &&
+              savedPassExpiry instanceof Date &&
+              !Number.isNaN(savedPassExpiry.getTime()) &&
+              savedPassExpiry.getTime() > Date.now();
+            setIsAnnualMember(activePass);
+            setPassExpiresAt(activePass ? savedPassExpiry : null);
+
+            // The $2,500 starter wallet is the only free wallet balance.
+            // Ignore any legacy/saved deposits unless the Annual Pass is active.
+            if (activePass) {
+              if (typeof d.walletCash === "number") setWalletCash(d.walletCash);
+              if (typeof d.totalCapitalInjected === "number") {
+                setTotalCapitalInjected(d.totalCapitalInjected);
+              }
+            } else {
+              setWalletCash(DEFAULT_STARTING_BALANCE);
+              setTotalCapitalInjected(DEFAULT_STARTING_BALANCE);
+              if (
+                d.walletCash !== DEFAULT_STARTING_BALANCE ||
+                d.totalCapitalInjected !== DEFAULT_STARTING_BALANCE
+              ) {
+                await updateDoc(userRef, {
+                  walletCash: DEFAULT_STARTING_BALANCE,
+                  totalCapitalInjected: DEFAULT_STARTING_BALANCE,
+                  updatedAt: serverTimestamp(),
+                });
+              }
             }
             if (typeof d.buyerTrustScore === "number") {
               setBuyerTrustScore(d.buyerTrustScore);
@@ -1822,18 +1852,6 @@ export default function RealoSimulator() {
             }
             if (Array.isArray(d.portfolio)) setPortfolio(d.portfolio);
             if (Array.isArray(d.hiredStaff)) setHiredStaff(d.hiredStaff);
-            const savedPassExpiry = d.passExpiresAt?.toDate
-              ? d.passExpiresAt.toDate()
-              : d.passExpiresAt
-                ? new Date(d.passExpiresAt)
-                : null;
-            const activePass =
-              d.hasAnnualPass === true &&
-              savedPassExpiry instanceof Date &&
-              !Number.isNaN(savedPassExpiry.getTime()) &&
-              savedPassExpiry.getTime() > Date.now();
-            setIsAnnualMember(activePass);
-            setPassExpiresAt(activePass ? savedPassExpiry : null);
           } else {
             setIsAnnualMember(false);
             setPassExpiresAt(null);
@@ -1861,6 +1879,7 @@ export default function RealoSimulator() {
         setAuthUser(null);
         setIsAnnualMember(false);
         setPassExpiresAt(null);
+        setScreen("onboarding");
       }
     });
 
@@ -3064,6 +3083,22 @@ export default function RealoSimulator() {
   return (
     <div className="h-[100dvh] w-full flex items-center justify-center overflow-hidden font-sans antialiased bg-[#0B1120] text-white">
       <div className="max-w-md w-full mx-auto h-[100dvh] md:h-[820px] md:max-h-[840px] md:rounded-[36px] shadow-2xl overflow-hidden flex flex-col relative bg-[#0F172A] text-white md:border md:border-white/10">
+        {/* ============================================================== */}
+        {/* SCREEN 0: WAIT FOR FIREBASE AUTH SESSION RESTORATION           */}
+        {/* ============================================================== */}
+        {screen === "loading" && (
+          <div className="absolute inset-0 z-[60] flex flex-col items-center justify-center bg-[#0B1120] px-6 text-center">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A0522D]/40 bg-[#8B4513]/20">
+              <Icon name="building" className="h-7 w-7 text-[#D4A373]" />
+            </div>
+            <p className="text-lg font-extrabold tracking-tight text-white">Realo</p>
+            <div className="mt-5 h-1.5 w-32 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full w-1/2 animate-pulse rounded-full bg-[#D4A373]" />
+            </div>
+            <p className="mt-3 text-xs text-slate-400">Restoring your account...</p>
+          </div>
+        )}
+
         {/* ============================================================== */}
         {/* SCREEN 1: 5-SLIDE SWIPEABLE STARTUP ONBOARDING                 */}
         {/* ============================================================== */}
