@@ -1,20 +1,31 @@
 import crypto from "node:crypto";
-import { getDb, requireUser, sendError, methodNotAllowed, paystackRequest } from "../../lib/payments.js";
+import {
+  getDb,
+  requireUser,
+  sendError,
+  methodNotAllowed,
+  paystackRequest,
+} from "../../lib/payments.js";
 
 const AMOUNT_KOBO = 1500000;
 const CURRENCY = "NGN";
+const DEFAULT_CALLBACK = "https://realo-sage.vercel.app/?paystack=verify";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return methodNotAllowed(res);
+
+  let paymentRef;
   try {
     const user = await requireUser(req);
-    if (!user.email) return res.status(400).json({ error: "Your account needs a valid email address." });
-    const reference = `realo-${user.uid.slice(0, 8)}-${Date.now()}-${crypto.randomBytes(5).toString("hex")}`;
-    const callbackUrl = "https://realo-sage.vercel.app/?paystack=verify";
+    if (!user.email || !user.email.includes("@")) {
+      return res.status(400).json({ error: "Your account needs a valid email address." });
+    }
 
-    const db = getDb();
-    await db.collection("payments").doc(reference).create({
+    const reference = "realo-" + user.uid.slice(0, 8) + "-" + Date.now() + "-" + crypto.randomBytes(6).toString("hex");
+    paymentRef = getDb().collection("payments").doc(reference);
+
+    await paymentRef.create({
       uid: user.uid,
       email: user.email,
       purpose: "annual_pass",
@@ -26,6 +37,7 @@ export default async function handler(req, res) {
       createdAt: new Date(),
     });
 
+    const callbackUrl = (process.env.PAYSTACK_CALLBACK_URL || DEFAULT_CALLBACK).trim();
     const checkout = await paystackRequest("/transaction/initialize", {
       method: "POST",
       body: JSON.stringify({
@@ -45,9 +57,25 @@ export default async function handler(req, res) {
         },
       }),
     });
-    await db.collection("payments").doc(reference).update({ accessCode: checkout.access_code || null });
-    return res.status(200).json({ authorization_url: checkout.authorization_url, reference });
+
+    if (!checkout?.authorization_url) throw new Error("Paystack did not return a checkout URL.");
+    await paymentRef.update({
+      accessCode: checkout.access_code || null,
+      initializedAt: new Date(),
+    });
+
+    return res.status(200).json({
+      authorization_url: checkout.authorization_url,
+      reference,
+    });
   } catch (error) {
+    if (paymentRef) {
+      await paymentRef.update({
+        status: "initialization_failed",
+        initializationError: String(error.message || "Initialization failed").slice(0, 300),
+        initializationFailedAt: new Date(),
+      }).catch(() => {});
+    }
     console.error("Paystack initialize error:", error.message);
     return sendError(res, error);
   }
