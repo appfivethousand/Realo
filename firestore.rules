@@ -5,35 +5,13 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == userId;
     }
 
-    function membershipFieldsUnchanged() {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
-        'hasAnnualPass',
-        'passStartedAt',
-        'passExpiresAt',
-        'paymentRef',
-        'paymentProvider'
-      ]);
-    }
-
+    // Each player can read and update only their own Realo profile and game progress.
     match /users/{userId} {
-      allow read: if signedInAs(userId);
-
-      // New accounts may be created by their owner, but cannot create a paid pass.
-      allow create: if signedInAs(userId)
-        && request.resource.data.hasAnnualPass == false
-        && !request.resource.data.keys().hasAny([
-          'passStartedAt', 'passExpiresAt', 'paymentRef', 'paymentProvider'
-        ]);
-
-      // Users can update game/profile data, but only the trusted server can change membership.
-      allow update: if signedInAs(userId) && membershipFieldsUnchanged();
+      allow read, create, update: if signedInAs(userId);
       allow delete: if false;
     }
 
-    // Payment records are written only by the Vercel Firebase Admin backend.
-    match /payments/{paymentId} {
-      allow read, write: if false;
-    }
+    // No payment collection or payment-specific membership rules are used by Realo.
 
     match /{document=**} {
       allow read, write: if false;
