@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   auth,
   db,
@@ -59,11 +59,11 @@ const ONBOARDING_SLIDES = [
   },
   {
     step: "05 / 05",
-    badge: "Stage 1 Free · Annual Pass",
-    title: "Start Free. Unlock the Full Journey.",
-    body: "Play Stage 1 on either career path for free. Unlock Stages 2–30 and expanded Virtual Bank access with the ₦10,000 annual pass.",
-    pillLabel: "Annual Pass",
-    pillValue: "₦10,000 / year · 365 days",
+    badge: "Full Journey · Free to Play",
+    title: "Start Your Real Estate Career.",
+    body: "Play all 30 stages across both career paths, build your skills, and grow your virtual real estate business.",
+    pillLabel: "Full Career Access",
+    pillValue: "All 30 Stages · Both Paths",
     cta: "Get Started →",
   },
 ];
@@ -1698,13 +1698,6 @@ export default function RealoSimulator() {
 
   const [activeTab, setActiveTab] = useState("home");
 
-  const [isAnnualMember, setIsAnnualMember] = useState(false);
-  const [passExpiresAt, setPassExpiresAt] = useState(null);
-  const [showAnnualGateway, setShowAnnualGateway] = useState(false);
-  const [pendingNextStage, setPendingNextStage] = useState(null);
-  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [paymentError, setPaymentError] = useState("");
-  const paymentCallbackRef = useRef("");
 
   const [showBankTeller, setShowBankTeller] = useState(false);
 
@@ -1787,8 +1780,6 @@ export default function RealoSimulator() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        setIsAnnualMember(false);
-        setPassExpiresAt(null);
         const displayName =
           user.displayName || user.email?.split("@")[0] || "Alex Mercer";
         setAuthUser({
@@ -1805,39 +1796,11 @@ export default function RealoSimulator() {
             if (d.avatarName) setAvatarName(d.avatarName);
             if (d.companyName) setCompanyName(d.companyName);
             if (d.startingPath) setStartingPath(d.startingPath);
-            const savedPassExpiry = d.passExpiresAt?.toDate
-              ? d.passExpiresAt.toDate()
-              : d.passExpiresAt
-                ? new Date(d.passExpiresAt)
-                : null;
-            const activePass =
-              d.hasAnnualPass === true &&
-              savedPassExpiry instanceof Date &&
-              !Number.isNaN(savedPassExpiry.getTime()) &&
-              savedPassExpiry.getTime() > Date.now();
-            setIsAnnualMember(activePass);
-            setPassExpiresAt(activePass ? savedPassExpiry : null);
-
-            // The $2,500 starter wallet is the only free wallet balance.
-            // Ignore any legacy/saved deposits unless the Annual Pass is active.
-            if (activePass) {
-              if (typeof d.walletCash === "number") setWalletCash(d.walletCash);
-              if (typeof d.totalCapitalInjected === "number") {
-                setTotalCapitalInjected(d.totalCapitalInjected);
-              }
-            } else {
-              setWalletCash(DEFAULT_STARTING_BALANCE);
-              setTotalCapitalInjected(DEFAULT_STARTING_BALANCE);
-              if (
-                d.walletCash !== DEFAULT_STARTING_BALANCE ||
-                d.totalCapitalInjected !== DEFAULT_STARTING_BALANCE
-              ) {
-                await updateDoc(userRef, {
-                  walletCash: DEFAULT_STARTING_BALANCE,
-                  totalCapitalInjected: DEFAULT_STARTING_BALANCE,
-                  updatedAt: serverTimestamp(),
-                });
-              }
+            // Restore the user's saved virtual wallet and progress. Legacy annual-pass
+            // fields are intentionally ignored now that the payment gate is removed.
+            if (typeof d.walletCash === "number") setWalletCash(d.walletCash);
+            if (typeof d.totalCapitalInjected === "number") {
+              setTotalCapitalInjected(d.totalCapitalInjected);
             }
             if (typeof d.buyerTrustScore === "number") {
               setBuyerTrustScore(d.buyerTrustScore);
@@ -1853,8 +1816,6 @@ export default function RealoSimulator() {
             if (Array.isArray(d.portfolio)) setPortfolio(d.portfolio);
             if (Array.isArray(d.hiredStaff)) setHiredStaff(d.hiredStaff);
           } else {
-            setIsAnnualMember(false);
-            setPassExpiresAt(null);
             await setDoc(userRef, {
               avatarName: displayName,
               email: user.email || "",
@@ -1877,80 +1838,12 @@ export default function RealoSimulator() {
         setScreen("game");
       } else {
         setAuthUser(null);
-        setIsAnnualMember(false);
-        setPassExpiresAt(null);
         setScreen("onboarding");
       }
     });
 
     return () => unsubscribe();
   }, []);
-
-  useEffect(() => {
-    if (!authUser?.uid || typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("paystack") !== "verify") return;
-
-    const reference = params.get("reference") || params.get("trxref");
-    if (!reference) {
-      setPaymentError("Paystack returned without a payment reference. If you were charged, contact support.");
-      setShowAnnualGateway(true);
-      return;
-    }
-    if (paymentCallbackRef.current === reference) return;
-    paymentCallbackRef.current = reference;
-
-    let cancelled = false;
-    (async () => {
-      try {
-        const idToken = await auth.currentUser?.getIdToken(true);
-        if (!idToken) throw new Error("Your sign-in session expired. Sign in again to verify this payment.");
-        const response = await fetch("/api/paystack/verify", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${idToken}`,
-          },
-          body: JSON.stringify({ reference }),
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.status !== "success" || result.passActive !== true) {
-          throw new Error(result.error || "Paystack has not confirmed this payment yet. You can retry verification.");
-        }
-        if (cancelled) return;
-        setIsAnnualMember(true);
-        setPassExpiresAt(result.passExpiresAt ? new Date(result.passExpiresAt) : null);
-        setShowAnnualGateway(false);
-        setPaymentError("");
-        window.history.replaceState({}, "", window.location.pathname);
-        showToast("Payment verified. Your Realo Annual Pass is now active!");
-      } catch (error) {
-        if (cancelled) return;
-        setPaymentError(error.message || "Payment verification failed.");
-        setShowAnnualGateway(true);
-        showToast(error.message || "Payment verification failed. Please try again.");
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-      if (paymentCallbackRef.current === reference) {
-        paymentCallbackRef.current = "";
-      }
-    };
-  }, [authUser?.uid]);
-
-  useEffect(() => {
-    if (
-      !isAnnualMember ||
-      !passExpiresAt ||
-      passExpiresAt.getTime() <= Date.now() ||
-      !pendingNextStage
-    ) return;
-    const stageToOpen = pendingNextStage;
-    setPendingNextStage(null);
-    openStage(stageToOpen, startingPath, unlockedStage);
-  }, [isAnnualMember, passExpiresAt, pendingNextStage]);
 
   const currentTier = useMemo(
     () => Math.min(6, Math.ceil(unlockedStage / 5)),
@@ -2185,11 +2078,6 @@ export default function RealoSimulator() {
     setPortfolio([]);
     setHiredStaff([]);
     setShowBankTeller(false);
-    setShowAnnualGateway(false);
-    setIsAnnualMember(false);
-    setPassExpiresAt(null);
-    setPendingNextStage(null);
-    setPaymentError("");
     setShowDictionaryDrawer(false);
     setScreen("auth");
     showToast("Signed out. Sign in anytime to continue.");
@@ -2224,42 +2112,7 @@ export default function RealoSimulator() {
     setShowBankTeller(true);
   }
 
-  async function handleConfirmAnnualPayment() {
-    if (!authUser?.uid || !auth.currentUser) {
-      setPaymentError("Please sign in before purchasing the Realo Annual Pass.");
-      return;
-    }
-    setIsProcessingPayment(true);
-    setPaymentError("");
-    try {
-      const idToken = await auth.currentUser.getIdToken(true);
-      const response = await fetch("/api/paystack/initialize", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${idToken}`,
-        },
-        body: JSON.stringify({ purpose: "annual_pass" }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.authorization_url) {
-        throw new Error(result.error || "Unable to start Paystack checkout. Please try again.");
-      }
-      window.location.assign(result.authorization_url);
-    } catch (error) {
-      setPaymentError(error.message || "Unable to connect to Paystack.");
-      setIsProcessingPayment(false);
-    }
-  }
-
   function handleFreeBankDeposit(amount) {
-    if (!isAnnualMember || !passExpiresAt || passExpiresAt.getTime() <= Date.now()) {
-      setShowBankTeller(false);
-      setPaymentError("");
-      setPendingNextStage(null);
-      setShowAnnualGateway(true);
-      return;
-    }
     const nextCash = walletCash + amount;
     const nextInjected = totalCapitalInjected + amount;
     setWalletCash(nextCash);
@@ -2299,17 +2152,6 @@ export default function RealoSimulator() {
   ) {
     if (stageNum > unlockedCap) {
       showToast(`Pass Stage ${unlockedCap} first to unlock Stage ${stageNum}!`);
-      return;
-    }
-    const hasActivePass =
-      isAnnualMember &&
-      passExpiresAt instanceof Date &&
-      !Number.isNaN(passExpiresAt.getTime()) &&
-      passExpiresAt.getTime() > Date.now();
-    if (stageNum > 1 && !hasActivePass) {
-      setPendingNextStage(stageNum);
-      setPaymentError("");
-      setShowAnnualGateway(true);
       return;
     }
     const deal = buildStage(stageNum, pathOverride);
@@ -2939,12 +2781,7 @@ export default function RealoSimulator() {
         }
       }
 
-      if (activeDeal.stageNumber === 1 && !isAnnualMember) {
-        setPendingNextStage(2);
-        setPaymentError("");
-        setShowAnnualGateway(true);
-        showToast("Stage 1 complete! Unlock Stages 2–30 with the ₦10,000 Annual Pass.");
-      } else if (activeDeal.stageNumber < 30) {
+      if (activeDeal.stageNumber < 30) {
         openStage(nextNum, startingPath, newUnlocked);
         showToast(
           evolved
@@ -2969,16 +2806,6 @@ export default function RealoSimulator() {
   }
 
   function handleDemoJumpTier() {
-    const hasActivePass =
-      isAnnualMember &&
-      passExpiresAt instanceof Date &&
-      !Number.isNaN(passExpiresAt.getTime()) &&
-      passExpiresAt.getTime() > Date.now();
-    if (!hasActivePass) {
-      setPaymentError("");
-      setShowAnnualGateway(true);
-      return;
-    }
     const nextStart = Math.min(26, Math.floor((unlockedStage - 1) / 5) * 5 + 6);
     const cashBoost =
       nextStart === 6
@@ -3494,7 +3321,7 @@ export default function RealoSimulator() {
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span className="rounded-full bg-[#0B1120] border border-white/10 px-2.5 py-0.5 text-[10px] font-extrabold text-[#D4A373]">
-                        {isAnnualMember ? "ANNUAL PASS ACTIVE" : "STAGE 1 FREE"}
+                        {"FULL ACCESS"}
                       </span>
                       <button
                         type="button"
@@ -3549,7 +3376,7 @@ export default function RealoSimulator() {
                         Choose Your Career Path
                       </h2>
                       <span className="text-[10px] font-semibold text-[#34D399]">
-                        {isAnnualMember ? "All 30 Stages Unlocked" : "Stage 1 Free · Both Paths"}
+                        {"All 30 Stages · Both Paths"}
                       </span>
                     </div>
 
@@ -3644,9 +3471,7 @@ export default function RealoSimulator() {
                         className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition"
                       >
                         <>
-                          <span>{unlockedStage > 1 && !isAnnualMember
-                            ? `Unlock Stage ${unlockedStage} · ₦10,000/year`
-                            : `Play Stage ${unlockedStage}`}</span>
+                          <span>{`Play Stage ${unlockedStage}`}</span>
                           <Icon name="chevronRight" className="w-4 h-4" />
                         </>
                       </button>
@@ -3713,7 +3538,7 @@ export default function RealoSimulator() {
                             const st = buildStage(num, startingPath);
                             const passed = passedStages.includes(num);
                             const current = num === unlockedStage;
-                            const locked = num > unlockedStage || (num > 1 && !isAnnualMember);
+                            const locked = num > unlockedStage;
 
                             return (
                               <li key={num} className="relative">
@@ -4529,7 +4354,7 @@ export default function RealoSimulator() {
                           {currentTierObj.avatarTitle}
                         </span>
                         <span className="rounded-md bg-[#0B1120] px-2 py-0.5 text-[10px] font-extrabold text-[#D4A373]">
-                          {isAnnualMember ? "ANNUAL PASS ACTIVE" : "STAGE 1 FREE"}
+                          {"FULL ACCESS"}
                         </span>
                       </div>
                       <input
@@ -4547,24 +4372,6 @@ export default function RealoSimulator() {
                       <p className="text-[11px] text-slate-400">
                         {currentTierObj.outfitDesc}
                       </p>
-                      {!isAnnualMember && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPendingNextStage(null);
-                            setPaymentError("");
-                            setShowAnnualGateway(true);
-                          }}
-                          className="rounded-lg bg-[#8B4513]/25 border border-[#A0522D]/40 px-2.5 py-1 text-[10px] font-bold text-[#E6CCB2]"
-                        >
-                          Unlock Annual Pass · ₦10,000/year
-                        </button>
-                      )}
-                      {isAnnualMember && passExpiresAt && (
-                        <p className="text-[10px] font-semibold text-[#34D399]">
-                          Pass active until {passExpiresAt.toLocaleDateString()}
-                        </p>
-                      )}
                     </div>
                   </div>
 
@@ -4808,87 +4615,6 @@ export default function RealoSimulator() {
         </main>
 
         {/* ============================================================== */}
-        {/* REALO ANNUAL PASS · PAYSTACK CHECKOUT                         */}
-        {/* ============================================================== */}
-        {showAnnualGateway && (
-          <div className="absolute inset-0 z-[60] flex items-center justify-center bg-[#060911]/90 p-5 backdrop-blur-md">
-            <div className="w-full max-w-md rounded-[28px] bg-[#0B1120] border border-[#D4A373]/30 p-5 shadow-2xl space-y-4">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="inline-flex rounded-full bg-[#34D399]/15 px-2.5 py-1 text-[10px] font-extrabold text-[#34D399]">
-                    REAlO ANNUAL PASS
-                  </span>
-                  <h2 className="mt-2 text-xl font-extrabold text-white">
-                    Unlock Your Full Career
-                  </h2>
-                  <p className="mt-1 text-xs text-slate-300">
-                    Stage 1 is free on both paths. One annual payment unlocks Stages 2–30 and expanded Virtual Bank deposits.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowAnnualGateway(false);
-                    setPendingNextStage(null);
-                    setPaymentError("");
-                  }}
-                  aria-label="Close annual pass"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white"
-                >
-                  <Icon name="x" className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-                <div className="flex items-end justify-between gap-2">
-                  <div>
-                    <p className="text-3xl font-extrabold text-white">₦10,000</p>
-                    <p className="text-xs text-slate-400">for 365 days · one payment</p>
-                  </div>
-                  <span className="rounded-full bg-[#8B4513]/30 border border-[#A0522D]/40 px-3 py-1 text-[10px] font-bold text-[#E6CCB2]">
-                    Paystack
-                  </span>
-                </div>
-                <div className="mt-3 space-y-2 text-xs text-slate-200">
-                  <p className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-[#34D399]" /> All 30 stages across both career paths</p>
-                  <p className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-[#34D399]" /> Expanded Virtual Bank deposits</p>
-                  <p className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-[#34D399]" /> Full dictionary and avatar progression</p>
-                </div>
-              </div>
-
-              {paymentError && (
-                <div className="rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200">
-                  <p>{paymentError}</p>
-                  {typeof window !== "undefined" &&
-                    new URLSearchParams(window.location.search).get("paystack") === "verify" && (
-                      <button
-                        type="button"
-                        onClick={() => window.location.reload()}
-                        className="mt-2 font-extrabold underline underline-offset-2"
-                      >
-                        Retry payment verification
-                      </button>
-                    )}
-                </div>
-              )}
-
-              <button
-                type="button"
-                disabled={isProcessingPayment}
-                onClick={handleConfirmAnnualPayment}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#A0522D] to-[#6B3410] py-3.5 text-sm font-extrabold text-white shadow-lg hover:brightness-110 disabled:opacity-60"
-              >
-                <Icon name="card" className="h-4 w-4" />
-                {isProcessingPayment ? "Connecting to Paystack…" : "Continue securely with Paystack"}
-              </button>
-              <p className="text-center text-[10px] text-slate-400">
-                Card, bank transfer and USSD options appear when supported by your Paystack account.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* ============================================================== */}
         {/* ============================================================== */}
         {/* VIRTUAL BANK TELLER         */}
         {/* ============================================================== */}
@@ -4898,7 +4624,7 @@ export default function RealoSimulator() {
               <div className="flex items-center justify-between">
                 <div>
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#34D399]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#34D399]">
-                    {isAnnualMember ? "Annual Pass Active · Expanded Deposits" : "Free Starter Capital · $2,500"}
+                    {"Virtual Capital · Add Funds Anytime"}
                   </span>
                   <h2 className="mt-1 text-lg font-extrabold text-white flex items-center gap-2">
                     <Icon name="bank" className="w-4 h-4 text-[#34D399]" />
@@ -4921,12 +4647,6 @@ export default function RealoSimulator() {
                 </span>
               </div>
 
-              {!isAnnualMember && (
-                <div className="rounded-xl border border-[#D4A373]/25 bg-[#8B4513]/15 p-3 text-xs text-slate-200">
-                  Your free $2,500 starter capital is already included in your wallet. Unlock the Annual Pass to access additional Virtual Bank deposits.
-                </div>
-              )}
-
               <div className="grid grid-cols-2 gap-2.5">
                 {BANK_DEPOSIT_AMOUNTS.map((item) => (
                   <button
@@ -4942,7 +4662,7 @@ export default function RealoSimulator() {
                       {item.tag}
                     </p>
                     <p className="text-[10px] text-slate-400 mt-1">
-                      {isAnnualMember ? "ANNUAL PASS DEPOSIT" : "UNLOCK WITH ANNUAL PASS"}
+                      {"ADD TO VIRTUAL WALLET"}
                     </p>
                   </button>
                 ))}
