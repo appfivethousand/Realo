@@ -20,6 +20,46 @@ import {
 
 const DEFAULT_STARTING_BALANCE = 2500;
 
+const REAL_ESTATE_PARTNERS = [
+  {
+    id: "northstar",
+    name: "Northstar Properties",
+    tagline: "Building Better Lives",
+    summary: "Premium residential and commercial properties across Nigeria.",
+    locations: "Lagos, Abuja, Port Harcourt",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+    website: "https://example.com",
+  },
+  {
+    id: "urbankey",
+    name: "UrbanKey Realty",
+    tagline: "Find your next address",
+    summary: "Discover quality homes and investment properties across Nigeria.",
+    locations: "Lagos, Abuja",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
+    website: "https://example.com",
+  },
+  {
+    id: "cedarstone",
+    name: "CedarStone Estates",
+    tagline: "Invest with confidence",
+    summary: "Thoughtfully selected properties for long-term real estate growth.",
+    locations: "Lagos, Abuja",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
+    website: "https://example.com",
+  },
+  {
+    id: "dreamhome",
+    name: "DreamHome Properties",
+    tagline: "Your dream home, our priority",
+    summary: "Helping buyers explore homes suited to their lifestyle and budget.",
+    locations: "Lagos, Abuja",
+    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85",
+    website: "https://example.com",
+  },
+];
+
+
 const ONBOARDING_SLIDES = [
   {
     step: "01 / 05",
@@ -833,6 +873,14 @@ function Icon({ name, className = "w-4 h-4", style }) {
         <svg {...props}>
           <line x1="22" y1="2" x2="11" y2="13" />
           <polygon points="22 2 15 22 11 13 2 9 22 2" />
+        </svg>
+      );
+    case "external":
+      return (
+        <svg {...props}>
+          <path d="M14 3h7v7" />
+          <path d="M10 14L21 3" />
+          <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
         </svg>
       );
     case "x":
@@ -1697,6 +1745,7 @@ export default function RealoSimulator() {
   const [authLoading, setAuthLoading] = useState(false);
 
   const [activeTab, setActiveTab] = useState("home");
+  const [partnerSpotlight, setPartnerSpotlight] = useState(null);
 
 
   const [showBankTeller, setShowBankTeller] = useState(false);
@@ -2780,6 +2829,15 @@ export default function RealoSimulator() {
           setHasNewTerms(true);
         }
       }
+
+      const spotlightPartner =
+        REAL_ESTATE_PARTNERS[
+          (activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length
+        ];
+      setPartnerSpotlight({
+        ...spotlightPartner,
+        completedStage: activeDeal.stageNumber,
+      });
 
       if (activeDeal.stageNumber < 30) {
         openStage(nextNum, startingPath, newUnlocked);
@@ -4330,6 +4388,108 @@ export default function RealoSimulator() {
           )}
 
           {/* ============================================================== */}
+          {/* PARTNERS TAB — FEATURED BRAND & PARTNER SUMMARIES               */}
+          {/* ============================================================== */}
+          {activeTab === "partners" && (
+            <div className="flex flex-col">
+              <AtmosphericHeader
+                onOpenDictionary={handleOpenDictionary}
+                unlockedTermsCount={unlockedDictionary.length}
+                hasNewTerms={hasNewTerms}
+                stageBadge={`Stage ${unlockedStage}/30`}
+                greeting="Real Estate Partners"
+                subtitle="Discover trusted real estate brands and opportunities."
+                compact
+              />
+              <div className="space-y-5 px-4 pt-3 pb-5">
+                <section className="overflow-hidden rounded-3xl border-2 border-[#D4A373] bg-[#0B1120] shadow-xl">
+                  <div className="relative">
+                    <img
+                      src={REAL_ESTATE_PARTNERS[0].image}
+                      alt={`${REAL_ESTATE_PARTNERS[0].name} featured property`}
+                      className="h-48 w-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-amber-400 to-[#D97706] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-[#0B1120] shadow">
+                      ★ Top Featured Partner
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent" />
+                  </div>
+                  <div className="space-y-3 p-4">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A373]">
+                        {REAL_ESTATE_PARTNERS[0].tagline}
+                      </p>
+                      <h2 className="mt-1 text-xl font-extrabold text-white">
+                        {REAL_ESTATE_PARTNERS[0].name}
+                      </h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200">
+                        {REAL_ESTATE_PARTNERS[0].summary}
+                      </p>
+                      <p className="mt-2 text-[11px] text-sky-200">
+                        <Icon name="building" className="mr-1 inline h-3.5 w-3.5 text-amber-400" />
+                        {REAL_ESTATE_PARTNERS[0].locations}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => window.open(REAL_ESTATE_PARTNERS[0].website, "_blank", "noopener,noreferrer")}
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-[#D97706] py-3 text-sm font-extrabold text-[#0B1120] shadow hover:brightness-110"
+                    >
+                      <Icon name="external" className="h-4 w-4" />
+                      Explore Partner
+                    </button>
+                  </div>
+                </section>
+
+                <section className="space-y-3">
+                  <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
+                    <span className="h-6 w-1 rounded-full bg-[#D4A373]" />
+                    More Partners
+                  </h2>
+                  {REAL_ESTATE_PARTNERS.slice(1).map((partner) => (
+                    <article
+                      key={partner.id}
+                      className="overflow-hidden rounded-2xl border border-sky-700/80 bg-gradient-to-br from-[#102B50] to-[#0B1120] shadow-lg"
+                    >
+                      <div className="flex items-stretch">
+                        <img
+                          src={partner.image}
+                          alt={`${partner.name} property`}
+                          className="w-24 shrink-0 object-cover"
+                          loading="lazy"
+                        />
+                        <div className="min-w-0 flex-1 p-3">
+                          <h3 className="text-sm font-extrabold text-white">
+                            {partner.name}
+                          </h3>
+                          <p className="mt-1 text-[11px] leading-relaxed text-slate-200">
+                            {partner.summary}
+                          </p>
+                          <p className="mt-1.5 text-[10px] text-sky-200">
+                            {partner.locations}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => window.open(partner.website, "_blank", "noopener,noreferrer")}
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-400 px-3 py-1.5 text-[10px] font-extrabold text-amber-300 hover:bg-amber-400/10"
+                          >
+                            <Icon name="external" className="h-3 w-3" />
+                            Partner
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </section>
+                <p className="rounded-xl border border-white/10 bg-[#0B1120] p-3 text-[10px] leading-relaxed text-slate-400">
+                  Partner listings are promotional. You choose whether to visit an external partner website.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* ============================================================== */}
           {/* TAB 3: AVATAR PROFILE, EVOLUTION GRID & TEAM                   */}
           {/* ============================================================== */}
           {activeTab === "profile" && (
@@ -4906,13 +5066,69 @@ export default function RealoSimulator() {
           </div>
         )}
 
+        {partnerSpotlight && (
+          <div className="absolute inset-0 z-[60] flex items-center justify-center bg-[#060911]/90 p-4 backdrop-blur-sm">
+            <div className="w-full max-w-sm overflow-hidden rounded-3xl border-2 border-[#D4A373] bg-[#0B1120] shadow-2xl">
+              <div className="relative">
+                <img
+                  src={partnerSpotlight.image}
+                  alt={`${partnerSpotlight.name} featured property`}
+                  className="h-44 w-full object-cover"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#0B1120]">
+                  Stage {partnerSpotlight.completedStage} Complete · Partner Spotlight
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent" />
+              </div>
+              <div className="space-y-3 p-5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A373]">
+                  {partnerSpotlight.tagline}
+                </p>
+                <h2 className="text-xl font-extrabold text-white">
+                  {partnerSpotlight.name}
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-200">
+                  {partnerSpotlight.summary}
+                </p>
+                <div className="grid grid-cols-1 gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPartnerSpotlight(null);
+                      setActiveTab("partners");
+                    }}
+                    className="w-full rounded-2xl bg-gradient-to-r from-amber-400 to-[#D97706] py-3 text-sm font-extrabold text-[#0B1120]"
+                  >
+                    View Partners
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.open(partnerSpotlight.website, "_blank", "noopener,noreferrer")}
+                    className="w-full rounded-2xl border border-amber-400 py-3 text-sm font-bold text-amber-300"
+                  >
+                    Explore Partner
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPartnerSpotlight(null)}
+                    className="w-full py-2 text-xs font-semibold text-slate-400 hover:text-white"
+                  >
+                    Continue Playing
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* ============================================================== */}
-        {/* PERMANENTLY FIXED 3-ICON BOTTOM NAVIGATION BAR                 */}
+        {/* PERMANENTLY FIXED 4-ICON BOTTOM NAVIGATION BAR                 */}
         {/* ============================================================== */}
         <nav className="shrink-0 z-30 flex items-center justify-around border-t px-6 py-3 bg-[#0B1120] border-white/10 text-white">
           {[
             { id: "home", label: "Home", icon: "home" },
             { id: "deal", label: "Deal Room", icon: "building" },
+            { id: "partners", label: "Partners", icon: "building" },
             { id: "profile", label: "Profile", icon: "user" },
           ].map(({ id, label, icon }) => {
             const active = activeTab === id;
