@@ -1,0 +1,76 @@
+REALO EDUCATOR ADMIN MODE — SETUP NOTES
+======================================
+
+Included files (copy into your repository at these exact paths):
+
+  src/RealoSimulator.jsx
+  api/educators/redeem.js
+  api/educators/questions.js
+  lib/educators.js
+  firestore.rules
+  scripts/create-educator-code.mjs
+
+WHAT THIS UPDATE DOES
+--------------------
+- Adds a rotating real-estate finance and growth insight section above
+  “Choose Your Career Path”. The insight loop is adapted from professional
+  material from RICS, CFA Institute, and International Valuation Standards.
+- Adds one-time dedicated educator code redemption, linked to a signed-in
+  Firebase account.
+- Gives verified educator accounts a restricted editor for 30 stages:
+  prompt, four answer choices, correct answer, explanation, and a per-stage
+  property environment / real-world location (up to 120 characters).
+- Saved educator questions are presented as a learning check before that
+  educator account opens each game stage. Correct answer displays the authored
+  explanation before the player continues.
+- Educator accounts cannot edit partner information, partner ads, Realo branding,
+  or other educator accounts. Partner placements remain company-controlled.
+- Normal user accounts retain the regular Realo gameplay and UI.
+- Educator codes and saved question banks are server-only; the client cannot
+  read/write those Firestore collections directly.
+
+DEPLOYMENT
+----------
+1. Replace/add the listed files in your GitHub repository. The JSX file belongs
+   at src/RealoSimulator.jsx (not at the repository root).
+2. Ensure Vercel has FIREBASE_SERVICE_ACCOUNT set to a complete Firebase Admin
+   service-account JSON for the Realo Firebase project (realo-4c5aa). This is a
+   server-side environment variable only. If it was removed during the earlier
+   payment-feature cleanup, add it back for educator APIs.
+3. Deploy the updated firestore.rules to the Realo Firebase project. They retain
+   existing user-profile permissions and explicitly deny client access to
+   educatorCodes and educatorAccounts. The Vercel API uses Firebase Admin.
+4. Redeploy on Vercel.
+
+CREATING A DEDICATED EDUCATOR CODE (COMPANY-ONLY)
+-------------------------------------------------
+From the repository root, run:
+
+  node scripts/create-educator-code.mjs "Example Real Estate Academy"
+
+The script prints:
+- privateCodeToDeliver: the plaintext code. Keep it private and deliver it only
+  to the assigned educator.
+- firestoreDocumentId: the SHA-256 hash to use as the document ID.
+- documentFields: brandName, enabled=true, usedBy=null.
+
+In Firebase Console → Firestore, create a document:
+- Collection: educatorCodes
+- Document ID: the exact firestoreDocumentId printed by the script
+- Fields: brandName (string), enabled (boolean true), usedBy (null)
+
+Do NOT put the plaintext code into Firestore, source code, or GitHub. The
+educator first creates an ordinary Realo account, then signs in and enters their
+code into the optional “Educational Administrator Code” field. The code is
+redeemed once and bound to that Firebase UID. Later sign-ins detect the linked
+educator account automatically. The same code cannot be claimed by another UID.
+
+IMPORTANT
+---------
+- Company brand advertisements/partner records are not editable from the educator
+  dashboard. This update does not add an educator-facing partner CMS.
+- The first-time educator question bank contains clearly marked starter
+  placeholders; the educator should replace them with their actual questions.
+  Each stage may also specify a location (for example, Accra, Ghana or Dubai
+  Marina, UAE); that location is shown on the stage property scene and brief.
+- Test the new educator flow in a staging deployment before public release.
