@@ -65,14 +65,106 @@ const REAL_ESTATE_PARTNERS = [
 
 
 const REAL_ESTATE_GROWTH_TIPS = [
-  { text: "Buy assets that produce cash flow, not just assets that look impressive. Let the numbers lead the decision.", source: "Realo Learning Insight · Real Estate Finance" },
-  { text: "The first rule of property investing is due diligence: verify ownership, location, costs, and demand before committing.", source: "Realo Learning Insight · Global Property Practice" },
-  { text: "Build wealth patiently. A sustainable property strategy is stronger than a rushed deal built on assumptions.", source: "Realo Learning Insight · Long-Term Investing" },
-  { text: "Know your net yield after taxes, maintenance, vacancy, and financing. Gross rent alone can mislead you.", source: "Realo Learning Insight · Rental Finance" },
-  { text: "Protect your downside first. Keep reserves for repairs, delays, and unexpected costs before expanding a portfolio.", source: "Realo Learning Insight · Risk Management" },
-  { text: "Location matters—but so do affordability, infrastructure, legal title, and the real needs of the people who will use the property.", source: "Realo Learning Insight · Global Real Estate" },
-  { text: "Your financial growth improves when you learn to negotiate, track every cost, and make decisions from evidence.", source: "Realo Learning Insight · Investor Discipline" },
-  { text: "Start with knowledge and consistency. Every carefully evaluated deal strengthens your judgment for the next one.", source: "Realo Learning Insight · Wealth Building" },
+  { text: "It always seems impossible until it’s done.", source: "Nelson Mandela" },
+  { text: "The secret of getting ahead is getting started.", source: "Mark Twain" },
+  { text: "Great things are done by a series of small things brought together.", source: "Vincent van Gogh" },
+  { text: "You are never too old to set another goal or to dream a new dream.", source: "C. S. Lewis" },
+  { text: "The future depends on what you do today.", source: "Mahatma Gandhi" },
+  { text: "Well done is better than well said.", source: "Benjamin Franklin" },
+  { text: "Act as if what you do makes a difference. It does.", source: "William James" },
+  { text: "Believe you can and you’re halfway there.", source: "Theodore Roosevelt" },
+  { text: "It is never too late to be what you might have been.", source: "George Eliot" },
+  { text: "The way to get started is to quit talking and begin doing.", source: "Walt Disney" },
+  { text: "Dream big and dare to fail.", source: "Norman Vaughan" },
+  { text: "The only limit to our realization of tomorrow is our doubts of today.", source: "Franklin D. Roosevelt" },
+  { text: "Do what you can, with what you have, where you are.", source: "Theodore Roosevelt" },
+  { text: "Success is the sum of small efforts, repeated day in and day out.", source: "Robert Collier" },
+  { text: "If opportunity does not knock, build a door.", source: "Milton Berle" },
+  { text: "Energy and persistence conquer all things.", source: "Benjamin Franklin" },
+  { text: "The harder I work, the luckier I get.", source: "Samuel Goldwyn" },
+  { text: "Don’t watch the clock; do what it does. Keep going.", source: "Sam Levenson" },
+  { text: "Nothing will work unless you do.", source: "Maya Angelou" },
+  { text: "Start where you are. Use what you have. Do what you can.", source: "Arthur Ashe" },
+  { text: "A journey of a thousand miles begins with a single step.", source: "Lao Tzu" },
+  { text: "Great minds have purpose; others have wishes.", source: "Washington Irving" },
+  { text: "The best way out is always through.", source: "Robert Frost" },
+  { text: "Perseverance is not a long race; it is many short races one after the other.", source: "Walter Elliot" },
+  { text: "You miss 100% of the shots you don’t take.", source: "Wayne Gretzky" },
+  { text: "Failure is simply the opportunity to begin again, this time more intelligently.", source: "Henry Ford" },
+  { text: "Our greatest glory is not in never falling, but in rising every time we fall.", source: "Confucius" },
+  { text: "Fall seven times, stand up eight.", source: "Japanese proverb" },
+  { text: "Courage is resistance to fear, mastery of fear—not absence of fear.", source: "Mark Twain" },
+  { text: "Nothing is impossible; the word itself says ‘I’m possible!’", source: "Audrey Hepburn" },
+  { text: "If you can dream it, you can do it.", source: "Walt Disney" },
+  { text: "The only way to do great work is to love what you do.", source: "Steve Jobs" },
+  { text: "Your time is limited, so don’t waste it living someone else’s life.", source: "Steve Jobs" },
+  { text: "Stay hungry. Stay foolish.", source: "Steve Jobs" },
+  { text: "Whether you think you can or you think you can’t, you’re right.", source: "Henry Ford" },
+  { text: "Quality means doing it right when no one is looking.", source: "Henry Ford" },
+  { text: "If you want to lift yourself up, lift up someone else.", source: "Booker T. Washington" },
+  { text: "The most effective way to do it, is to do it.", source: "Amelia Earhart" },
+  { text: "You must do the thing you think you cannot do.", source: "Eleanor Roosevelt" },
+  { text: "No one can make you feel inferior without your consent.", source: "Eleanor Roosevelt" },
+  { text: "The future belongs to those who believe in the beauty of their dreams.", source: "Eleanor Roosevelt" },
+  { text: "Keep your face always toward the sunshine—and shadows will fall behind you.", source: "Walt Whitman" },
+  { text: "Do not wait to strike till the iron is hot; make it hot by striking.", source: "William Butler Yeats" },
+  { text: "The only place success comes before work is in the dictionary.", source: "Vidal Sassoon" },
+  { text: "Action is the foundational key to all success.", source: "Pablo Picasso" },
+  { text: "Inspiration exists, but it has to find you working.", source: "Pablo Picasso" },
+  { text: "What you get by achieving your goals is not as important as what you become.", source: "Zig Ziglar" },
+  { text: "You don’t have to be great to start, but you have to start to be great.", source: "Zig Ziglar" },
+  { text: "People often say motivation doesn’t last. Well, neither does bathing—that’s why we recommend it daily.", source: "Zig Ziglar" },
+  { text: "A goal without a plan is just a wish.", source: "Antoine de Saint-Exupéry" },
+  { text: "Perfection is not attainable, but if we chase perfection we can catch excellence.", source: "Vince Lombardi" },
+  { text: "The difference between the impossible and the possible lies in a person’s determination.", source: "Tommy Lasorda" },
+  { text: "The only thing we have to fear is fear itself.", source: "Franklin D. Roosevelt" },
+  { text: "The best preparation for tomorrow is doing your best today.", source: "H. Jackson Brown Jr." },
+  { text: "Do not be embarrassed by your failures, learn from them and start again.", source: "Richard Branson" },
+  { text: "Business opportunities are like buses, there’s always another one coming.", source: "Richard Branson" },
+  { text: "You don’t learn to walk by following rules. You learn by doing, and by falling over.", source: "Richard Branson" },
+  { text: "If you’re not making mistakes, then you’re not making decisions.", source: "Catherine Cook" },
+  { text: "The way to achieve your own success is to be willing to help somebody else get it first.", source: "Iyanla Vanzant" },
+  { text: "If you can’t, you must. If you must, you can.", source: "Tony Robbins" },
+  { text: "Setting goals is the first step in turning the invisible into the visible.", source: "Tony Robbins" },
+  { text: "It is in your moments of decision that your destiny is shaped.", source: "Tony Robbins" },
+  { text: "The path to success is to take massive, determined action.", source: "Tony Robbins" },
+  { text: "Don’t be afraid to give up the good to go for the great.", source: "John D. Rockefeller" },
+  { text: "I do not think there is any other quality so essential to success as persistence.", source: "John D. Rockefeller" },
+  { text: "The most important thing is to be able to sacrifice what you are for what you will become.", source: "Eric Thomas" },
+  { text: "When you want to succeed as bad as you want to breathe, then you’ll be successful.", source: "Eric Thomas" },
+  { text: "Everybody has a plan until they get punched in the mouth.", source: "Mike Tyson" },
+  { text: "The only person you are destined to become is the person you decide to be.", source: "Ralph Waldo Emerson" },
+  { text: "Do not go where the path may lead; go instead where there is no path and leave a trail.", source: "Ralph Waldo Emerson" },
+  { text: "The creation of a thousand forests is in one acorn.", source: "Ralph Waldo Emerson" },
+  { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", source: "Ralph Waldo Emerson" },
+  { text: "Knowing is not enough; we must apply. Willing is not enough; we must do.", source: "Johann Wolfgang von Goethe" },
+  { text: "Whatever you can do, or dream you can, begin it.", source: "Johann Wolfgang von Goethe" },
+  { text: "Nothing great was ever achieved without enthusiasm.", source: "Ralph Waldo Emerson" },
+  { text: "The secret of success is to do the common thing uncommonly well.", source: "John D. Rockefeller Jr." },
+  { text: "Success is walking from failure to failure with no loss of enthusiasm.", source: "Winston Churchill" },
+  { text: "Continuous effort—not strength or intelligence—is the key to unlocking our potential.", source: "Winston Churchill" },
+  { text: "Never, never, never give up.", source: "Winston Churchill" },
+  { text: "We make a living by what we get, but we make a life by what we give.", source: "Winston Churchill" },
+  { text: "The man who moves a mountain begins by carrying away small stones.", source: "Confucius" },
+  { text: "It does not matter how slowly you go as long as you do not stop.", source: "Confucius" },
+  { text: "Choose a job you love, and you will never have to work a day in your life.", source: "Confucius" },
+  { text: "The secret of change is to focus all of your energy not on fighting the old, but on building the new.", source: "Socrates" },
+  { text: "He who conquers himself is the mightiest warrior.", source: "Confucius" },
+  { text: "If you have the courage to begin, you have the courage to succeed.", source: "David Viscott" },
+  { text: "You can’t build a reputation on what you are going to do.", source: "Henry Ford" },
+  { text: "The best revenge is massive success.", source: "Frank Sinatra" },
+  { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", source: "Winston Churchill" },
+  { text: "The mind is everything. What you think you become.", source: "Buddha" },
+  { text: "Thousands of candles can be lit from a single candle, and the life of the candle will not be shortened.", source: "Buddha" },
+  { text: "The only way to discover the limits of the possible is to go beyond them into the impossible.", source: "Arthur C. Clarke" },
+  { text: "Great achievement is usually born of great sacrifice, and is never the result of selfishness.", source: "Napoleon Hill" },
+  { text: "Whatever the mind can conceive and believe, it can achieve.", source: "Napoleon Hill" },
+  { text: "Strength and growth come only through continuous effort and struggle.", source: "Napoleon Hill" },
+  { text: "A winner is a dreamer who never gives up.", source: "Nelson Mandela" },
+  { text: "Education is the most powerful weapon which you can use to change the world.", source: "Nelson Mandela" },
+  { text: "It is better to fail in originality than to succeed in imitation.", source: "Herman Melville" },
+  { text: "The value of an idea lies in the using of it.", source: "Thomas Edison" },
+  { text: "Genius is one percent inspiration and ninety-nine percent perspiration.", source: "Thomas Edison" }
 ];
 
 const EDUCATOR_DEFAULT_QUESTIONS = Array.from({ length: 30 }, (_, index) => ({
@@ -1794,7 +1886,13 @@ export default function RealoSimulator() {
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const educatorSessionRef = useRef(false);
+  const companyManagerSessionRef = useRef(false);
   const [educatorCode, setEducatorCode] = useState("");
+  const [companyManagementCode, setCompanyManagementCode] = useState("");
+  const [isCompanyManager, setIsCompanyManager] = useState(false);
+  const [companyManagementStatus, setCompanyManagementStatus] = useState("");
+  const [companyManagementLoading, setCompanyManagementLoading] = useState(false);
+  const [newCompanyManagementCode, setNewCompanyManagementCode] = useState("");
   const [isEducationalAdmin, setIsEducationalAdmin] = useState(false);
   const [educatorBrandName, setEducatorBrandName] = useState("Educational Account");
   const [educatorQuestions, setEducatorQuestions] = useState(EDUCATOR_DEFAULT_QUESTIONS);
@@ -1949,31 +2047,45 @@ export default function RealoSimulator() {
         } catch (err) {
           console.error("Failed to fetch user document:", err);
         }
-        if (educatorSessionRef.current) {
+        if (companyManagerSessionRef.current) {
+          setIsCompanyManager(true);
+          setScreen("companyManagement");
+        } else if (educatorSessionRef.current) {
           setScreen("educatorAdmin");
         } else {
           try {
             const token = await user.getIdToken();
-            const educatorResponse = await fetch("/api/educators/questions", { headers: { Authorization: `Bearer ${token}` } });
-            if (educatorResponse.ok) {
-              const educatorPayload = await educatorResponse.json();
-              educatorSessionRef.current = true;
-              setIsEducationalAdmin(true);
-              setEducatorBrandName(educatorPayload.brandName || "Educational Account");
-              setEducatorQuestions(Array.isArray(educatorPayload.questions) && educatorPayload.questions.length === 30 ? educatorPayload.questions : EDUCATOR_DEFAULT_QUESTIONS);
-              setScreen("educatorAdmin");
+            const managementResponse = await fetch("/api/company-management/access", { headers: { Authorization: `Bearer ${token}` } });
+            const managementPayload = managementResponse.ok ? await managementResponse.json() : { isCompanyManager: false };
+            if (managementPayload.isCompanyManager) {
+              companyManagerSessionRef.current = true;
+              setIsCompanyManager(true);
+              setScreen("companyManagement");
             } else {
-              setIsEducationalAdmin(false);
-              setScreen("game");
+              const educatorResponse = await fetch("/api/educators/questions", { headers: { Authorization: `Bearer ${token}` } });
+              if (educatorResponse.ok) {
+                const educatorPayload = await educatorResponse.json();
+                educatorSessionRef.current = true;
+                setIsEducationalAdmin(true);
+                setEducatorBrandName(educatorPayload.brandName || "Educational Account");
+                setEducatorQuestions(Array.isArray(educatorPayload.questions) && educatorPayload.questions.length === 30 ? educatorPayload.questions : EDUCATOR_DEFAULT_QUESTIONS);
+                setScreen("educatorAdmin");
+              } else {
+                setIsEducationalAdmin(false);
+                setScreen("game");
+              }
             }
           } catch {
             setIsEducationalAdmin(false);
+            setIsCompanyManager(false);
             setScreen("game");
           }
         }
       } else {
         educatorSessionRef.current = false;
+        companyManagerSessionRef.current = false;
         setIsEducationalAdmin(false);
+        setIsCompanyManager(false);
         setAuthUser(null);
         setScreen("onboarding");
       }
@@ -2032,7 +2144,7 @@ export default function RealoSimulator() {
   useEffect(() => {
     const timer = setInterval(() => {
       setGrowthTipIndex((index) => (index + 1) % REAL_ESTATE_GROWTH_TIPS.length);
-    }, 6500);
+    }, 18000);
     return () => clearInterval(timer);
   }, []);
 
@@ -2191,6 +2303,67 @@ export default function RealoSimulator() {
     }
   }
 
+  async function requestCompanyManagementAccess(user, passcode) {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/company-management/access", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ passcode }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Company management code was not accepted.");
+    companyManagerSessionRef.current = true;
+    setIsCompanyManager(true);
+    setCompanyManagementStatus("Management access activated for this account.");
+    setScreen("companyManagement");
+    return payload;
+  }
+
+  async function loadCompanyManagementStatus(user) {
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch("/api/company-management/access", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) { setIsCompanyManager(false); return false; }
+      const payload = await response.json();
+      if (payload.isCompanyManager) {
+        setIsCompanyManager(true);
+        setCompanyManagementStatus("You have Company Management access.");
+        setScreen("companyManagement");
+        return true;
+      }
+    } catch { /* Normal player sign-in remains available if the management endpoint is unavailable. */ }
+    setIsCompanyManager(false);
+    return false;
+  }
+
+  async function saveCompanyManagementCode() {
+    const nextCode = newCompanyManagementCode.trim();
+    if (nextCode.length < 8) {
+      setCompanyManagementStatus("The new passcode must be at least 8 characters.");
+      return;
+    }
+    setCompanyManagementLoading(true);
+    setCompanyManagementStatus("");
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const response = await fetch("/api/company-management/access", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ newPasscode: nextCode }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "The passcode could not be changed.");
+      setNewCompanyManagementCode("");
+      setCompanyManagementStatus("Company passcode changed. The new code is required for future management access.");
+    } catch (error) {
+      setCompanyManagementStatus(error.message || "Could not change the passcode.");
+    } finally {
+      setCompanyManagementLoading(false);
+    }
+  }
+
   async function handleAuthFormSubmit(e) {
     e.preventDefault();
     const emailClean = authFormEmail.trim().toLowerCase();
@@ -2240,27 +2413,45 @@ export default function RealoSimulator() {
           email: emailClean,
         });
         setAvatarName(cleanName);
-        setScreen("game");
-        showToast(`Welcome, ${cleanName}! Your full Realo career is ready.`);
+        if (companyManagementCode.trim()) {
+          await requestCompanyManagementAccess(cred.user, companyManagementCode.trim());
+          showToast("Company Management access activated.");
+        } else {
+          setScreen("game");
+          showToast(`Welcome, ${cleanName}! Your full Realo career is ready.`);
+        }
       } else {
         if (educatorCode.trim()) educatorSessionRef.current = true;
         const credential = await signInWithEmailAndPassword(auth, emailClean, authFormPin);
         signInSucceeded = true;
-        if (educatorCode.trim()) {
+        if (companyManagementCode.trim()) {
+          await requestCompanyManagementAccess(credential.user, companyManagementCode.trim());
+          showToast("Company Management access activated.");
+        } else if (educatorCode.trim()) {
           await redeemEducatorAccess(credential.user, educatorCode.trim());
           showToast("Educational administrator access activated.");
         } else {
-          setIsEducationalAdmin(false);
-          setScreen("game");
-          showToast("Welcome back! Cloud progress loaded.");
+          const managerAlreadyAuthorized = await loadCompanyManagementStatus(credential.user);
+          if (!managerAlreadyAuthorized) {
+            setIsEducationalAdmin(false);
+            setScreen("game");
+            showToast("Welcome back! Cloud progress loaded.");
+          }
         }
       }
     } catch (err) {
-      if (educatorCode.trim() && signInSucceeded) {
+      if ((educatorCode.trim() || companyManagementCode.trim()) && signInSucceeded) {
         educatorSessionRef.current = false;
         setIsEducationalAdmin(false);
+        companyManagerSessionRef.current = false;
+        setIsCompanyManager(false);
         setScreen("game");
-        showToast(err.message || "Educator code could not be redeemed. You are signed in as a regular Realo user.");
+        showToast(err.message || "The administrator code could not be redeemed. You are signed in as a regular Realo user.");
+      } else if (authMode === "signup" && companyManagementCode.trim() && auth.currentUser?.email?.toLowerCase() === emailClean) {
+        companyManagerSessionRef.current = false;
+        setIsCompanyManager(false);
+        setScreen("game");
+        showToast(err.message || "Your account was created, but the Company Management code was not accepted. You are signed in as a regular Realo user.");
       } else if (educatorCode.trim()) {
         educatorSessionRef.current = false;
         setAuthError(mapFirebaseAuthError(err.code));
@@ -2274,6 +2465,8 @@ export default function RealoSimulator() {
 
   async function handleSignOut() {
     educatorSessionRef.current = false;
+    companyManagerSessionRef.current = false;
+    setIsCompanyManager(false);
     setIsEducationalAdmin(false);
     try {
       await signOut(auth);
@@ -3495,6 +3688,20 @@ export default function RealoSimulator() {
                   />
                 </div>
 
+                <div>
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
+                    Company Management Passcode (optional)
+                  </label>
+                  <input
+                    type="password"
+                    value={companyManagementCode}
+                    onChange={(e) => setCompanyManagementCode(e.target.value)}
+                    placeholder="Enter shared company management code"
+                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-[#D4A373]/30 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
+                  />
+                  <p className="mt-1 text-[10px] text-slate-500">Leave empty for normal Realo access. Code holders can access and change the shared passcode.</p>
+                </div>
+
                 {authMode === "signin" && (
                   <div>
                     <label className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
@@ -3532,6 +3739,26 @@ export default function RealoSimulator() {
             </div>
 
             <div className="h-2" />
+          </div>
+        )}
+
+        {screen === "companyManagement" && isCompanyManager && (
+          <div className="absolute inset-0 z-50 flex flex-col overflow-y-auto bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-4 text-white">
+            <div className="mx-auto w-full max-w-lg space-y-4 pb-6">
+              <header className="rounded-2xl border border-[#D4A373]/30 bg-[#111D30] p-4">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">Realo · Company Management</p>
+                <h1 className="mt-1 text-xl font-extrabold">Management Portal</h1>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">Manage the shared access passcode. Anyone who knows the active code can access this portal and change the code for future access.</p>
+              </header>
+              <section className="space-y-3 rounded-2xl border border-white/10 bg-[#111D30] p-4">
+                <div><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Change shared management passcode</p><p className="mt-1 text-xs text-slate-400">Use at least 8 characters. The current passcode is never displayed.</p></div>
+                <input type="password" value={newCompanyManagementCode} onChange={(e) => setNewCompanyManagementCode(e.target.value)} placeholder="Enter new management passcode" minLength={8} className="w-full rounded-xl border border-white/10 bg-[#0B1120] px-3 py-3 text-xs tracking-widest text-white outline-none focus:border-[#D4A373]/50" />
+                <button type="button" onClick={saveCompanyManagementCode} disabled={companyManagementLoading || newCompanyManagementCode.trim().length < 8} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3.5 text-xs font-extrabold text-[#0B1120] disabled:opacity-50">{companyManagementLoading ? "Changing passcode…" : "Change Management Passcode"}</button>
+                {companyManagementStatus && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/10 px-3 py-2 text-xs text-[#E6CCB2]">{companyManagementStatus}</p>}
+              </section>
+              <button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="w-full rounded-2xl border border-white/10 py-3 text-xs font-bold text-slate-200">Return to Realo Game</button>
+              <button type="button" onClick={handleSignOut} className="w-full py-2 text-xs font-bold text-slate-500">Sign Out</button>
+            </div>
           </div>
         )}
 
@@ -3706,9 +3933,13 @@ export default function RealoSimulator() {
                       <p className="text-[9px] font-semibold text-slate-500">Real estate finance & growth insights · Rotating</p>
                     </div>
                   </div>
-                  <p key={growthTipIndex} className="mt-3 text-xs font-semibold leading-relaxed text-white">“{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].text}”</p>
-                  <p className="mt-2 text-[9px] font-bold uppercase tracking-wide text-slate-400">{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].source}</p>
-                  <div className="mt-2 flex gap-1">{REAL_ESTATE_GROWTH_TIPS.map((tip, index) => <span key={index} className={`h-1 rounded-full transition-all ${index === growthTipIndex ? "w-5 bg-[#D4A373]" : "w-1.5 bg-white/15"}`} />)}</div>
+                  <p key={growthTipIndex} className="mt-3 min-h-[3.5rem] text-sm font-semibold leading-relaxed text-white">“{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].text}”</p>
+                  <p className="mt-2 text-[10px] font-bold tracking-wide text-[#D4A373]">— {REAL_ESTATE_GROWTH_TIPS[growthTipIndex].source}</p>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <button type="button" aria-label="Previous motivational quote" onClick={() => setGrowthTipIndex((index) => (index - 1 + REAL_ESTATE_GROWTH_TIPS.length) % REAL_ESTATE_GROWTH_TIPS.length)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/15 active:scale-95 transition"><Icon name="chevron-left" className="h-4 w-4" /></button>
+                    <span className="text-[10px] font-semibold tabular-nums text-slate-400">{growthTipIndex + 1} / {REAL_ESTATE_GROWTH_TIPS.length}</span>
+                    <button type="button" aria-label="Next motivational quote" onClick={() => setGrowthTipIndex((index) => (index + 1) % REAL_ESTATE_GROWTH_TIPS.length)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/15 active:scale-95 transition"><Icon name="chevron-right" className="h-4 w-4" /></button>
+                  </div>
                 </section>
 
                 {unlockedStage <= 5 && (
