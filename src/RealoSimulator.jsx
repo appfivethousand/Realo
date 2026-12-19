@@ -23,6 +23,7 @@ const DEFAULT_STARTING_BALANCE = 2500;
 const REAL_ESTATE_PARTNERS = [
   {
     id: "northstar",
+    category: "developer",
     name: "Northstar Properties",
     tagline: "Building Better Lives",
     summary: "Premium residential and commercial properties across Nigeria.",
@@ -32,6 +33,7 @@ const REAL_ESTATE_PARTNERS = [
   },
   {
     id: "urbankey",
+    category: "property",
     name: "UrbanKey Realty",
     tagline: "Find your next address",
     summary: "Discover quality homes and investment properties across Nigeria.",
@@ -41,6 +43,7 @@ const REAL_ESTATE_PARTNERS = [
   },
   {
     id: "cedarstone",
+    category: "land",
     name: "CedarStone Estates",
     tagline: "Invest with confidence",
     summary: "Thoughtfully selected properties for long-term real estate growth.",
@@ -50,6 +53,7 @@ const REAL_ESTATE_PARTNERS = [
   },
   {
     id: "dreamhome",
+    category: "property",
     name: "DreamHome Properties",
     tagline: "Your dream home, our priority",
     summary: "Helping buyers explore homes suited to their lifestyle and budget.",
@@ -185,6 +189,27 @@ const CAREER_TIERS = [
 ];
 
 const DICTIONARY_LIST = [
+  {
+    term: "Allocation Slice",
+    tier: 1,
+    meaning: "The portion of your available money set aside or committed to a specific property deal.",
+    example: "If you have $2,500 and commit $1,200 to a plot, that $1,200 is your allocation slice.",
+    tip: "Keep enough cash aside for operating costs, legal checks, and unexpected fees."
+  },
+  {
+    term: "Registry Audit",
+    tier: 1,
+    meaning: "A check of official land or property records to confirm ownership and identify legal issues.",
+    example: "A registry audit checks whether the seller's name matches the official title records.",
+    tip: "Verify records through the relevant land registry rather than relying only on seller-provided copies."
+  },
+  {
+    term: "Beacon",
+    tier: 1,
+    meaning: "A physical marker placed on the ground to show a surveyed land boundary or corner.",
+    example: "A surveyor locates the plot's beacons to confirm its edges and dimensions.",
+    tip: "Missing, moved, or disputed beacons are a reason to verify the survey before purchase."
+  },
   // Tier 1 (Stages 1-5)
   {
     term: "Asking Price",
@@ -1746,6 +1771,8 @@ export default function RealoSimulator() {
 
   const [activeTab, setActiveTab] = useState("home");
   const [partnerSpotlight, setPartnerSpotlight] = useState(null);
+  const [partnerCategory, setPartnerCategory] = useState("all");
+  const [titleProofAvailable, setTitleProofAvailable] = useState(false);
 
 
   const [showBankTeller, setShowBankTeller] = useState(false);
@@ -2315,6 +2342,8 @@ export default function RealoSimulator() {
     const nextHeat = Math.min(100, rivalHeat + opt.heatAdd);
     setRivalHeat(nextHeat);
     setAuditLevel(opt.id);
+    // Carry verified title proof forward as a logical prerequisite in later stages.
+    if (opt.id === "full" || opt.id === "quick") setTitleProofAvailable(true);
 
     const wasTrap = activeDeal.safetyCard.isTrap;
     if (opt.id === "full") {
@@ -2482,24 +2511,26 @@ export default function RealoSimulator() {
 
   const currentRoundPrompts = useMemo(() => {
     const hasVerifiedProof = auditLevel === "full" || auditLevel === "quick";
+    const canPresentTitleProof = hasVerifiedProof || titleProofAvailable;
     if (negotiationRound === 1) {
       return [
         {
           id: "r1_proof",
-          label: hasVerifiedProof
+          label: canPresentTitleProof
             ? "A. Present your verified audit & Title / C-of-O printout (+18 Trust)"
-            : "A. Claim papers are fine without showing an audit (-12 Trust · Bluffed!)",
-          delta: hasVerifiedProof ? 18 : -12,
+            : "A. Present Title / C-of-O proof (LOCKED — you did not verify it earlier)",
+          locked: !canPresentTitleProof,
+          delta: canPresentTitleProof ? 18 : -12,
           priceFactor: 1,
-          userText: hasVerifiedProof
+          userText: canPresentTitleProof
             ? "Here is our stamped registry audit and Title / C-of-O verification—every boundary and ownership record is confirmed."
-            : "Trust me, the seller's word is solid—we didn't need a formal registry check.",
-          buyerReply: hasVerifiedProof
+            : "We do not have verified registry proof because we skipped the earlier check.",
+          buyerReply: canPresentTitleProof
             ? "Impressive—seeing actual registry verification answers my first worry. However, what about price and hidden closing fees?"
-            : "You didn't even verify the title? That makes me very nervous about hidden claims!",
-          badge: hasVerifiedProof
+            : "You do not have the title proof. That makes me very nervous about hidden claims!",
+          badge: canPresentTitleProof
             ? "+18 Trust · Verified Proof"
-            : "-12 Trust · Unverified Claim",
+            : "-12 Trust · Missing Proof",
         },
         {
           id: "r1_comps",
@@ -2598,7 +2629,7 @@ export default function RealoSimulator() {
         badge: "-12 Trust · Ultimatum Backfired",
       },
     ];
-  }, [negotiationRound, auditLevel, offerPrice]);
+  }, [negotiationRound, auditLevel, offerPrice, titleProofAvailable]);
 
   function handleProgressiveReply(choice, customText = "") {
     if (buyerAgreed || buyerWalkedAway) return;
@@ -2858,8 +2889,9 @@ export default function RealoSimulator() {
           buyerTrustScore: updatedTrust,
         });
       }
-      openStage(activeDeal.stageNumber, startingPath, unlockedStage);
-      showToast("Goal missed—verify papers & build 68+ Buyer Trust on retry!");
+      const replayPartner = REAL_ESTATE_PARTNERS[(activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length];
+      setPartnerSpotlight({ ...replayPartner, completedStage: activeDeal.stageNumber, promptType: "replay", replayStage: activeDeal.stageNumber });
+      showToast("Goal missed—review the partner information before replaying this stage.");
     }
   }
 
@@ -3817,7 +3849,7 @@ export default function RealoSimulator() {
                         </p>
                         <button
                           type="button"
-                          onClick={() => openStage(activeDeal.stageNumber)}
+                          onClick={() => { const replayPartner = REAL_ESTATE_PARTNERS[(activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length]; setPartnerSpotlight({ ...replayPartner, completedStage: activeDeal.stageNumber, promptType: "replay", replayStage: activeDeal.stageNumber }); }}
                           className="w-full rounded-xl bg-[#8B4513] py-3 text-xs font-bold text-white"
                         >
                           {`Replay Stage ${activeDeal.stageNumber}`}
@@ -4200,7 +4232,7 @@ export default function RealoSimulator() {
                     ) : buyerWalkedAway ? (
                       <button
                         type="button"
-                        onClick={() => openStage(activeDeal.stageNumber)}
+                        onClick={() => { const replayPartner = REAL_ESTATE_PARTNERS[(activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length]; setPartnerSpotlight({ ...replayPartner, completedStage: activeDeal.stageNumber, promptType: "replay", replayStage: activeDeal.stageNumber }); }}
                         className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#8B4513] py-3.5 text-sm font-extrabold text-white shadow-lg"
                       >
                         {`Buyer Walked Away · Replay Stage ${activeDeal.stageNumber}`}
@@ -4211,8 +4243,10 @@ export default function RealoSimulator() {
                           <button
                             key={choice.id}
                             type="button"
-                            onClick={() => handleProgressiveReply(choice)}
-                            className="w-full rounded-xl bg-[#162238] border border-white/10 p-3 text-left text-xs font-semibold text-white hover:bg-[#1E2E4A] transition"
+                            onClick={() => !choice.locked && handleProgressiveReply(choice)}
+                            disabled={!!choice.locked}
+                            title={choice.locked ? "Locked: you must have verified the Title / C-of-O in an earlier decision." : undefined}
+                            className={`w-full rounded-xl border p-3 text-left text-xs font-semibold transition ${choice.locked ? "cursor-not-allowed border-rose-500/30 bg-[#101827] text-slate-500" : "bg-[#162238] border-white/10 text-white hover:bg-[#1E2E4A]"}`}
                           >
                             {choice.label}
                           </button>
@@ -4402,6 +4436,14 @@ export default function RealoSimulator() {
                 compact
               />
               <div className="space-y-5 px-4 pt-3 pb-5">
+                <div className="grid grid-cols-4 gap-2">
+                  {[{ id: "all", label: "All" }, { id: "developer", label: "Developers" }, { id: "property", label: "Property" }, { id: "land", label: "Land" }].map((category) => (
+                    <button key={category.id} type="button" onClick={() => setPartnerCategory(category.id)} className={`rounded-full border px-2 py-2 text-[10px] font-extrabold ${partnerCategory === category.id ? "border-amber-400 bg-amber-400 text-[#0B1120]" : "border-white/15 bg-[#102B50] text-slate-200"}`}>
+                      {category.label}
+                    </button>
+                  ))}
+                </div>
+                {partnerCategory === "all" || REAL_ESTATE_PARTNERS[0].category === partnerCategory ? (
                 <section className="overflow-hidden rounded-3xl border-2 border-[#D4A373] bg-[#0B1120] shadow-xl">
                   <div className="relative">
                     <img
@@ -4441,13 +4483,14 @@ export default function RealoSimulator() {
                     </button>
                   </div>
                 </section>
+                ) : null}
 
                 <section className="space-y-3">
                   <h2 className="flex items-center gap-2 text-lg font-extrabold text-white">
                     <span className="h-6 w-1 rounded-full bg-[#D4A373]" />
                     More Partners
                   </h2>
-                  {REAL_ESTATE_PARTNERS.slice(1).map((partner) => (
+                  {REAL_ESTATE_PARTNERS.slice(1).filter((partner) => partnerCategory === "all" || partner.category === partnerCategory).map((partner) => (
                     <article
                       key={partner.id}
                       className="overflow-hidden rounded-2xl border border-sky-700/80 bg-gradient-to-br from-[#102B50] to-[#0B1120] shadow-lg"
@@ -5076,7 +5119,7 @@ export default function RealoSimulator() {
                   className="h-44 w-full object-cover"
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#0B1120]">
-                  Stage {partnerSpotlight.completedStage} Complete · Partner Spotlight
+                  {partnerSpotlight.promptType === "replay" ? `Stage ${partnerSpotlight.replayStage} Replay · Partner Information` : `Stage ${partnerSpotlight.completedStage} Complete · Partner Spotlight`}
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent" />
               </div>
@@ -5090,31 +5133,32 @@ export default function RealoSimulator() {
                 <p className="text-sm leading-relaxed text-slate-200">
                   {partnerSpotlight.summary}
                 </p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">View more partner information or continue.</p>
                 <div className="grid grid-cols-1 gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPartnerSpotlight(null);
-                      setActiveTab("partners");
-                    }}
-                    className="w-full rounded-2xl bg-gradient-to-r from-amber-400 to-[#D97706] py-3 text-sm font-extrabold text-[#0B1120]"
-                  >
-                    View Partners
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => window.open(partnerSpotlight.website, "_blank", "noopener,noreferrer")}
-                    className="w-full rounded-2xl border border-amber-400 py-3 text-sm font-bold text-amber-300"
-                  >
-                    Explore Partner
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPartnerSpotlight(null)}
-                    className="w-full py-2 text-xs font-semibold text-slate-400 hover:text-white"
-                  >
-                    Continue Playing
-                  </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => { setPartnerSpotlight(null); setActiveTab("partners"); }}
+                      className="rounded-2xl border border-amber-400 py-3 text-xs font-extrabold text-amber-300"
+                    >
+                      View More
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prompt = partnerSpotlight.promptType;
+                        const stage = partnerSpotlight.replayStage || partnerSpotlight.completedStage;
+                        setPartnerSpotlight(null);
+                        if (prompt === "replay") openStage(stage, startingPath, unlockedStage);
+                      }}
+                      className="rounded-2xl bg-gradient-to-r from-amber-400 to-[#D97706] py-3 text-xs font-extrabold text-[#0B1120]"
+                    >
+                      {partnerSpotlight.promptType === "replay" ? `Replay Stage ${partnerSpotlight.replayStage}` : partnerSpotlight.completedStage < 30 ? `Next Stage ${partnerSpotlight.completedStage + 1}` : "Continue"}
+                    </button>
+                  </div>
+                  {partnerSpotlight.promptType !== "replay" && (
+                    <button type="button" onClick={() => setPartnerSpotlight(null)} className="w-full py-1 text-[10px] font-semibold text-slate-500">Dismiss</button>
+                  )}
                 </div>
               </div>
             </div>
