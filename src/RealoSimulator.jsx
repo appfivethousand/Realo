@@ -2259,6 +2259,20 @@ export default function RealoSimulator() {
     triggerDictionaryBanner();
   }
 
+  const shuffleChoices = (items, seed) => {
+    const shuffled = [...items];
+    let state = (Number(seed) || 1) >>> 0;
+    const random = () => {
+      state = (state * 1664525 + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  };
+
   const diligenceOptions = useMemo(() => {
     const baseCost = activeDeal.safetyCard.checkCost;
     const fullCost = Math.round(baseCost * 1.8);
@@ -2266,7 +2280,7 @@ export default function RealoSimulator() {
     const escrowCost = Math.max(40, Math.round(baseCost * 0.45));
     const surveyorDiscount = hiredStaff.includes("surveyor") ? 10 : 0;
 
-    return [
+    const options = [
       {
         id: "full",
         letter: "A",
@@ -2317,7 +2331,11 @@ export default function RealoSimulator() {
         tone: "rose",
       },
     ];
-  }, [activeDeal.safetyCard.checkCost, hiredStaff]);
+    return shuffleChoices(options, activeDeal.stageNumber * 31 + 7).map((option, index) => ({
+      ...option,
+      letter: String.fromCharCode(65 + index),
+    }));
+  }, [activeDeal.stageNumber, activeDeal.safetyCard.checkCost, hiredStaff]);
 
   function handleSelectDiligenceOption(opt) {
     if (cardStep !== 2 || safetyAnswered) return;
@@ -2513,7 +2531,7 @@ export default function RealoSimulator() {
     const hasVerifiedProof = auditLevel === "full" || auditLevel === "quick";
     const canPresentTitleProof = hasVerifiedProof || titleProofAvailable;
     if (negotiationRound === 1) {
-      return [
+      return shuffleChoices([
         {
           id: "r1_proof",
           label: canPresentTitleProof
@@ -2553,11 +2571,14 @@ export default function RealoSimulator() {
             "High-pressure tactics don't work on me. Give me real answers if you want to close.",
           badge: "-8 Trust · Pushy Tone",
         },
-      ];
+      ], activeDeal.stageNumber * 100 + negotiationRound).map((choice, index, shuffled) => ({
+        ...choice,
+        label: `${String.fromCharCode(65 + index)}. ${choice.label.replace(/^[A-C]\.\s*/, "")}`,
+      }));
     }
 
     if (negotiationRound === 2) {
-      return [
+      return shuffleChoices([
         {
           id: "r2_escrow",
           label:
@@ -2593,10 +2614,13 @@ export default function RealoSimulator() {
             "That sounds risky. I'm close to walking away unless you show real flexibility at closing.",
           badge: "-10 Trust · Dismissive",
         },
-      ];
+      ], activeDeal.stageNumber * 100 + negotiationRound).map((choice, index, shuffled) => ({
+        ...choice,
+        label: `${String.fromCharCode(65 + index)}. ${choice.label.replace(/^[A-C]\.\s*/, "")}`,
+      }));
     }
 
-    return [
+    return shuffleChoices([
       {
         id: "r3_hold_firm",
         label: `A. Stand firm on $${offerPrice.toLocaleString()} with full handover support (+15 Trust)`,
@@ -2628,8 +2652,11 @@ export default function RealoSimulator() {
         buyerReply: "Then I'm walking away too.",
         badge: "-12 Trust · Ultimatum Backfired",
       },
-    ];
-  }, [negotiationRound, auditLevel, offerPrice, titleProofAvailable]);
+    ], activeDeal.stageNumber * 100 + negotiationRound).map((choice, index) => ({
+      ...choice,
+      label: `${String.fromCharCode(65 + index)}. ${choice.label.replace(/^[A-C]\.\s*/, "")}`,
+    }));
+  }, [negotiationRound, auditLevel, offerPrice, titleProofAvailable, activeDeal.stageNumber]);
 
   function handleProgressiveReply(choice, customText = "") {
     if (buyerAgreed || buyerWalkedAway) return;
@@ -4322,6 +4349,19 @@ export default function RealoSimulator() {
                       </div>
                     </div>
 
+                    {!report.passed && (
+                      <div className="rounded-2xl border border-rose-400/40 bg-rose-950/35 p-4 space-y-2">
+                        <h3 className="text-sm font-extrabold text-rose-200">Why You Failed</h3>
+                        <p className="text-xs leading-relaxed text-slate-100">
+                          Your net result was {report.netProfit >= 0 ? "+" : "-"}${Math.abs(report.netProfit).toLocaleString()},
+                          while the required target was +${report.targetProfit.toLocaleString()}.
+                          {report.netProfit < report.targetProfit
+                            ? " The deal did not generate enough net profit to meet the stage goal. Review the due-diligence choice, allocation, operating costs, closing costs, and any hidden-trap penalty before replaying."
+                            : " The stage goal was not met; review the deal outcome and the Key Lesson below before replaying."}
+                        </p>
+                      </div>
+                    )}
+
                     <div className="rounded-2xl bg-[#162238] border border-white/10 p-4 space-y-2.5">
                       <h3 className="text-xs font-bold uppercase text-slate-400">
                         Deal Autopsy &amp; Payout Breakdown
@@ -5119,7 +5159,7 @@ export default function RealoSimulator() {
                   className="h-44 w-full object-cover"
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#0B1120]">
-                  {partnerSpotlight.promptType === "replay" ? `Stage ${partnerSpotlight.replayStage} Replay · Partner Information` : `Stage ${partnerSpotlight.completedStage} Complete · Partner Spotlight`}
+                  {partnerSpotlight.promptType === "replay" ? `Stage ${partnerSpotlight.replayStage} Replay · Partner Information` : `Stage ${partnerSpotlight.completedStage} Complete · Partner Information`}
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] to-transparent" />
               </div>
@@ -5133,7 +5173,7 @@ export default function RealoSimulator() {
                 <p className="text-sm leading-relaxed text-slate-200">
                   {partnerSpotlight.summary}
                 </p>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">View more partner information or continue.</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Take a moment to check out our partner.</p>
                 <div className="grid grid-cols-1 gap-2 pt-1">
                   <div className="grid grid-cols-2 gap-2">
                     <button
