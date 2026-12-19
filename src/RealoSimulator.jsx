@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   auth,
   db,
@@ -63,6 +63,26 @@ const REAL_ESTATE_PARTNERS = [
   },
 ];
 
+
+const REAL_ESTATE_GROWTH_TIPS = [
+  { text: "Buy assets that produce cash flow, not just assets that look impressive. Let the numbers lead the decision.", source: "Realo Learning Insight · Real Estate Finance" },
+  { text: "The first rule of property investing is due diligence: verify ownership, location, costs, and demand before committing.", source: "Realo Learning Insight · Global Property Practice" },
+  { text: "Build wealth patiently. A sustainable property strategy is stronger than a rushed deal built on assumptions.", source: "Realo Learning Insight · Long-Term Investing" },
+  { text: "Know your net yield after taxes, maintenance, vacancy, and financing. Gross rent alone can mislead you.", source: "Realo Learning Insight · Rental Finance" },
+  { text: "Protect your downside first. Keep reserves for repairs, delays, and unexpected costs before expanding a portfolio.", source: "Realo Learning Insight · Risk Management" },
+  { text: "Location matters—but so do affordability, infrastructure, legal title, and the real needs of the people who will use the property.", source: "Realo Learning Insight · Global Real Estate" },
+  { text: "Your financial growth improves when you learn to negotiate, track every cost, and make decisions from evidence.", source: "Realo Learning Insight · Investor Discipline" },
+  { text: "Start with knowledge and consistency. Every carefully evaluated deal strengthens your judgment for the next one.", source: "Realo Learning Insight · Wealth Building" },
+];
+
+const EDUCATOR_DEFAULT_QUESTIONS = Array.from({ length: 30 }, (_, index) => ({
+  stage: index + 1,
+  prompt: `Educator question for Stage ${index + 1} (edit this question)`,
+  options: ["Answer option A", "Answer option B", "Answer option C", "Answer option D"],
+  correctIndex: 0,
+  explanation: "Add a clear educational explanation for the correct answer.",
+  environmentLocation: "",
+}));
 
 const ONBOARDING_SLIDES = [
   {
@@ -1345,6 +1365,11 @@ function PropertySceneSVG({ deal, compact = false }) {
           </text>
         </g>
 
+        {deal?.environmentLocation && <g transform="translate(126, 10)">
+          <rect x="0" y="0" width="112" height="20" rx="7" fill="#0B1120" fillOpacity="0.88" stroke="#38BDF8" strokeOpacity="0.55" />
+          <text x="56" y="13" textAnchor="middle" fill="#BAE6FD" fontSize="7.5" fontWeight="bold">{String(deal.environmentLocation).length > 22 ? `${String(deal.environmentLocation).slice(0, 21)}…` : deal.environmentLocation}</text>
+        </g>}
+
         <g transform="translate(246, 98)">
           <rect x="0" y="0" width="102" height="22" rx="8" fill="#0B1120" fillOpacity="0.92" stroke="#34D399" strokeOpacity="0.55" />
           <text x="51" y="14" textAnchor="middle" fill="#34D399" fontSize="8.5" fontWeight="bold">
@@ -1768,6 +1793,19 @@ export default function RealoSimulator() {
   const [authFormPin, setAuthFormPin] = useState("");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
+  const educatorSessionRef = useRef(false);
+  const [educatorCode, setEducatorCode] = useState("");
+  const [isEducationalAdmin, setIsEducationalAdmin] = useState(false);
+  const [educatorBrandName, setEducatorBrandName] = useState("Educational Account");
+  const [educatorQuestions, setEducatorQuestions] = useState(EDUCATOR_DEFAULT_QUESTIONS);
+  const [educatorQuestionIndex, setEducatorQuestionIndex] = useState(0);
+  const [educatorSaving, setEducatorSaving] = useState(false);
+  const [educatorStatus, setEducatorStatus] = useState("");
+  const [growthTipIndex, setGrowthTipIndex] = useState(0);
+  const [educatorStageQuiz, setEducatorStageQuiz] = useState(null);
+  const [educatorQuizChoice, setEducatorQuizChoice] = useState(null);
+  const [educatorQuizFeedback, setEducatorQuizFeedback] = useState("");
+  const [educatorQuizPassed, setEducatorQuizPassed] = useState(false);
 
   const [activeTab, setActiveTab] = useState("home");
   const [partnerSpotlight, setPartnerSpotlight] = useState(null);
@@ -1911,8 +1949,31 @@ export default function RealoSimulator() {
         } catch (err) {
           console.error("Failed to fetch user document:", err);
         }
-        setScreen("game");
+        if (educatorSessionRef.current) {
+          setScreen("educatorAdmin");
+        } else {
+          try {
+            const token = await user.getIdToken();
+            const educatorResponse = await fetch("/api/educators/questions", { headers: { Authorization: `Bearer ${token}` } });
+            if (educatorResponse.ok) {
+              const educatorPayload = await educatorResponse.json();
+              educatorSessionRef.current = true;
+              setIsEducationalAdmin(true);
+              setEducatorBrandName(educatorPayload.brandName || "Educational Account");
+              setEducatorQuestions(Array.isArray(educatorPayload.questions) && educatorPayload.questions.length === 30 ? educatorPayload.questions : EDUCATOR_DEFAULT_QUESTIONS);
+              setScreen("educatorAdmin");
+            } else {
+              setIsEducationalAdmin(false);
+              setScreen("game");
+            }
+          } catch {
+            setIsEducationalAdmin(false);
+            setScreen("game");
+          }
+        }
       } else {
+        educatorSessionRef.current = false;
+        setIsEducationalAdmin(false);
         setAuthUser(null);
         setScreen("onboarding");
       }
@@ -1967,6 +2028,13 @@ export default function RealoSimulator() {
       return triggerDictionaryBanner();
     }
   }, [screen]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setGrowthTipIndex((index) => (index + 1) % REAL_ESTATE_GROWTH_TIPS.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, []);
 
   const totalPassiveRent = useMemo(
     () => portfolio.reduce((sum, p) => sum + (p.passiveRent || 0), 0),
@@ -2075,6 +2143,54 @@ export default function RealoSimulator() {
     }
   }
 
+  async function redeemEducatorAccess(user, code) {
+    educatorSessionRef.current = true;
+    const token = await user.getIdToken();
+    const response = await fetch("/api/educators/redeem", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ code }),
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Educator code could not be redeemed.");
+    setIsEducationalAdmin(true);
+    setEducatorBrandName(payload.brandName || "Educational Account");
+    setEducatorQuestions(Array.isArray(payload.questions) && payload.questions.length === 30 ? payload.questions : EDUCATOR_DEFAULT_QUESTIONS);
+    setEducatorQuestionIndex(0);
+    setEducatorStatus("Access activated. Your 30-stage question set is ready to customize.");
+    setScreen("educatorAdmin");
+  }
+
+  async function loadEducatorQuestions(user) {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/educators/questions", { headers: { Authorization: `Bearer ${token}` } });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Could not load educator questions.");
+    setEducatorBrandName(payload.brandName || "Educational Account");
+    setEducatorQuestions(Array.isArray(payload.questions) && payload.questions.length === 30 ? payload.questions : EDUCATOR_DEFAULT_QUESTIONS);
+  }
+
+  async function saveEducatorQuestions() {
+    if (!auth.currentUser || !isEducationalAdmin) return;
+    setEducatorSaving(true);
+    setEducatorStatus("");
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const response = await fetch("/api/educators/questions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ questions: educatorQuestions }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Question changes could not be saved.");
+      setEducatorStatus("Your stage questions have been saved securely.");
+    } catch (error) {
+      setEducatorStatus(error.message || "Could not save question changes.");
+    } finally {
+      setEducatorSaving(false);
+    }
+  }
+
   async function handleAuthFormSubmit(e) {
     e.preventDefault();
     const emailClean = authFormEmail.trim().toLowerCase();
@@ -2093,6 +2209,7 @@ export default function RealoSimulator() {
 
     setAuthLoading(true);
     setAuthError("");
+    let signInSucceeded = false;
     try {
       if (authMode === "signup") {
         const cleanName = authFormName.trim();
@@ -2126,18 +2243,38 @@ export default function RealoSimulator() {
         setScreen("game");
         showToast(`Welcome, ${cleanName}! Your full Realo career is ready.`);
       } else {
-        await signInWithEmailAndPassword(auth, emailClean, authFormPin);
-        setScreen("game");
-        showToast("Welcome back! Cloud progress loaded.");
+        if (educatorCode.trim()) educatorSessionRef.current = true;
+        const credential = await signInWithEmailAndPassword(auth, emailClean, authFormPin);
+        signInSucceeded = true;
+        if (educatorCode.trim()) {
+          await redeemEducatorAccess(credential.user, educatorCode.trim());
+          showToast("Educational administrator access activated.");
+        } else {
+          setIsEducationalAdmin(false);
+          setScreen("game");
+          showToast("Welcome back! Cloud progress loaded.");
+        }
       }
     } catch (err) {
-      setAuthError(mapFirebaseAuthError(err.code));
+      if (educatorCode.trim() && signInSucceeded) {
+        educatorSessionRef.current = false;
+        setIsEducationalAdmin(false);
+        setScreen("game");
+        showToast(err.message || "Educator code could not be redeemed. You are signed in as a regular Realo user.");
+      } else if (educatorCode.trim()) {
+        educatorSessionRef.current = false;
+        setAuthError(mapFirebaseAuthError(err.code));
+      } else {
+        setAuthError(mapFirebaseAuthError(err.code));
+      }
     } finally {
       setAuthLoading(false);
     }
   }
 
   async function handleSignOut() {
+    educatorSessionRef.current = false;
+    setIsEducationalAdmin(false);
     try {
       await signOut(auth);
     } catch (err) {
@@ -2224,13 +2361,23 @@ export default function RealoSimulator() {
   function openStage(
     stageNum,
     pathOverride = startingPath,
-    unlockedCap = unlockedStage
+    unlockedCap = unlockedStage,
+    skipEducatorQuiz = false
   ) {
+    if (isEducationalAdmin && !skipEducatorQuiz && educatorQuestions?.[stageNum - 1]?.prompt) {
+      setEducatorStageQuiz({ stageNum, pathOverride, unlockedCap });
+      setEducatorQuizChoice(null);
+      setEducatorQuizFeedback("");
+      setEducatorQuizPassed(false);
+      return;
+    }
     if (stageNum > unlockedCap) {
       showToast(`Pass Stage ${unlockedCap} first to unlock Stage ${stageNum}!`);
       return;
     }
     const deal = buildStage(stageNum, pathOverride);
+    const educatorLocation = isEducationalAdmin ? String(educatorQuestions?.[stageNum - 1]?.environmentLocation || "").trim() : "";
+    if (educatorLocation) deal.environmentLocation = educatorLocation;
     const engineerBonus = hiredStaff.includes("engineer") ? 1.05 : 1.0;
     const adjustedFair = Math.round(deal.fairValue * engineerBonus);
 
@@ -3348,6 +3495,22 @@ export default function RealoSimulator() {
                   />
                 </div>
 
+                {authMode === "signin" && (
+                  <div>
+                    <label className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
+                      Educational Administrator Code (optional)
+                    </label>
+                    <input
+                      type="password"
+                      value={educatorCode}
+                      onChange={(e) => setEducatorCode(e.target.value)}
+                      placeholder="Enter your dedicated educator code"
+                      className="mt-1 w-full rounded-xl bg-white/[0.05] border border-[#D4A373]/30 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
+                    />
+                    <p className="mt-1 text-[10px] text-slate-500">Regular sign-in stays unchanged when this field is empty.</p>
+                  </div>
+                )}
+
                 {authError && (
                   <p className="rounded-xl bg-[#8B4513]/20 border border-[#A0522D]/40 px-3 py-2 text-[11px] font-semibold text-[#E6CCB2]">
                     {authError}
@@ -3369,6 +3532,55 @@ export default function RealoSimulator() {
             </div>
 
             <div className="h-2" />
+          </div>
+        )}
+
+        {screen === "educatorAdmin" && isEducationalAdmin && (
+          <div className="absolute inset-0 z-50 flex flex-col overflow-y-auto bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-4 text-white">
+            <div className="mx-auto w-full max-w-lg space-y-4 pb-6">
+              <header className="rounded-2xl border border-[#D4A373]/30 bg-[#111D30] p-4">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">Restricted Educational Admin</p>
+                <h1 className="mt-1 text-xl font-extrabold">{educatorBrandName}</h1>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">Customize only the educational questions, answer choices, correct answer, explanation, and real-world property location for your 30 stages. Partner brands and advertisements are managed by Realo.</p>
+              </header>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-extrabold">Stage {educatorQuestionIndex + 1} of 30</h2>
+                <select value={educatorQuestionIndex} onChange={(e) => setEducatorQuestionIndex(Number(e.target.value))} className="rounded-xl border border-white/10 bg-[#17243A] px-3 py-2 text-xs text-white">{educatorQuestions.map((q, index) => <option key={index} value={index}>Stage {index + 1}</option>)}</select>
+              </div>
+              {(() => { const q = educatorQuestions[educatorQuestionIndex] || EDUCATOR_DEFAULT_QUESTIONS[educatorQuestionIndex]; const patch = (changes) => setEducatorQuestions((prev) => prev.map((item, index) => index === educatorQuestionIndex ? { ...item, ...changes } : item)); return (
+                <section className="space-y-3 rounded-2xl border border-white/10 bg-[#111D30] p-4">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Property environment / real-world location</label>
+                  <input value={q.environmentLocation || ""} onChange={(e) => patch({ environmentLocation: e.target.value })} placeholder="e.g. Dubai Marina, UAE · Accra, Ghana · Lekki, Lagos" maxLength={120} className="w-full rounded-xl border border-white/10 bg-[#0B1120] px-3 py-2.5 text-xs text-white outline-none focus:border-[#D4A373]/50" />
+                  <p className="text-[10px] leading-relaxed text-slate-500">This location appears on the property scene and stage brief for this stage. Leave blank to use Realo’s default setting.</p>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Stage question</label>
+                  <textarea rows={3} value={q.prompt} onChange={(e) => patch({ prompt: e.target.value })} className="w-full rounded-xl border border-white/10 bg-[#0B1120] p-3 text-xs text-white outline-none focus:border-[#D4A373]/50" />
+                  {q.options.map((option, index) => <div key={index} className="space-y-1"><label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Option {String.fromCharCode(65 + index)} {q.correctIndex === index ? "· Correct answer" : ""}</label><input value={option} onChange={(e) => patch({ options: q.options.map((old, i) => i === index ? e.target.value : old) })} className="w-full rounded-xl border border-white/10 bg-[#0B1120] px-3 py-2.5 text-xs text-white outline-none focus:border-[#D4A373]/50" /></div>)}
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Correct answer</label>
+                  <select value={q.correctIndex} onChange={(e) => patch({ correctIndex: Number(e.target.value) })} className="w-full rounded-xl border border-white/10 bg-[#0B1120] px-3 py-2.5 text-xs text-white">{q.options.map((_, index) => <option key={index} value={index}>Option {String.fromCharCode(65 + index)}</option>)}</select>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Educational explanation</label>
+                  <textarea rows={3} value={q.explanation} onChange={(e) => patch({ explanation: e.target.value })} className="w-full rounded-xl border border-white/10 bg-[#0B1120] p-3 text-xs text-white outline-none focus:border-[#D4A373]/50" />
+                  <div className="rounded-xl border border-[#D4A373]/20 bg-[#0B1120] p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">Preview</p><p className="mt-2 text-xs font-semibold">{q.prompt}</p>{q.options.map((option, index) => <p key={index} className={`mt-1 text-[11px] ${q.correctIndex === index ? "text-emerald-300" : "text-slate-300"}`}>{String.fromCharCode(65 + index)}. {option}</p>)}<p className="mt-2 text-[10px] text-slate-400">Explanation: {q.explanation}</p></div>
+                </section>
+              ); })()}
+              {educatorStatus && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/10 px-3 py-2 text-xs text-[#E6CCB2]">{educatorStatus}</p>}
+              <button type="button" onClick={saveEducatorQuestions} disabled={educatorSaving} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3.5 text-xs font-extrabold text-[#0B1120] disabled:opacity-50">{educatorSaving ? "Saving questions…" : "Save Stage Questions"}</button>
+              <button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="w-full rounded-2xl border border-white/10 py-3 text-xs font-bold text-slate-200">Return to Realo Game</button>
+              <button type="button" onClick={handleSignOut} className="w-full py-2 text-xs font-bold text-slate-500">Sign Out</button>
+            </div>
+          </div>
+        )}
+
+        {screen === "game" && isEducationalAdmin && educatorStageQuiz && (
+          <div className="absolute inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-[#060911]/95 p-4 backdrop-blur-sm">
+            <div className="my-auto w-full max-w-sm space-y-4 rounded-3xl border border-[#D4A373]/40 bg-[#0B1120] p-5 shadow-2xl">
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">{educatorBrandName} · Learning Check</p>
+              <h2 className="text-lg font-extrabold text-white">Stage {educatorStageQuiz.stageNum} Question</h2>
+              <p className="text-sm font-semibold leading-relaxed text-slate-100">{educatorQuestions[educatorStageQuiz.stageNum - 1]?.prompt}</p>
+              <div className="space-y-2">{(educatorQuestions[educatorStageQuiz.stageNum - 1]?.options || []).map((option, index) => <button key={index} type="button" disabled={educatorQuizPassed} onClick={() => { setEducatorQuizChoice(index); setEducatorQuizFeedback(""); }} className={`w-full rounded-xl border px-3 py-3 text-left text-xs ${educatorQuizChoice === index ? "border-[#D4A373] bg-[#D4A373]/15 text-white" : "border-white/10 bg-white/[0.03] text-slate-300"}`}><strong className="mr-2 text-[#D4A373]">{String.fromCharCode(65 + index)}.</strong>{option}</button>)}</div>
+              {educatorQuizFeedback && <div className={`rounded-xl border px-3 py-3 text-xs ${educatorQuizPassed ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" : "border-rose-400/30 bg-rose-400/10 text-rose-200"}`}><p className="font-bold">{educatorQuizPassed ? "Correct!" : "Not quite. Try again."}</p><p className="mt-1">{educatorQuizFeedback}</p></div>}
+              {!educatorQuizPassed ? <button type="button" disabled={educatorQuizChoice === null} onClick={() => { const q = educatorQuestions[educatorStageQuiz.stageNum - 1]; const isCorrect = educatorQuizChoice === Number(q.correctIndex); setEducatorQuizPassed(isCorrect); setEducatorQuizFeedback(isCorrect ? (q.explanation || "Well done.") : "Review the options and select the correct answer."); }} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120] disabled:opacity-40">Check Answer</button> : <button type="button" onClick={() => { const pending = educatorStageQuiz; setEducatorStageQuiz(null); openStage(pending.stageNum, pending.pathOverride, pending.unlockedCap, true); }} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120]">Continue to Stage</button>}
+              <button type="button" onClick={() => setEducatorStageQuiz(null)} className="w-full py-1 text-xs font-semibold text-slate-500">Cancel</button>
+            </div>
           </div>
         )}
 
@@ -3486,6 +3698,19 @@ export default function RealoSimulator() {
               </AtmosphericHeader>
 
               <div className="space-y-5 px-5 pt-2">
+                <section className="relative overflow-hidden rounded-2xl border border-[#D4A373]/35 bg-gradient-to-br from-[#17243A] via-[#101B2E] to-[#0B1120] p-3.5 shadow-lg">
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D4A373]/15 text-[#D4A373]"><Icon name="book" className="h-4 w-4" /></span>
+                    <div>
+                      <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#D4A373]">Wisdom for Your Wealth Journey</p>
+                      <p className="text-[9px] font-semibold text-slate-500">Real estate finance & growth insights · Rotating</p>
+                    </div>
+                  </div>
+                  <p key={growthTipIndex} className="mt-3 text-xs font-semibold leading-relaxed text-white">“{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].text}”</p>
+                  <p className="mt-2 text-[9px] font-bold uppercase tracking-wide text-slate-400">{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].source}</p>
+                  <div className="mt-2 flex gap-1">{REAL_ESTATE_GROWTH_TIPS.map((tip, index) => <span key={index} className={`h-1 rounded-full transition-all ${index === growthTipIndex ? "w-5 bg-[#D4A373]" : "w-1.5 bg-white/15"}`} />)}</div>
+                </section>
+
                 {unlockedStage <= 5 && (
                   <section className="space-y-2.5">
                     <div className="flex items-center justify-between">
@@ -3806,6 +4031,7 @@ export default function RealoSimulator() {
                       <p className="text-[10px] font-semibold text-[#D4A373] mt-0.5">
                         {activeDeal.regionTag}
                       </p>
+                      {activeDeal.environmentLocation && <p className="mt-1 inline-flex rounded-full border border-sky-400/25 bg-sky-400/10 px-2 py-1 text-[10px] font-bold text-sky-200">Property Location: {activeDeal.environmentLocation}</p>}
                     </div>
 
                     <p className="text-xs text-slate-200 leading-relaxed">
