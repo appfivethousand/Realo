@@ -48,6 +48,14 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Shared company-management passcode and manager membership are server-only.
+    match /companyManagementConfig/{configId} {
+      allow read, write: if false;
+    }
+    match /companyManagementAdmins/{userId} {
+      allow read, write: if false;
+    }
+
     // Payment records and references are server-only.
     match /payments/{paymentId} {
       allow read, write: if false;

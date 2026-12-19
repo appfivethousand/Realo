@@ -1,0 +1,46 @@
+REALO COMPANY MANAGEMENT PORTAL
+==============================
+
+Included portal behavior
+-----------------------
+- Sign Up / Sign In includes an optional Company Management Passcode field.
+- Initial shared passcode: Realomanager#001.
+- A matching passcode grants management privileges to that Firebase UID.
+- Already-granted management users automatically open the portal after sign-in.
+- The portal lets any current manager change the shared passcode.
+- Current manager memberships remain authorized after the shared passcode changes.
+- No creator email allowlist is used: as requested, any holder of the active
+  passcode can obtain access and change it.
+- The code is hashed and stored in server-only Firestore records.
+
+Vercel setup
+------------
+Set this environment variable in the Vercel project, for all relevant deployment
+contexts, then redeploy:
+
+  REALO_COMPANY_MANAGEMENT_CODE=Realomanager#001
+
+Also ensure this existing server-only variable is configured:
+
+  FIREBASE_SERVICE_ACCOUNT=<full Firebase Admin service-account JSON>
+
+The initial passcode environment variable is only used when the management
+Firestore config document is first initialized. After a change in the portal,
+the new passcode hash is persisted in Firestore. Keep the environment variable
+private. Do not put it in the public GitHub repository.
+
+Firebase rules
+--------------
+Deploy the included firestore.rules. It denies client reads/writes to
+companyManagementConfig and companyManagementAdmins; API endpoints use Firebase
+Admin server credentials.
+
+Portal access endpoint
+----------------------
+GET  /api/company-management/access   -> check current Firebase UID membership
+POST /api/company-management/access   -> redeem the shared passcode
+PUT  /api/company-management/access   -> change shared passcode (current manager)
+
+Build
+-----
+Run npm install, then npm run build.

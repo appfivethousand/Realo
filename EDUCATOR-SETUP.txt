@@ -74,3 +74,28 @@ IMPORTANT
   Each stage may also specify a location (for example, Accra, Ghana or Dubai
   Marina, UAE); that location is shown on the stage property scene and brief.
 - Test the new educator flow in a staging deployment before public release.
+
+COMPANY MANAGEMENT PORTAL — SHARED PASSCODE
+-------------------------------------------
+This update also includes the Company Management Portal:
+
+  src/RealoSimulator.jsx
+  api/company-management/access.js
+  firestore.rules
+
+The optional “Company Management Passcode” field appears on Sign Up and Sign In.
+Set the initial passcode in Vercel Project Settings → Environment Variables:
+
+  REALO_COMPANY_MANAGEMENT_CODE=Realomanager#001
+
+Keep this value private (do not add it to GitHub). The API initializes the shared
+passcode hash in Firestore on first use. Later passcode changes made in the app
+portal are stored in Firestore and take effect for future access attempts.
+Management members are linked to their Firebase UID. An account that already
+has management access automatically opens the portal after subsequent sign-ins.
+As requested, any account that knows the active shared passcode can enter the
+portal and change that passcode; there is no creator-email allowlist.
+
+The Company Management API uses the existing FIREBASE_SERVICE_ACCOUNT Vercel
+secret. Deploy the updated firestore.rules as well; the company management
+configuration and member records are server-only.
