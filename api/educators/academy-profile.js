@@ -34,22 +34,9 @@ export default async function handler(req, res) {
     const { ref, account, codeData } = await requireAcademyAccount(db, user.uid);
     if (req.method === "GET") return res.status(200).json({ brandName: account.brandName || account.academyName || "Academy", partner: normalizePartner(account, codeData), profile: { brandName: account.brandName || account.academyName || "Academy" } });
     const body = req.body || {};
-    const partnerUrl = String(body.partnerUrl || "").trim();
-    const partnerLogo = String(body.partnerLogo || body.brandImageUrl || body.logoUrl || "").trim();
     const brandName = String(body.brandName || body.academyName || account.brandName || "Academy").trim();
     if (!brandName || brandName.length > 120) throw Object.assign(new Error("Academy name must be between 1 and 120 characters."), { statusCode: 400 });
-    if (partnerUrl && !/^https:\/\//i.test(partnerUrl)) throw Object.assign(new Error("Partner URL must begin with https://"), { statusCode: 400 });
-    if (partnerLogo && !/^https:\/\//i.test(partnerLogo)) throw Object.assign(new Error("Partner logo URL must begin with https://"), { statusCode: 400 });
-    const fields = {
-      partnerLogo: partnerLogo.slice(0, 1000),
-      brandImageUrl: partnerLogo.slice(0, 1000),
-      partnerName: String(body.partnerName || brandName).trim().slice(0, 120),
-      brandName,
-      partnerDescription: String(body.partnerDescription || body.brandDescription || "").trim().slice(0, 1000),
-      partnerCta: String(body.partnerCta || "Explore Partner").trim().slice(0, 80),
-      partnerUrl: partnerUrl.slice(0, 1000),
-    };
-    await ref.set({ brandName, academyPartner: fields, updatedAt: new Date() }, { merge: true });
-    return res.status(200).json({ saved: true, brandName, partner: normalizePartner({ brandName, academyPartner: fields }) });
+    await ref.set({ brandName, updatedAt: new Date() }, { merge: true });
+    return res.status(200).json({ saved: true, brandName, partner: normalizePartner(account, codeData) });
   } catch (error) { return educatorSendError(res, error); }
 }
