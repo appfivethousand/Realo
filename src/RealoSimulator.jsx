@@ -1896,6 +1896,25 @@ export default function RealoSimulator() {
   // while the shared passcode access request is completing.
   const companyManagementNavigationLockRef = useRef(false);
   const [educatorCode, setEducatorCode] = useState("");
+  const [academyJoinCode, setAcademyJoinCode] = useState("");
+  const [isAcademyLearner, setIsAcademyLearner] = useState(false);
+  const [academyBrandName, setAcademyBrandName] = useState("");
+  const [academyPartnerInfo, setAcademyPartnerInfo] = useState(null);
+  const [academyQuestions, setAcademyQuestions] = useState([]);
+  const [academyCodes, setAcademyCodes] = useState([]);
+  const [academyNewCode, setAcademyNewCode] = useState("");
+  const [academyAnalytics, setAcademyAnalytics] = useState(null);
+  const [academyAnalyticsFrom, setAcademyAnalyticsFrom] = useState("");
+  const [academyAnalyticsTo, setAcademyAnalyticsTo] = useState("");
+  const [academyPartnerLogo, setAcademyPartnerLogo] = useState("");
+  const [academyPartnerName, setAcademyPartnerName] = useState("");
+  const [academyPartnerDescription, setAcademyPartnerDescription] = useState("");
+  const [academyPartnerCta, setAcademyPartnerCta] = useState("Explore Partner");
+  const [academyPartnerUrl, setAcademyPartnerUrl] = useState("");
+  const [academyManageStatus, setAcademyManageStatus] = useState("");
+  const [academyManageLoading, setAcademyManageLoading] = useState(false);
+  const [academyQuizAttempts, setAcademyQuizAttempts] = useState(0);
+  const academyQuizStartedAtRef = useRef(Date.now());
   const [companyManagementCode, setCompanyManagementCode] = useState("");
   const [isCompanyManager, setIsCompanyManager] = useState(false);
   const [companyManagementStatus, setCompanyManagementStatus] = useState("");
@@ -2475,6 +2494,20 @@ export default function RealoSimulator() {
     }
   }
 
+  async function loadAcademyMembership(user) {
+    try { const token=await user.getIdToken(); const response=await fetch("/api/educators/academy-enrollment",{headers:{Authorization:`Bearer ${token}`}}); const payload=await response.json().catch(()=>({})); if(response.ok&&payload.academy){setIsAcademyLearner(true);setAcademyBrandName(payload.brandName||"Academy");setAcademyQuestions(Array.isArray(payload.questions)?payload.questions:[]);setAcademyPartnerInfo(payload.partner||null);return true;} } catch {} setIsAcademyLearner(false);setAcademyBrandName("");setAcademyQuestions([]);setAcademyPartnerInfo(null);return false;
+  }
+  async function recordAcademyEvent(event) {
+    if(!isAcademyLearner||!auth.currentUser)return;try{const token=await auth.currentUser.getIdToken();await fetch("/api/educators/academy-events",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify(event)});}catch{}
+  }
+  async function loadAcademyManagement() {
+    if(!auth.currentUser)return;setAcademyManageLoading(true);setAcademyManageStatus("");try{const token=await auth.currentUser.getIdToken();const [c,a,p]=await Promise.all([fetch("/api/educators/academy-codes",{headers:{Authorization:`Bearer ${token}`}}),fetch(`/api/educators/academy-analytics${academyAnalyticsFrom||academyAnalyticsTo?`?from=${encodeURIComponent(academyAnalyticsFrom)}&to=${encodeURIComponent(academyAnalyticsTo)}`:""}`,{headers:{Authorization:`Bearer ${token}`}}),fetch("/api/educators/academy-profile",{headers:{Authorization:`Bearer ${token}`}})]);const cp=await c.json().catch(()=>({}));const ap=await a.json().catch(()=>({}));const pp=await p.json().catch(()=>({}));if(!c.ok)throw new Error(cp.error||"Could not load academy codes.");if(!a.ok)throw new Error(ap.error||"Could not load academy analytics.");if(p.ok&&pp.partner){setAcademyPartnerLogo(pp.partner.partnerLogo||"");setAcademyPartnerName(pp.partner.partnerName||"");setAcademyPartnerDescription(pp.partner.partnerDescription||"");setAcademyPartnerCta(pp.partner.partnerCta||"Explore Partner");setAcademyPartnerUrl(pp.partner.partnerUrl||"");}setAcademyCodes(cp.codes||[]);setAcademyAnalytics(ap);}catch(e){setAcademyManageStatus(e.message||"Could not load academy management.");}finally{setAcademyManageLoading(false);}
+  }
+  function exportAcademyCsv(kind="learners") { const rows=kind==="learners"?(academyAnalytics?.learners||[]).map(l=>[l.name,l.email,l.joinedAt,l.passedStages,l.attempts||0,l.accuracy||0,l.timeSpentSeconds||0,l.lastActive||""]):(academyAnalytics?.stagePerformance||[]).map(s=>[s.stage,s.attempts,s.correct,s.accuracy,s.averageAttempts||"",s.averageTimeSeconds||""]);const headers=kind==="learners"?["Learner","Email","Joined","Stages Passed","Answer Attempts","Accuracy %","Time Spent (seconds)","Last Active"]:["Stage","Attempts","Correct","Accuracy %","Average Attempts","Average Time (seconds)"];const csv=[headers,...rows].map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=`realo-academy-${kind}.csv`;link.click();URL.revokeObjectURL(url);}
+  async function saveAcademyPartnerBranding(){if(!auth.currentUser)return;setAcademyManageLoading(true);try{const token=await auth.currentUser.getIdToken();const r=await fetch("/api/educators/academy-profile",{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify({partnerLogo:academyPartnerLogo,partnerName:academyPartnerName,partnerDescription:academyPartnerDescription,partnerCta:academyPartnerCta,partnerUrl:academyPartnerUrl})});const q=await r.json().catch(()=>({}));if(!r.ok)throw new Error(q.error||"Could not save branding.");setAcademyManageStatus("Academy partner branding saved.");}catch(e){setAcademyManageStatus(e.message||"Could not save branding.");}finally{setAcademyManageLoading(false);}}
+  async function toggleAcademyCode(codeId, enabled){if(!auth.currentUser)return;setAcademyManageLoading(true);try{const token=await auth.currentUser.getIdToken();const r=await fetch("/api/educators/academy-codes",{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify({codeId,enabled})});const p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||"Could not update code.");await loadAcademyManagement();setAcademyManageStatus(enabled?"Code re-enabled.":"Code revoked; new enrollments are blocked.");}catch(e){setAcademyManageStatus(e.message||"Could not update code.");}finally{setAcademyManageLoading(false);}}
+  async function createAcademyEnrollmentCode(){if(!auth.currentUser)return;setAcademyManageLoading(true);try{const token=await auth.currentUser.getIdToken();const r=await fetch("/api/educators/academy-codes",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify({})});const p=await r.json().catch(()=>({}));if(!r.ok)throw new Error(p.error||"Could not create enrollment code.");setAcademyNewCode(p.code);await loadAcademyManagement();setAcademyManageStatus("Enrollment code created. Share it privately with learners.");}catch(e){setAcademyManageStatus(e.message||"Could not create code.");}finally{setAcademyManageLoading(false);}}
+
   async function handleAuthFormSubmit(e) {
     e.preventDefault();
     const emailClean = authFormEmail.trim().toLowerCase();
@@ -2522,6 +2555,13 @@ export default function RealoSimulator() {
           hiredStaff: [],
           createdAt: serverTimestamp(),
         });
+        if (academyJoinCode.trim()) {
+          const token = await cred.user.getIdToken();
+          const enrollmentResponse = await fetch("/api/educators/academy-enrollment", { method:"POST", headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`}, body:JSON.stringify({code:academyJoinCode.trim()}) });
+          const enrollmentPayload = await enrollmentResponse.json().catch(()=>({}));
+          if (!enrollmentResponse.ok) throw new Error(enrollmentPayload.error || "Academy code was not accepted.");
+          setIsAcademyLearner(true); setAcademyBrandName(enrollmentPayload.brandName||"Academy"); setAcademyQuestions(Array.isArray(enrollmentPayload.questions)?enrollmentPayload.questions:[]);
+        } else { setIsAcademyLearner(false); setAcademyBrandName(""); setAcademyQuestions([]); }
         setAuthUser({
           uid: cred.user.uid,
           name: cleanName,
@@ -2548,6 +2588,7 @@ export default function RealoSimulator() {
         } else {
           const managerAlreadyAuthorized = await loadCompanyManagementStatus(credential.user);
           if (!managerAlreadyAuthorized) {
+            await loadAcademyMembership(credential.user);
             setIsEducationalAdmin(false);
             setScreen("game");
             showToast("Welcome back! Cloud progress loaded.");
@@ -2675,7 +2716,9 @@ export default function RealoSimulator() {
     unlockedCap = unlockedStage,
     skipEducatorQuiz = false
   ) {
-    if (isEducationalAdmin && !skipEducatorQuiz && educatorQuestions?.[stageNum - 1]?.prompt) {
+    if ((isEducationalAdmin || isAcademyLearner) && !skipEducatorQuiz && (isEducationalAdmin ? educatorQuestions : academyQuestions)?.[stageNum - 1]?.prompt) {
+      academyQuizStartedAtRef.current = Date.now();
+      setAcademyQuizAttempts(0);
       setEducatorStageQuiz({ stageNum, pathOverride, unlockedCap });
       setEducatorQuizChoice(null);
       setEducatorQuizFeedback("");
@@ -2687,7 +2730,7 @@ export default function RealoSimulator() {
       return;
     }
     const deal = buildStage(stageNum, pathOverride);
-    const educatorLocation = isEducationalAdmin ? String(educatorQuestions?.[stageNum - 1]?.environmentLocation || "").trim() : "";
+    const educatorLocation = (isEducationalAdmin || isAcademyLearner) ? String((isEducationalAdmin ? educatorQuestions : academyQuestions)?.[stageNum - 1]?.environmentLocation || "").trim() : "";
     if (educatorLocation) deal.environmentLocation = educatorLocation;
     const engineerBonus = hiredStaff.includes("engineer") ? 1.05 : 1.0;
     const adjustedFair = Math.round(deal.fairValue * engineerBonus);
@@ -3346,14 +3389,16 @@ export default function RealoSimulator() {
         }
       }
 
-      const spotlightPartner =
-        REAL_ESTATE_PARTNERS[
-          (activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length
-        ];
-      setPartnerSpotlight({
-        ...spotlightPartner,
-        completedStage: activeDeal.stageNumber,
-      });
+      if (isAcademyLearner) recordAcademyEvent({ type: "stage_complete", stage: activeDeal.stageNumber });
+      const spotlightPartner = REAL_ESTATE_PARTNERS[(activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length];
+      if (isAcademyLearner && academyPartnerInfo?.partnerName) {
+        setPartnerSpotlight({
+          id: `academy-${activeDeal.stageNumber}`, name: academyPartnerInfo.partnerName,
+          tagline: `${academyBrandName} Partner`, summary: academyPartnerInfo.partnerDescription || "Explore this academy partner.",
+          image: academyPartnerInfo.partnerLogo || spotlightPartner.image, website: academyPartnerInfo.partnerUrl || "",
+          academyPartner: true, cta: academyPartnerInfo.partnerCta || "Explore Partner", completedStage: activeDeal.stageNumber,
+        });
+      } else setPartnerSpotlight({ ...spotlightPartner, completedStage: activeDeal.stageNumber });
 
       if (activeDeal.stageNumber < 30) {
         openStage(nextNum, startingPath, newUnlocked);
@@ -3821,6 +3866,7 @@ export default function RealoSimulator() {
                   </div>
                 )}
 
+                {authMode === "signup" && <div><label className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Academy Enrollment Code (optional)</label><input type="text" value={academyJoinCode} onChange={(e)=>setAcademyJoinCode(e.target.value.toUpperCase())} placeholder="Enter code from your educator" className="mt-1 w-full rounded-xl bg-white/[0.05] border border-emerald-400/25 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:outline-none"/><p className="mt-1 text-[10px] text-slate-500">No code? You’ll join the standard Realo learning environment.</p></div>}
                 <div>
                   <label className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                     Company Management Passcode (optional)
@@ -3921,6 +3967,7 @@ export default function RealoSimulator() {
                 <h1 className="mt-1 text-xl font-extrabold">{educatorBrandName}</h1>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">Customize only the educational questions, answer choices, correct answer, explanation, and real-world property location for your 30 stages. Partner brands and advertisements are managed by Realo.</p>
               </header>
+              <section className="space-y-3 rounded-2xl border border-emerald-400/20 bg-[#111D30] p-4"><div><h2 className="text-sm font-extrabold text-emerald-200">Academy Learners & Analytics</h2><p className="mt-1 text-xs text-slate-400">Create enrollment codes and view activity, learner count, answer accuracy, and difficult questions for your academy only.</p></div><button type="button" onClick={loadAcademyManagement} disabled={academyManageLoading} className="w-full rounded-xl border border-emerald-400/30 py-2.5 text-xs font-bold text-emerald-200">{academyManageLoading?"Loading academy data…":"Refresh Analytics & Codes"}</button><button type="button" onClick={createAcademyEnrollmentCode} disabled={academyManageLoading} className="w-full rounded-xl bg-emerald-500/15 border border-emerald-400/30 py-2.5 text-xs font-extrabold text-emerald-200">Create Learner Enrollment Code</button>{academyNewCode&&<div className="rounded-xl bg-[#0B1120] border border-emerald-400/20 p-3"><p className="text-[10px] uppercase text-emerald-300">New code · share privately</p><p className="mt-1 break-all font-mono text-sm text-white">{academyNewCode}</p><button type="button" onClick={()=>navigator.clipboard?.writeText(academyNewCode)} className="mt-2 rounded-lg border border-white/10 px-3 py-2 text-[10px] font-bold">Copy Code</button></div>}{academyManageStatus&&<p className="text-xs text-amber-200">{academyManageStatus}</p>}<div className="rounded-xl border border-white/10 bg-[#0B1120] p-3 space-y-2"><p className="text-xs font-bold text-white">Academy Partner Branding</p><input value={academyPartnerName} onChange={e=>setAcademyPartnerName(e.target.value)} placeholder="Partner / brand name" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white"/><input value={academyPartnerLogo} onChange={e=>setAcademyPartnerLogo(e.target.value)} placeholder="Logo image URL (optional)" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white"/><textarea value={academyPartnerDescription} onChange={e=>setAcademyPartnerDescription(e.target.value)} placeholder="Partner description" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white"/><input value={academyPartnerCta} onChange={e=>setAcademyPartnerCta(e.target.value)} placeholder="Call-to-action text" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white"/><input value={academyPartnerUrl} onChange={e=>setAcademyPartnerUrl(e.target.value)} placeholder="Partner website URL (https://)" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white"/><button type="button" onClick={saveAcademyPartnerBranding} disabled={academyManageLoading} className="w-full rounded-lg bg-emerald-500/15 border border-emerald-400/30 py-2 text-xs font-bold text-emerald-200">Save Partner Branding</button></div><div className="rounded-xl border border-white/10 bg-[#0B1120] p-3 space-y-2"><p className="text-xs font-bold text-white">Analytics Date Range</p><div className="grid grid-cols-2 gap-2"><input type="date" value={academyAnalyticsFrom} onChange={e=>setAcademyAnalyticsFrom(e.target.value)} className="rounded-lg bg-white/5 border border-white/10 px-2 py-2 text-xs text-white"/><input type="date" value={academyAnalyticsTo} onChange={e=>setAcademyAnalyticsTo(e.target.value)} className="rounded-lg bg-white/5 border border-white/10 px-2 py-2 text-xs text-white"/></div><button type="button" onClick={loadAcademyManagement} className="w-full rounded-lg border border-emerald-400/30 py-2 text-xs font-bold text-emerald-200">Apply Date Filter</button><div className="grid grid-cols-2 gap-2"><button type="button" onClick={()=>exportAcademyCsv("learners")} className="rounded-lg border border-white/10 py-2 text-xs text-white">Export Learners CSV</button><button type="button" onClick={()=>exportAcademyCsv("stages")} className="rounded-lg border border-white/10 py-2 text-xs text-white">Export Stage CSV</button></div></div>{academyCodes.length>0&&<div><p className="mb-2 text-xs font-bold text-white">Enrollment codes</p>{academyCodes.map(c=><div key={c.codeId} className="flex items-center justify-between gap-2 border-b border-white/5 py-2"><span className="text-[11px] text-slate-300">{c.brandName} · {c.enabled?"Active":"Revoked"}</span><button type="button" onClick={()=>toggleAcademyCode(c.codeId,!c.enabled)} className="rounded-lg border border-white/10 px-2 py-1 text-[10px] font-bold text-emerald-200">{c.enabled?"Revoke":"Enable"}</button></div>)}</div>}{academyAnalytics&&<div className="grid grid-cols-2 gap-2">{[["Enrolled learners",academyAnalytics.totalLearners],["DAU",academyAnalytics.dau??academyAnalytics.activeLearners],["WAU",academyAnalytics.wau??0],["MAU",academyAnalytics.mau??0],["Answer attempts",academyAnalytics.totalAnswerAttempts],["Overall accuracy",`${academyAnalytics.overallAccuracy}%`],["Stage completions",academyAnalytics.stageCompletions],["Learning-check passes",academyAnalytics.learningCheckPasses??0],["Completion rate",`${academyAnalytics.completionRate}%`],["Avg. attempts / learner",academyAnalytics.averageAttemptsPerLearner??0],["Avg. time / answer",`${academyAnalytics.averageTimePerAnswerSeconds??0}s`]].map(([label,value])=><div key={label} className="rounded-xl bg-[#0B1120] p-3"><p className="text-[10px] text-slate-400">{label}</p><p className="mt-1 text-lg font-extrabold text-white">{value}</p></div>)}</div>}{academyAnalytics?.toughestQuestions?.length>0&&<div><p className="mb-2 text-xs font-bold text-white">Questions learners struggle with most</p>{academyAnalytics.toughestQuestions.map(q=><div key={q.questionId} className="flex justify-between gap-2 border-b border-white/5 py-2 text-[11px]"><span className="text-slate-300">Stage {q.stage}: {q.questionId}</span><strong className="text-rose-300">{q.failed} failed</strong></div>)}</div>}{academyAnalytics?.learners?.length>0&&<div><p className="mb-2 text-xs font-bold text-white">Learner records</p>{academyAnalytics.learners.slice(0,30).map(l=><div key={l.uid} className="flex justify-between gap-2 border-b border-white/5 py-2 text-[11px]"><span className="min-w-0 truncate text-slate-300">{l.name} · {l.email}</span><strong className="shrink-0 text-emerald-300">{l.passedStages}/30 · {l.accuracy||0}%</strong></div>)}</div>}{academyAnalytics?.dailyTrend?.length>0&&<div><p className="mb-2 text-xs font-bold text-white">Learning activity over time</p>{academyAnalytics.dailyTrend.slice(-14).map(t=><div key={t.date} className="grid grid-cols-4 gap-2 border-b border-white/5 py-2 text-[10px] text-slate-300"><span>{t.date}</span><span>{t.activeLearners} active</span><span>{t.attempts} attempts</span><span>{t.completions} passes</span></div>)}</div>}</section>
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-extrabold">Stage {educatorQuestionIndex + 1} of 30</h2>
                 <select value={educatorQuestionIndex} onChange={(e) => setEducatorQuestionIndex(Number(e.target.value))} className="rounded-xl border border-white/10 bg-[#17243A] px-3 py-2 text-xs text-white">{educatorQuestions.map((q, index) => <option key={index} value={index}>Stage {index + 1}</option>)}</select>
@@ -3948,15 +3995,15 @@ export default function RealoSimulator() {
           </div>
         )}
 
-        {screen === "game" && isEducationalAdmin && educatorStageQuiz && (
+        {screen === "game" && (isEducationalAdmin || isAcademyLearner) && educatorStageQuiz && (
           <div className="absolute inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-[#060911]/95 p-4 backdrop-blur-sm">
             <div className="my-auto w-full max-w-sm space-y-4 rounded-3xl border border-[#D4A373]/40 bg-[#0B1120] p-5 shadow-2xl">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">{educatorBrandName} · Learning Check</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">{isEducationalAdmin ? educatorBrandName : academyBrandName} · Learning Check</p>
               <h2 className="text-lg font-extrabold text-white">Stage {educatorStageQuiz.stageNum} Question</h2>
-              <p className="text-sm font-semibold leading-relaxed text-slate-100">{educatorQuestions[educatorStageQuiz.stageNum - 1]?.prompt}</p>
-              <div className="space-y-2">{(educatorQuestions[educatorStageQuiz.stageNum - 1]?.options || []).map((option, index) => <button key={index} type="button" disabled={educatorQuizPassed} onClick={() => { setEducatorQuizChoice(index); setEducatorQuizFeedback(""); }} className={`w-full rounded-xl border px-3 py-3 text-left text-xs ${educatorQuizChoice === index ? "border-[#D4A373] bg-[#D4A373]/15 text-white" : "border-white/10 bg-white/[0.03] text-slate-300"}`}><strong className="mr-2 text-[#D4A373]">{String.fromCharCode(65 + index)}.</strong>{option}</button>)}</div>
+              <p className="text-sm font-semibold leading-relaxed text-slate-100">{(isEducationalAdmin ? educatorQuestions : academyQuestions)[educatorStageQuiz.stageNum - 1]?.prompt}</p>
+              <div className="space-y-2">{((isEducationalAdmin ? educatorQuestions : academyQuestions)[educatorStageQuiz.stageNum - 1]?.options || []).map((option, index) => <button key={index} type="button" disabled={educatorQuizPassed} onClick={() => { setEducatorQuizChoice(index); setEducatorQuizFeedback(""); }} className={`w-full rounded-xl border px-3 py-3 text-left text-xs ${educatorQuizChoice === index ? "border-[#D4A373] bg-[#D4A373]/15 text-white" : "border-white/10 bg-white/[0.03] text-slate-300"}`}><strong className="mr-2 text-[#D4A373]">{String.fromCharCode(65 + index)}.</strong>{option}</button>)}</div>
               {educatorQuizFeedback && <div className={`rounded-xl border px-3 py-3 text-xs ${educatorQuizPassed ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" : "border-rose-400/30 bg-rose-400/10 text-rose-200"}`}><p className="font-bold">{educatorQuizPassed ? "Correct!" : "Not quite. Try again."}</p><p className="mt-1">{educatorQuizFeedback}</p></div>}
-              {!educatorQuizPassed ? <button type="button" disabled={educatorQuizChoice === null} onClick={() => { const q = educatorQuestions[educatorStageQuiz.stageNum - 1]; const isCorrect = educatorQuizChoice === Number(q.correctIndex); setEducatorQuizPassed(isCorrect); setEducatorQuizFeedback(isCorrect ? (q.explanation || "Well done.") : "Review the options and select the correct answer."); }} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120] disabled:opacity-40">Check Answer</button> : <button type="button" onClick={() => { const pending = educatorStageQuiz; setEducatorStageQuiz(null); openStage(pending.stageNum, pending.pathOverride, pending.unlockedCap, true); }} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120]">Continue to Stage</button>}
+              {!educatorQuizPassed ? <button type="button" disabled={educatorQuizChoice === null} onClick={() => { const q = (isEducationalAdmin ? educatorQuestions : academyQuestions)[educatorStageQuiz.stageNum - 1]; const isCorrect = educatorQuizChoice === Number(q.correctIndex); const nextAttempt=academyQuizAttempts+1; setAcademyQuizAttempts(nextAttempt); if(isAcademyLearner) recordAcademyEvent({type:"answer",stage:educatorStageQuiz.stageNum,questionId:`stage-${educatorStageQuiz.stageNum}`,correct:isCorrect,attempt:nextAttempt,elapsedSeconds:Math.round((Date.now()-academyQuizStartedAtRef.current)/1000)}); if(isCorrect&&isAcademyLearner) recordAcademyEvent({type:"quiz_pass",stage:educatorStageQuiz.stageNum}); setEducatorQuizPassed(isCorrect); setEducatorQuizFeedback(isCorrect ? (q.explanation || "Well done.") : "Review the options and select the correct answer."); }} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120] disabled:opacity-40">Check Answer</button> : <button type="button" onClick={() => { const pending = educatorStageQuiz; setEducatorStageQuiz(null); openStage(pending.stageNum, pending.pathOverride, pending.unlockedCap, true); }} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120]">Continue to Stage</button>}
               <button type="button" onClick={() => setEducatorStageQuiz(null)} className="w-full py-1 text-xs font-semibold text-slate-500">Cancel</button>
             </div>
           </div>
@@ -5084,6 +5131,7 @@ export default function RealoSimulator() {
                 compact
               />
               <div className="space-y-5 px-4 pt-3 pb-5">
+                {isAcademyLearner && academyPartnerInfo?.partnerName && <div className="overflow-hidden rounded-2xl border border-emerald-400/25 bg-[#102B50] p-4">{academyPartnerInfo.partnerLogo && <img src={academyPartnerInfo.partnerLogo} alt={`${academyPartnerInfo.partnerName} logo`} className="mb-3 h-14 max-w-full object-contain"/>}<p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-emerald-300">{academyBrandName} featured partner</p><h3 className="mt-1 text-sm font-extrabold text-white">{academyPartnerInfo.partnerName}</h3><p className="mt-2 text-xs leading-relaxed text-slate-300">{academyPartnerInfo.partnerDescription || "Explore this academy partner."}</p>{academyPartnerInfo.partnerUrl && <button type="button" onClick={()=>window.open(academyPartnerInfo.partnerUrl,"_blank","noopener,noreferrer")} className="mt-3 w-full rounded-xl bg-emerald-500 py-2.5 text-xs font-extrabold text-[#0B1120]">{academyPartnerInfo.partnerCta || "Explore Partner"}</button>}</div>}
                 <div className="grid grid-cols-4 gap-2">
                   {[{ id: "all", label: "All" }, { id: "developer", label: "Developers" }, { id: "property", label: "Property" }, { id: "land", label: "Land" }].map((category) => (
                     <button key={category.id} type="button" onClick={() => setPartnerCategory(category.id)} className={`rounded-full border px-2 py-2 text-[10px] font-extrabold ${partnerCategory === category.id ? "border-amber-400 bg-amber-400 text-[#0B1120]" : "border-white/15 bg-[#102B50] text-slate-200"}`}>
@@ -5804,6 +5852,9 @@ export default function RealoSimulator() {
                       {partnerSpotlight.promptType === "replay" ? `Replay Stage ${partnerSpotlight.replayStage}` : partnerSpotlight.completedStage < 30 ? `Next Stage ${partnerSpotlight.completedStage + 1}` : "Continue"}
                     </button>
                   </div>
+                  {partnerSpotlight.academyPartner && partnerSpotlight.website && (
+                    <button type="button" onClick={() => { window.open(partnerSpotlight.website, "_blank", "noopener,noreferrer"); setPartnerSpotlight(null); }} className="w-full rounded-2xl bg-emerald-500 py-3 text-xs font-extrabold text-[#0B1120]">{partnerSpotlight.cta || "Explore Partner"}</button>
+                  )}
                   {partnerSpotlight.promptType !== "replay" && (
                     <button type="button" onClick={() => setPartnerSpotlight(null)} className="w-full py-1 text-[10px] font-semibold text-slate-500">Dismiss</button>
                   )}
