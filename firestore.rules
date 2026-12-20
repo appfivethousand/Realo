@@ -15,8 +15,9 @@ service cloud.firestore {
       ]);
     }
 
-    // Players can read their own profile and game progress. Membership fields
-    // are written only by the Firebase Admin SDK in the verified payment API.
+    // Players can read their own profile and game progress. Academy membership,
+    // academy progress metadata, and analytics events are written by verified
+    // server endpoints using Firebase Admin SDK only.
     match /users/{userId} {
       allow read: if signedInAs(userId);
       allow create: if signedInAs(userId) && hasNoServerManagedPaymentFields();
@@ -39,30 +40,19 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // Educator codes and question banks are server-only. The Vercel API
-    // verifies Firebase ID tokens and educator-account authorization.
-    match /educatorCodes/{codeHash} {
-      allow read, write: if false;
-    }
-    match /educatorAccounts/{userId} {
-      allow read, write: if false;
-    }
+    // Academy content, code hashes, learner enrollment and analytics are server-only.
+    match /educatorCodes/{codeHash} { allow read, write: if false; }
+    match /educatorAccounts/{userId} { allow read, write: if false; }
+    match /academyEnrollmentCodes/{codeHash} { allow read, write: if false; }
+    match /academyLearningEvents/{eventId} { allow read, write: if false; }
 
     // Shared company-management passcode and manager membership are server-only.
-    match /companyManagementConfig/{configId} {
-      allow read, write: if false;
-    }
-    match /companyManagementAdmins/{userId} {
-      allow read, write: if false;
-    }
+    match /companyManagementConfig/{configId} { allow read, write: if false; }
+    match /companyManagementAdmins/{userId} { allow read, write: if false; }
 
     // Payment records and references are server-only.
-    match /payments/{paymentId} {
-      allow read, write: if false;
-    }
+    match /payments/{paymentId} { allow read, write: if false; }
 
-    match /{document=**} {
-      allow read, write: if false;
-    }
+    match /{document=**} { allow read, write: if false; }
   }
 }
