@@ -1,0 +1,12 @@
+{
+  "appId": "com.appfivethousand.realo",
+  "appName": "Realo",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://realo-sage.vercel.app",
+    "allowNavigation": [
+      "realo-sage.vercel.app"
+    ]
+  }
+}
