@@ -45,14 +45,42 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      # Replace generated Capacitor default launcher artwork with Realo branding.
-      - name: Apply Realo Android launcher icons
+      # Replace Capacitor defaults and create Android 8+ adaptive launcher icons.
+      - name: Apply Realo Android launcher icons (legacy + adaptive)
         run: |
+          RES="android/app/src/main/res"
+
+          # Legacy launcher PNGs remain available for older Android versions.
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            mkdir -p "android/app/src/main/res/mipmap-${density}"
-            cp "assets/android-icons/mipmap-${density}/ic_launcher.png" "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
-            cp "assets/android-icons/mipmap-${density}/ic_launcher_round.png" "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
+            mkdir -p "$RES/mipmap-${density}"
+            cp "assets/android-icons/mipmap-${density}/ic_launcher.png" "$RES/mipmap-${density}/ic_launcher.png"
+            cp "assets/android-icons/mipmap-${density}/ic_launcher_round.png" "$RES/mipmap-${density}/ic_launcher_round.png"
           done
+
+          # Adaptive foreground is transparent Realo artwork; background is a
+          # separate solid navy layer. Both icon variants use Android masking.
+          mkdir -p "$RES/drawable-nodpi" "$RES/values" "$RES/mipmap-anydpi-v26"
+          cp assets/android-icons/adaptive_foreground.png "$RES/drawable-nodpi/ic_launcher_foreground.png"
+
+          cat > "$RES/values/ic_launcher_background.xml" <<'XML'
+          <resources xmlns:android="http://schemas.android.com/apk/res/android">
+              <color name="ic_launcher_background">#0B1120</color>
+          </resources>
+          XML
+
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'XML'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          XML
+
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher_round.xml" <<'XML'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          XML
 
       - name: Set up Java
         uses: actions/setup-java@v4
