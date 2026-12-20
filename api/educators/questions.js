@@ -19,8 +19,15 @@ function validateQuestions(questions) {
 }
 
 async function educatorAccount(uid) {
-  const snap = await getEducatorDb().collection("educatorAccounts").doc(uid).get();
+  const db = getEducatorDb();
+  const snap = await db.collection("educatorAccounts").doc(uid).get();
   if (!snap.exists) throw Object.assign(new Error("This account does not have educational administrator access."), { statusCode: 403 });
+  const account = snap.data();
+  if (!account.educatorCodeId) throw Object.assign(new Error("This educator account has no active access code."), { statusCode: 403 });
+  const codeSnap = await db.collection("educatorCodes").doc(account.educatorCodeId).get();
+  if (!codeSnap.exists || codeSnap.data()?.enabled !== true || codeSnap.data()?.usedBy !== uid) {
+    throw Object.assign(new Error("Your educator access has been revoked. Contact Realo Company Management."), { statusCode: 403 });
+  }
   return snap;
 }
 
