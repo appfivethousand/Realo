@@ -9,6 +9,7 @@ on:
       - 'public/**'
       - 'index.html'
       - 'scripts/**'
+      - 'assets/**'
       - 'package.json'
       - 'package-lock.json'
       - 'capacitor.config.*'
@@ -39,8 +40,15 @@ jobs:
       - name: Build Realo web assets
         run: npm run build
 
-      - name: Sync existing Android project
-        run: npx cap sync android
+      # The repository currently has only a partial android/app/src folder.
+      # Remove that partial scaffold in the ephemeral runner, then generate a
+      # complete native project including gradlew, Gradle settings/build files.
+      # This deletion happens only in the GitHub Actions runner workspace.
+      - name: Generate complete Android project
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
 
       - name: Set up Java
         uses: actions/setup-java@v4
