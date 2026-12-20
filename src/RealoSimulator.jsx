@@ -3925,6 +3925,7 @@ export default function RealoSimulator() {
           <div className="absolute inset-0 z-50 flex flex-col overflow-y-auto bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-4 text-white">
             <div className="mx-auto w-full max-w-2xl space-y-4 pb-6">
               <header className="rounded-2xl border border-[#D4A373]/30 bg-[#111D30] p-4">
+                <div className="mb-3 flex items-center justify-between gap-2"><span className="rounded-full border border-[#D4A373]/25 bg-[#D4A373]/10 px-3 py-1.5 text-[10px] font-extrabold text-[#D4A373]">Management Workspace</span><button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="rounded-xl bg-[#D4A373] px-3 py-2 text-[10px] font-extrabold text-[#0B1120]">Switch to Realo Game</button></div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">Realo · Company Management</p>
                 <h1 className="mt-1 text-xl font-extrabold">Management Dashboard</h1>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">Create and manage dedicated educator access codes, assign them to education brands, monitor educator accounts, and manage the shared company passcode.</p>
@@ -3959,7 +3960,7 @@ export default function RealoSimulator() {
                 {companyManagementStatus && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/10 px-3 py-2 text-xs text-[#E6CCB2]">{companyManagementStatus}</p>}
                 {companyEducatorStatus && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/10 px-3 py-2 text-xs text-[#E6CCB2]">{companyEducatorStatus}</p>}
               </section>
-              <button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="w-full rounded-2xl border border-white/10 py-3 text-xs font-bold text-slate-200">Return to Realo Game</button>
+              <button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="w-full rounded-2xl border border-white/10 py-3 text-xs font-bold text-slate-200">Switch to Academy Game</button>
               <button type="button" onClick={handleSignOut} className="w-full py-2 text-xs font-bold text-slate-500">Sign Out</button>
             </div>
           </div>
@@ -3969,6 +3970,7 @@ export default function RealoSimulator() {
           <div className="absolute inset-0 z-50 flex flex-col overflow-y-auto bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-4 text-white">
             <div className="mx-auto w-full max-w-lg space-y-4 pb-6">
               <header className="rounded-2xl border border-[#D4A373]/30 bg-[#111D30] p-4">
+                <div className="mb-3 flex items-center justify-between gap-2"><span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-extrabold text-emerald-200">Educator Admin Workspace</span><button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="rounded-xl bg-emerald-400 px-3 py-2 text-[10px] font-extrabold text-[#0B1120]">Switch to Academy Game</button></div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">Restricted Educational Admin</p>
                 <h1 className="mt-1 text-xl font-extrabold">{educatorBrandName}</h1>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">Customize only the educational questions, answer choices, correct answer, explanation, and real-world property location for your 30 stages. Partner brands and advertisements are managed by Realo.</p>
@@ -5883,13 +5885,15 @@ export default function RealoSimulator() {
             { id: "deal", label: "Deal Room", icon: "building" },
             { id: "partners", label: "Partners", icon: "building" },
             { id: "profile", label: "Profile", icon: "user" },
+            ...(isCompanyManager ? [{ id: "management", label: "Management", icon: "settings" }] : []),
+            ...(isEducationalAdmin ? [{ id: "educatorAdmin", label: "Educator Admin", icon: "graduation-cap" }] : []),
           ].map(({ id, label, icon }) => {
             const active = activeTab === id;
             return (
               <button
                 key={id}
                 type="button"
-                onClick={() => setActiveTab(id)}
+                onClick={() => { if (id === "management" && isCompanyManager) { setScreen("companyManagement"); return; } if (id === "educatorAdmin" && isEducationalAdmin) { setScreen("educatorAdmin"); return; } setActiveTab(id); }}
                 aria-label={label}
                 className="flex flex-col items-center gap-1 px-4 py-1 focus:outline-none"
               >
