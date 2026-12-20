@@ -1883,16 +1883,33 @@ export default function RealoSimulator() {
   const [authFormName, setAuthFormName] = useState("");
   const [authFormEmail, setAuthFormEmail] = useState("");
   const [authFormPin, setAuthFormPin] = useState("");
+  const [authConfirmPin, setAuthConfirmPin] = useState("");
+  const [showAuthPin, setShowAuthPin] = useState(false);
+  const [showAuthConfirmPin, setShowAuthConfirmPin] = useState(false);
+  const [showCompanyManagementCode, setShowCompanyManagementCode] = useState(false);
+  const [showEducatorCode, setShowEducatorCode] = useState(false);
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
   const educatorSessionRef = useRef(false);
   const companyManagerSessionRef = useRef(false);
+  // Prevent the Firebase auth listener from overriding management portal navigation
+  // while the shared passcode access request is completing.
+  const companyManagementNavigationLockRef = useRef(false);
   const [educatorCode, setEducatorCode] = useState("");
   const [companyManagementCode, setCompanyManagementCode] = useState("");
   const [isCompanyManager, setIsCompanyManager] = useState(false);
   const [companyManagementStatus, setCompanyManagementStatus] = useState("");
   const [companyManagementLoading, setCompanyManagementLoading] = useState(false);
   const [newCompanyManagementCode, setNewCompanyManagementCode] = useState("");
+  const [confirmCompanyManagementCode, setConfirmCompanyManagementCode] = useState("");
+  const [showNewCompanyManagementCode, setShowNewCompanyManagementCode] = useState(false);
+  const [showConfirmCompanyManagementCode, setShowConfirmCompanyManagementCode] = useState(false);
+  const [companyEducatorBrandName, setCompanyEducatorBrandName] = useState("");
+  const [companyEducatorCodes, setCompanyEducatorCodes] = useState([]);
+  const [companyEducatorAccounts, setCompanyEducatorAccounts] = useState([]);
+  const [companyEducatorLoading, setCompanyEducatorLoading] = useState(false);
+  const [companyEducatorStatus, setCompanyEducatorStatus] = useState("");
+  const [newlyGeneratedEducatorCode, setNewlyGeneratedEducatorCode] = useState("");
   const [isEducationalAdmin, setIsEducationalAdmin] = useState(false);
   const [educatorBrandName, setEducatorBrandName] = useState("Educational Account");
   const [educatorQuestions, setEducatorQuestions] = useState(EDUCATOR_DEFAULT_QUESTIONS);
@@ -2061,6 +2078,9 @@ export default function RealoSimulator() {
               companyManagerSessionRef.current = true;
               setIsCompanyManager(true);
               setScreen("companyManagement");
+            } else if (companyManagerSessionRef.current || companyManagementNavigationLockRef.current) {
+              setIsCompanyManager(true);
+              setScreen("companyManagement");
             } else {
               const educatorResponse = await fetch("/api/educators/questions", { headers: { Authorization: `Bearer ${token}` } });
               if (educatorResponse.ok) {
@@ -2070,20 +2090,29 @@ export default function RealoSimulator() {
                 setEducatorBrandName(educatorPayload.brandName || "Educational Account");
                 setEducatorQuestions(Array.isArray(educatorPayload.questions) && educatorPayload.questions.length === 30 ? educatorPayload.questions : EDUCATOR_DEFAULT_QUESTIONS);
                 setScreen("educatorAdmin");
+              } else if (companyManagerSessionRef.current || companyManagementNavigationLockRef.current) {
+                setIsCompanyManager(true);
+                setScreen("companyManagement");
               } else {
                 setIsEducationalAdmin(false);
                 setScreen("game");
               }
             }
           } catch {
-            setIsEducationalAdmin(false);
-            setIsCompanyManager(false);
-            setScreen("game");
+            if (companyManagerSessionRef.current || companyManagementNavigationLockRef.current) {
+              setIsCompanyManager(true);
+              setScreen("companyManagement");
+            } else {
+              setIsEducationalAdmin(false);
+              setIsCompanyManager(false);
+              setScreen("game");
+            }
           }
         }
       } else {
         educatorSessionRef.current = false;
         companyManagerSessionRef.current = false;
+        companyManagementNavigationLockRef.current = false;
         setIsEducationalAdmin(false);
         setIsCompanyManager(false);
         setAuthUser(null);
@@ -2304,6 +2333,7 @@ export default function RealoSimulator() {
   }
 
   async function requestCompanyManagementAccess(user, passcode) {
+    companyManagementNavigationLockRef.current = true;
     const token = await user.getIdToken();
     const response = await fetch("/api/company-management/access", {
       method: "POST",
@@ -2311,7 +2341,10 @@ export default function RealoSimulator() {
       body: JSON.stringify({ passcode }),
     });
     const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.error || "Company management code was not accepted.");
+    if (!response.ok) {
+      companyManagementNavigationLockRef.current = false;
+      throw new Error(payload.error || "Company management code was not accepted.");
+    }
     companyManagerSessionRef.current = true;
     setIsCompanyManager(true);
     setCompanyManagementStatus("Management access activated for this account.");
@@ -2328,6 +2361,8 @@ export default function RealoSimulator() {
       if (!response.ok) { setIsCompanyManager(false); return false; }
       const payload = await response.json();
       if (payload.isCompanyManager) {
+        companyManagerSessionRef.current = true;
+        companyManagementNavigationLockRef.current = true;
         setIsCompanyManager(true);
         setCompanyManagementStatus("You have Company Management access.");
         setScreen("companyManagement");
@@ -2338,10 +2373,85 @@ export default function RealoSimulator() {
     return false;
   }
 
+  useEffect(() => {
+    if (screen === "companyManagement" && isCompanyManager && auth.currentUser) {
+      loadCompanyEducatorManagement();
+    }
+  }, [screen, isCompanyManager]);
+
+  async function loadCompanyEducatorManagement() {
+    if (!auth.currentUser || !companyManagerSessionRef.current) return;
+    setCompanyEducatorLoading(true);
+    setCompanyEducatorStatus("");
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const response = await fetch("/api/company-management/educators", { headers: { Authorization: `Bearer ${token}` } });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Could not load educator management data.");
+      setCompanyEducatorCodes(Array.isArray(payload.codes) ? payload.codes : []);
+      setCompanyEducatorAccounts(Array.isArray(payload.accounts) ? payload.accounts : []);
+    } catch (error) {
+      setCompanyEducatorStatus(error.message || "Could not load educator management data.");
+    } finally {
+      setCompanyEducatorLoading(false);
+    }
+  }
+
+  async function createCompanyEducatorCode() {
+    const brandName = companyEducatorBrandName.trim();
+    if (!brandName) { setCompanyEducatorStatus("Enter the education brand name first."); return; }
+    setCompanyEducatorLoading(true);
+    setCompanyEducatorStatus("");
+    setNewlyGeneratedEducatorCode("");
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const response = await fetch("/api/company-management/educators", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ brandName }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Could not create educator code.");
+      setNewlyGeneratedEducatorCode(payload.code || "");
+      setCompanyEducatorBrandName("");
+      setCompanyEducatorStatus("Educator code created. Copy and deliver it privately; it is shown only once.");
+      await loadCompanyEducatorManagement();
+    } catch (error) {
+      setCompanyEducatorStatus(error.message || "Could not create educator code.");
+    } finally {
+      setCompanyEducatorLoading(false);
+    }
+  }
+
+  async function setCompanyEducatorCodeEnabled(codeId, enabled) {
+    setCompanyEducatorLoading(true);
+    setCompanyEducatorStatus("");
+    try {
+      const token = await auth.currentUser.getIdToken();
+      const response = await fetch("/api/company-management/educators", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ codeId, enabled }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Could not update educator code.");
+      setCompanyEducatorStatus(enabled ? "Educator code re-enabled." : "Educator code revoked.");
+      await loadCompanyEducatorManagement();
+    } catch (error) {
+      setCompanyEducatorStatus(error.message || "Could not update educator code.");
+    } finally {
+      setCompanyEducatorLoading(false);
+    }
+  }
+
   async function saveCompanyManagementCode() {
     const nextCode = newCompanyManagementCode.trim();
     if (nextCode.length < 8) {
       setCompanyManagementStatus("The new passcode must be at least 8 characters.");
+      return;
+    }
+    if (nextCode !== confirmCompanyManagementCode) {
+      setCompanyManagementStatus("The new passcodes do not match.");
       return;
     }
     setCompanyManagementLoading(true);
@@ -2356,6 +2466,7 @@ export default function RealoSimulator() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || "The passcode could not be changed.");
       setNewCompanyManagementCode("");
+      setConfirmCompanyManagementCode("");
       setCompanyManagementStatus("Company passcode changed. The new code is required for future management access.");
     } catch (error) {
       setCompanyManagementStatus(error.message || "Could not change the passcode.");
@@ -2377,6 +2488,10 @@ export default function RealoSimulator() {
     }
     if (authMode === "signup" && !authFormName.trim()) {
       setAuthError("Please enter your full name.");
+      return;
+    }
+    if (authMode === "signup" && authFormPin !== authConfirmPin) {
+      setAuthError("Your passwords do not match.");
       return;
     }
 
@@ -2444,11 +2559,13 @@ export default function RealoSimulator() {
         educatorSessionRef.current = false;
         setIsEducationalAdmin(false);
         companyManagerSessionRef.current = false;
+        companyManagementNavigationLockRef.current = false;
         setIsCompanyManager(false);
         setScreen("game");
         showToast(err.message || "The administrator code could not be redeemed. You are signed in as a regular Realo user.");
       } else if (authMode === "signup" && companyManagementCode.trim() && auth.currentUser?.email?.toLowerCase() === emailClean) {
         companyManagerSessionRef.current = false;
+        companyManagementNavigationLockRef.current = false;
         setIsCompanyManager(false);
         setScreen("game");
         showToast(err.message || "Your account was created, but the Company Management code was not accepted. You are signed in as a regular Realo user.");
@@ -2466,6 +2583,7 @@ export default function RealoSimulator() {
   async function handleSignOut() {
     educatorSessionRef.current = false;
     companyManagerSessionRef.current = false;
+    companyManagementNavigationLockRef.current = false;
     setIsCompanyManager(false);
     setIsEducationalAdmin(false);
     try {
@@ -3620,6 +3738,7 @@ export default function RealoSimulator() {
                   type="button"
                   onClick={() => {
                     setAuthMode("signup");
+                    setAuthConfirmPin("");
                     setAuthError("");
                   }}
                   className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
@@ -3634,6 +3753,7 @@ export default function RealoSimulator() {
                   type="button"
                   onClick={() => {
                     setAuthMode("signin");
+                    setAuthConfirmPin("");
                     setAuthError("");
                   }}
                   className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
@@ -3679,26 +3799,36 @@ export default function RealoSimulator() {
                   <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Password
                   </label>
-                  <input
-                    type="password"
-                    value={authFormPin}
-                    onChange={(e) => setAuthFormPin(e.target.value)}
-                    placeholder="At least 6 characters"
-                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-white/10 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
-                  />
+                  <div className="mt-1 flex items-center rounded-xl bg-white/[0.05] border border-white/10 pr-2 focus-within:border-[#D4A373]/50">
+                    <input
+                      type={showAuthPin ? "text" : "password"}
+                      value={authFormPin}
+                      onChange={(e) => setAuthFormPin(e.target.value)}
+                      placeholder="At least 6 characters"
+                      className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:outline-none"
+                    />
+                    <button type="button" onClick={() => setShowAuthPin((value) => !value)} className="px-2 py-1 text-[10px] font-bold text-[#D4A373]">{showAuthPin ? "Hide" : "Show"}</button>
+                  </div>
                 </div>
+
+                {authMode === "signup" && (
+                  <div>
+                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Confirm Password</label>
+                    <div className="mt-1 flex items-center rounded-xl bg-white/[0.05] border border-white/10 pr-2 focus-within:border-[#D4A373]/50">
+                      <input type={showAuthConfirmPin ? "text" : "password"} value={authConfirmPin} onChange={(e) => setAuthConfirmPin(e.target.value)} placeholder="Re-enter your password" className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:outline-none" />
+                      <button type="button" onClick={() => setShowAuthConfirmPin((value) => !value)} className="px-2 py-1 text-[10px] font-bold text-[#D4A373]">{showAuthConfirmPin ? "Hide" : "Show"}</button>
+                    </div>
+                  </div>
+                )}
 
                 <div>
                   <label className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                     Company Management Passcode (optional)
                   </label>
-                  <input
-                    type="password"
-                    value={companyManagementCode}
-                    onChange={(e) => setCompanyManagementCode(e.target.value)}
-                    placeholder="Enter shared company management code"
-                    className="mt-1 w-full rounded-xl bg-white/[0.05] border border-[#D4A373]/30 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
-                  />
+                  <div className="mt-1 flex items-center rounded-xl bg-white/[0.05] border border-[#D4A373]/30 pr-2 focus-within:border-[#D4A373]/50">
+                    <input type={showCompanyManagementCode ? "text" : "password"} value={companyManagementCode} onChange={(e) => setCompanyManagementCode(e.target.value)} placeholder="Enter shared company management code" className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:outline-none" />
+                    <button type="button" onClick={() => setShowCompanyManagementCode((value) => !value)} className="px-2 py-1 text-[10px] font-bold text-[#D4A373]">{showCompanyManagementCode ? "Hide" : "Show"}</button>
+                  </div>
                   <p className="mt-1 text-[10px] text-slate-500">Leave empty for normal Realo access. Code holders can access and change the shared passcode.</p>
                 </div>
 
@@ -3707,13 +3837,10 @@ export default function RealoSimulator() {
                     <label className="text-[10px] font-bold uppercase tracking-wider text-[#D4A373]">
                       Educational Administrator Code (optional)
                     </label>
-                    <input
-                      type="password"
-                      value={educatorCode}
-                      onChange={(e) => setEducatorCode(e.target.value)}
-                      placeholder="Enter your dedicated educator code"
-                      className="mt-1 w-full rounded-xl bg-white/[0.05] border border-[#D4A373]/30 px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:border-[#D4A373]/50 focus:outline-none"
-                    />
+                    <div className="mt-1 flex items-center rounded-xl bg-white/[0.05] border border-[#D4A373]/30 pr-2 focus-within:border-[#D4A373]/50">
+                      <input type={showEducatorCode ? "text" : "password"} value={educatorCode} onChange={(e) => setEducatorCode(e.target.value)} placeholder="Enter your dedicated educator code" className="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-xs tracking-widest text-white placeholder:text-slate-500 focus:outline-none" />
+                      <button type="button" onClick={() => setShowEducatorCode((value) => !value)} className="px-2 py-1 text-[10px] font-bold text-[#D4A373]">{showEducatorCode ? "Hide" : "Show"}</button>
+                    </div>
                     <p className="mt-1 text-[10px] text-slate-500">Regular sign-in stays unchanged when this field is empty.</p>
                   </div>
                 )}
@@ -3744,17 +3871,41 @@ export default function RealoSimulator() {
 
         {screen === "companyManagement" && isCompanyManager && (
           <div className="absolute inset-0 z-50 flex flex-col overflow-y-auto bg-gradient-to-b from-[#0B1120] via-[#0D1628] to-[#0F172A] p-4 text-white">
-            <div className="mx-auto w-full max-w-lg space-y-4 pb-6">
+            <div className="mx-auto w-full max-w-2xl space-y-4 pb-6">
               <header className="rounded-2xl border border-[#D4A373]/30 bg-[#111D30] p-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#D4A373]">Realo · Company Management</p>
-                <h1 className="mt-1 text-xl font-extrabold">Management Portal</h1>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">Manage the shared access passcode. Anyone who knows the active code can access this portal and change the code for future access.</p>
+                <h1 className="mt-1 text-xl font-extrabold">Management Dashboard</h1>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">Create and manage dedicated educator access codes, assign them to education brands, monitor educator accounts, and manage the shared company passcode.</p>
               </header>
+
               <section className="space-y-3 rounded-2xl border border-white/10 bg-[#111D30] p-4">
-                <div><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Change shared management passcode</p><p className="mt-1 text-xs text-slate-400">Use at least 8 characters. The current passcode is never displayed.</p></div>
-                <input type="password" value={newCompanyManagementCode} onChange={(e) => setNewCompanyManagementCode(e.target.value)} placeholder="Enter new management passcode" minLength={8} className="w-full rounded-xl border border-white/10 bg-[#0B1120] px-3 py-3 text-xs tracking-widest text-white outline-none focus:border-[#D4A373]/50" />
-                <button type="button" onClick={saveCompanyManagementCode} disabled={companyManagementLoading || newCompanyManagementCode.trim().length < 8} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3.5 text-xs font-extrabold text-[#0B1120] disabled:opacity-50">{companyManagementLoading ? "Changing passcode…" : "Change Management Passcode"}</button>
+                <div><h2 className="text-sm font-extrabold">Create an Educator Code</h2><p className="mt-1 text-xs text-slate-400">Each code is unique, can be redeemed by one educator account, and is shown only once when created.</p></div>
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Education brand / organization</label>
+                <input type="text" value={companyEducatorBrandName} onChange={(e) => setCompanyEducatorBrandName(e.target.value)} placeholder="e.g. Bright Future Academy" className="w-full rounded-xl border border-white/10 bg-[#0B1120] px-3 py-3 text-xs text-white outline-none focus:border-[#D4A373]/50" />
+                <button type="button" onClick={createCompanyEducatorCode} disabled={companyEducatorLoading || !companyEducatorBrandName.trim()} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3.5 text-xs font-extrabold text-[#0B1120] disabled:opacity-50">{companyEducatorLoading ? "Working…" : "Generate Educator Code"}</button>
+                {newlyGeneratedEducatorCode && <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3"><p className="mb-2 text-[10px] font-bold uppercase text-emerald-300">New code · Copy and deliver privately</p><p className="break-all font-mono text-xs text-white">{newlyGeneratedEducatorCode}</p><button type="button" onClick={() => { navigator.clipboard?.writeText(newlyGeneratedEducatorCode); setCompanyEducatorStatus("Code copied. Deliver it directly to the educator."); }} className="mt-2 rounded-lg border border-white/10 px-3 py-2 text-[10px] font-bold">Copy Code</button></div>}
+              </section>
+
+              <section className="space-y-3 rounded-2xl border border-white/10 bg-[#111D30] p-4">
+                <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold">Educator Codes & Assignments</h2><button type="button" onClick={loadCompanyEducatorManagement} disabled={companyEducatorLoading} className="rounded-lg border border-white/10 px-3 py-2 text-[10px] font-bold">Refresh</button></div>
+                {companyEducatorLoading && <p className="text-xs text-slate-400">Loading educator records…</p>}
+                {companyEducatorCodes.length === 0 && !companyEducatorLoading && <p className="text-xs text-slate-500">No educator codes have been created yet.</p>}
+                <div className="space-y-2">{companyEducatorCodes.map((item) => <div key={item.codeId} className="rounded-xl border border-white/10 bg-[#0B1120] p-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs font-bold text-white">{item.brandName}</p><p className="mt-1 text-[10px] text-slate-400">{item.usedByEmail ? `Assigned to ${item.usedByEmail}` : item.usedBy ? "Redeemed by an educator account" : "Not yet redeemed"}</p><p className="mt-1 text-[10px] text-slate-500">Status: {item.enabled ? "Active" : "Revoked"}</p></div><button type="button" onClick={() => setCompanyEducatorCodeEnabled(item.codeId, !item.enabled)} disabled={companyEducatorLoading} className="rounded-lg border border-[#D4A373]/30 px-3 py-2 text-[10px] font-bold text-[#D4A373]">{item.enabled ? "Revoke Code" : "Re-enable"}</button></div></div>)}</div>
+              </section>
+
+              <section className="space-y-3 rounded-2xl border border-white/10 bg-[#111D30] p-4">
+                <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-extrabold">Educator Accounts</h2><span className="text-[10px] text-slate-400">{companyEducatorAccounts.length} account(s)</span></div>
+                {companyEducatorAccounts.length === 0 && <p className="text-xs text-slate-500">No educator accounts have redeemed a code yet.</p>}
+                <div className="space-y-2">{companyEducatorAccounts.map((account) => <div key={account.uid} className="rounded-xl border border-white/10 bg-[#0B1120] p-3"><p className="text-xs font-bold text-white">{account.brandName || "Educational Account"}</p><p className="mt-1 text-[10px] text-slate-400">{account.email || account.uid}</p><p className="mt-1 text-[10px] text-slate-500">Access: {account.active ? "Active" : "Code revoked"}</p></div>)}</div>
+              </section>
+
+              <section className="space-y-3 rounded-2xl border border-white/10 bg-[#111D30] p-4">
+                <div><h2 className="text-sm font-extrabold">Change Shared Management Passcode</h2><p className="mt-1 text-xs text-slate-400">At least 8 characters. Confirm it before saving. The current passcode is never displayed.</p></div>
+                <div className="flex items-center rounded-xl border border-white/10 bg-[#0B1120] pr-2"><input type={showNewCompanyManagementCode ? "text" : "password"} value={newCompanyManagementCode} onChange={(e) => setNewCompanyManagementCode(e.target.value)} placeholder="New management passcode" minLength={8} className="min-w-0 flex-1 bg-transparent px-3 py-3 text-xs tracking-widest text-white outline-none focus:border-[#D4A373]/50" /><button type="button" onClick={() => setShowNewCompanyManagementCode((v) => !v)} className="px-2 py-1 text-[10px] font-bold text-[#D4A373]">{showNewCompanyManagementCode ? "Hide" : "Show"}</button></div>
+                <div className="flex items-center rounded-xl border border-white/10 bg-[#0B1120] pr-2"><input type={showConfirmCompanyManagementCode ? "text" : "password"} value={confirmCompanyManagementCode} onChange={(e) => setConfirmCompanyManagementCode(e.target.value)} placeholder="Confirm new management passcode" minLength={8} className="min-w-0 flex-1 bg-transparent px-3 py-3 text-xs tracking-widest text-white outline-none focus:border-[#D4A373]/50" /><button type="button" onClick={() => setShowConfirmCompanyManagementCode((v) => !v)} className="px-2 py-1 text-[10px] font-bold text-[#D4A373]">{showConfirmCompanyManagementCode ? "Hide" : "Show"}</button></div>
+                <button type="button" onClick={saveCompanyManagementCode} disabled={companyManagementLoading || newCompanyManagementCode.trim().length < 8 || newCompanyManagementCode !== confirmCompanyManagementCode} className="w-full rounded-2xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3.5 text-xs font-extrabold text-[#0B1120] disabled:opacity-50">{companyManagementLoading ? "Changing passcode…" : "Change Management Passcode"}</button>
                 {companyManagementStatus && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/10 px-3 py-2 text-xs text-[#E6CCB2]">{companyManagementStatus}</p>}
+                {companyEducatorStatus && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/10 px-3 py-2 text-xs text-[#E6CCB2]">{companyEducatorStatus}</p>}
               </section>
               <button type="button" onClick={() => { setScreen("game"); setActiveTab("home"); }} className="w-full rounded-2xl border border-white/10 py-3 text-xs font-bold text-slate-200">Return to Realo Game</button>
               <button type="button" onClick={handleSignOut} className="w-full py-2 text-xs font-bold text-slate-500">Sign Out</button>
