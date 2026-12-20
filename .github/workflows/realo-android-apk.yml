@@ -11,7 +11,8 @@ on:
       - 'scripts/**'
       - 'package.json'
       - 'package-lock.json'
-      - 'capacitor.config.json'
+      - 'capacitor.config.*'
+      - 'android/**'
       - '.github/workflows/realo-android-apk.yml'
 
 permissions:
@@ -24,7 +25,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      # Cache is intentionally disabled until a package-lock.json is committed.
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -33,16 +33,14 @@ jobs:
       - name: Install web dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Install Capacitor 8 dependencies
+      - name: Install Capacitor Android dependencies
         run: npm install --no-save --no-audit --no-fund @capacitor/core@^8 @capacitor/android@^8 @capacitor/cli@^8
 
       - name: Build Realo web assets
         run: npm run build
 
-      - name: Generate Android project and sync
-        run: |
-          npx cap add android
-          npx cap sync android
+      - name: Sync existing Android project
+        run: npx cap sync android
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -50,9 +48,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # v4 avoids the obsolete Android SDK "tools" package that fails under v3.
-      # Its default packages include platform-tools; Gradle handles required SDK
-      # platform/build-tools for the configured Android Gradle Plugin.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
