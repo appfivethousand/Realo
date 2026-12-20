@@ -24,17 +24,17 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      # Cache is intentionally disabled until a package-lock.json is committed.
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
       - name: Install web dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Install Capacitor 8 dependencies
-        run: npm install --no-save @capacitor/core@^8 @capacitor/android@^8 @capacitor/cli@^8
+        run: npm install --no-save --no-audit --no-fund @capacitor/core@^8 @capacitor/android@^8 @capacitor/cli@^8
 
       - name: Build Realo web assets
         run: npm run build
@@ -50,8 +50,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      # v4 avoids the obsolete Android SDK "tools" package that fails under v3.
+      # Its default packages include platform-tools; Gradle handles required SDK
+      # platform/build-tools for the configured Android Gradle Plugin.
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Build debug APK
         working-directory: android
