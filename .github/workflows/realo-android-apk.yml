@@ -13,7 +13,6 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'capacitor.config.*'
-      - 'android/**'
       - '.github/workflows/realo-android-apk.yml'
 
 permissions:
@@ -40,15 +39,20 @@ jobs:
       - name: Build Realo web assets
         run: npm run build
 
-      # The repository currently has only a partial android/app/src folder.
-      # Remove that partial scaffold in the ephemeral runner, then generate a
-      # complete native project including gradlew, Gradle settings/build files.
-      # This deletion happens only in the GitHub Actions runner workspace.
       - name: Generate complete Android project
         run: |
           rm -rf android
           npx cap add android
           npx cap sync android
+
+      # Replace generated Capacitor default launcher artwork with Realo branding.
+      - name: Apply Realo Android launcher icons
+        run: |
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p "android/app/src/main/res/mipmap-${density}"
+            cp "assets/android-icons/mipmap-${density}/ic_launcher.png" "android/app/src/main/res/mipmap-${density}/ic_launcher.png"
+            cp "assets/android-icons/mipmap-${density}/ic_launcher_round.png" "android/app/src/main/res/mipmap-${density}/ic_launcher_round.png"
+          done
 
       - name: Set up Java
         uses: actions/setup-java@v4
