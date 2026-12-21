@@ -5879,7 +5879,7 @@ export default function RealoSimulator() {
         {/* ============================================================== */}
         {/* PERMANENTLY FIXED 4-ICON BOTTOM NAVIGATION BAR                 */}
         {/* ============================================================== */}
-        <nav className="shrink-0 z-30 flex items-center justify-around border-t px-6 py-3 bg-[#0B1120] border-white/10 text-white">
+        <nav className="shrink-0 z-30 flex items-stretch justify-between gap-1 border-t px-2 py-2.5 bg-[#0B1120] border-white/10 text-white">
           {[
             { id: "home", label: "Home", icon: "home" },
             { id: "deal", label: "Deal Room", icon: "building" },
@@ -5893,18 +5893,26 @@ export default function RealoSimulator() {
               <button
                 key={id}
                 type="button"
-                onClick={() => { if (id === "management" && isCompanyManager) { setScreen("companyManagement"); return; } if (id === "educatorAdmin" && isEducationalAdmin) { setScreen("educatorAdmin"); return; } setActiveTab(id); }}
+                onClick={() => { if (id === "management" && isCompanyManager) { setActiveTab("management"); setScreen("companyManagement"); return; } if (id === "educatorAdmin" && isEducationalAdmin) { setActiveTab("educatorAdmin"); setScreen("educatorAdmin"); return; } setActiveTab(id); }}
                 aria-label={label}
-                className="flex flex-col items-center gap-1 px-4 py-1 focus:outline-none"
+                aria-current={active ? "page" : undefined}
+                className={`relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A373]/70 ${
+                  id === "management"
+                    ? `${active ? "border border-[#D4A373]/60 bg-gradient-to-b from-[#D4A373]/20 to-[#D4A373]/5 shadow-[0_0_12px_rgba(212,163,115,0.10)]" : "border border-[#D4A373]/25 bg-[#D4A373]/[0.04]"}`
+                    : active ? "bg-white/[0.06]" : "border border-transparent"
+                }`}
               >
+                {id === "management" && (
+                  <span className="absolute -top-1 right-1 h-1.5 w-1.5 rounded-full bg-[#D4A373] shadow-[0_0_6px_rgba(212,163,115,0.65)]" />
+                )}
                 <Icon
                   name={icon}
-                  className="w-5 h-5 transition-colors"
-                  style={{ color: active ? "#A0522D" : "#94A3B8" }}
+                  className={`h-5 w-5 shrink-0 transition-colors ${id === "management" ? "drop-shadow-[0_0_4px_rgba(212,163,115,0.25)]" : ""}`}
+                  style={{ color: id === "management" ? "#D4A373" : active ? "#A0522D" : "#94A3B8" }}
                 />
                 <span
-                  className={`text-[10px] font-bold ${
-                    active ? "text-[#D4A373]" : "text-slate-400"
+                  className={`max-w-full truncate text-[9px] sm:text-[10px] font-bold leading-tight ${
+                    id === "management" ? "text-[#D4A373] tracking-[0.01em]" : active ? "text-[#D4A373]" : "text-slate-400"
                   }`}
                 >
                   {label}
