@@ -1503,6 +1503,46 @@ function AtmosphericHeader({
 // 5. MAIN REALO APPLICATION (DEFAULT EXPORT)
 // ============================================================================
 
+function EvolvingAvatarSVG({ tier = 1, size = 80, locked = false }) {
+  const safeTier = Math.max(1, Math.min(6, Number(tier) || 1));
+  const palettes = [
+    { coat: "#64748B", shirt: "#CBD5E1", hair: "#3B2F2F" },
+    { coat: "#8B5E3C", shirt: "#F1E5D2", hair: "#2D2420" },
+    { coat: "#256D85", shirt: "#DCEAF0", hair: "#1F2937" },
+    { coat: "#6D4C91", shirt: "#E9DDF4", hair: "#35243D" },
+    { coat: "#B7791F", shirt: "#F7E7C6", hair: "#3B2618" },
+    { coat: "#0F766E", shirt: "#D1FAE5", hair: "#172554" },
+  ];
+  const palette = palettes[safeTier - 1];
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label={`Realo avatar tier ${safeTier}${locked ? ", locked" : ""}`}
+      className={locked ? "opacity-45 grayscale" : ""}
+    >
+      <defs>
+        <linearGradient id={`realo-avatar-bg-${safeTier}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#1E293B" />
+          <stop offset="100%" stopColor="#0B1120" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill={`url(#realo-avatar-bg-${safeTier})`} stroke={palette.coat} strokeWidth="2" />
+      <path d="M18 88 C20 67 34 59 50 59 C66 59 80 67 82 88 Z" fill={palette.coat} />
+      <path d="M38 61 L50 76 L62 61 L58 55 L42 55 Z" fill={palette.shirt} />
+      <ellipse cx="50" cy="42" rx="21" ry="25" fill="#C98F68" />
+      <path d="M29 43 C26 20 39 13 52 14 C70 15 75 29 70 47 L64 34 C55 31 43 29 34 37 Z" fill={palette.hair} />
+      <path d="M34 45 Q39 48 43 45 M57 45 Q61 48 66 45" fill="none" stroke="#4B3025" strokeWidth="2" strokeLinecap="round" />
+      <path d="M44 54 Q50 58 56 54" fill="none" stroke="#7C3F2C" strokeWidth="2" strokeLinecap="round" />
+      <path d="M34 65 L50 78 L66 65" fill="none" stroke={palette.shirt} strokeWidth="3" />
+      <circle cx="78" cy="20" r="8" fill={palette.coat} opacity=".9" />
+      <text x="78" y="23.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#FFFFFF">{safeTier}</text>
+    </svg>
+  );
+}
+
 export default function RealoSimulator() {
   const [screen, setScreen] = useState("loading");
   const [onboardingStep, setOnboardingStep] = useState(0);
