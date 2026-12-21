@@ -1584,11 +1584,11 @@ export default function RealoSimulator() {
   const [titleProofAvailable, setTitleProofAvailable] = useState(false);
   const [appTourStep, setAppTourStep] = useState(-1);
   const appTourSteps = [
-    { title: "Welcome to Realo", body: "This is a practice game. You can learn about property deals here using free virtual money. Nothing here is real cash." },
-    { title: "Choose a path", body: "Pick Path A to connect buyers and sellers, or Path B to practice investing in property." },
-    { title: "Start the stage", body: "After choosing a path, this button takes you straight into the next activity. Follow the instructions one step at a time." },
-    { title: "Your Dictionary", body: "Tap the Dictionary button whenever a word feels confusing. You can search terms and read simple explanations." },
-    { title: "Your Virtual Money", body: "Your balance is game money only. You can earn more through free activities inside Realo." },
+    { icon: "building", label: "WELCOME", title: "Welcome to Realo", body: "Realo is a free practice game about property deals. Your money here is virtual, not real cash. You can skip this tour at any time." },
+    { icon: "building", label: "STEP 1", title: "Choose how to play", body: "Choose Path A to practice helping buyers and sellers, or Path B to practice property investing. You can change your path when the game allows it." },
+    { icon: "chevronRight", label: "STEP 2", title: "Start your stage", body: "After choosing a path, the Play Stage area will be brought into view. Read the situation, then choose what you want to do." },
+    { icon: "book", label: "YOUR GUIDE", title: "Tap any word for its meaning", body: "Whenever a word is confusing, tap it. Realo will show a simple meaning right away. You can also open the Dictionary button to search and browse property terms." },
+    { icon: "wallet", label: "YOUR MONEY", title: "Your Virtual Money", body: "You start with $500 Virtual Money. It is free game cash. You can earn more through free game activities, and hints use some of this virtual cash." },
   ];
 
 
@@ -1652,7 +1652,7 @@ export default function RealoSimulator() {
   const [report, setReport] = useState(null);
 
   useEffect(() => {
-    negotiationChatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    negotiationChatEndRef.current?.scrollIntoView({ behavior: "auto", block: "nearest" });
   }, [chatHistory]);
 
   const persistCloudProgress = async (uid, overrides = {}) => {
@@ -1937,7 +1937,14 @@ export default function RealoSimulator() {
       return;
     }
     try {
-      const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`);
+      const controller = new AbortController();
+      const lookupTimeout = window.setTimeout(() => controller.abort(), 5000);
+      let response;
+      try {
+        response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`, { signal: controller.signal });
+      } finally {
+        window.clearTimeout(lookupTimeout);
+      }
       if (!response.ok) throw new Error("No definition found");
       const payload = await response.json();
       const meaning = payload?.[0]?.meanings?.[0]?.definitions?.[0]?.definition;
@@ -3774,12 +3781,12 @@ export default function RealoSimulator() {
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
-                tourHighlight={appTourStep === 3}
+                tourHighlight={false}
                 stageBadge={`Stage ${unlockedStage}/30`}
                 greeting={`Hi, ${avatarName.split(" ")[0]}`}
                 subtitle={`${currentTierObj.avatarTitle} · ${bracketTier} Bracket`}
               >
-                <div id="realo-tour-wallet" className={`bg-[#162238]/95 border border-white/10 text-white rounded-2xl p-4 shadow-lg ${appTourStep === 4 ? "ring-4 ring-[#D4A373]" : ""}`} style={appTourStep === 4 ? { position: "relative", zIndex: 96 } : undefined}>
+                <div id="realo-tour-wallet" className="bg-[#162238]/95 border border-white/10 text-white rounded-2xl p-4 shadow-lg">
                   <div className="flex items-center justify-between text-xs gap-1.5">
                     <span className="flex items-center gap-1.5 font-bold text-[#D4A373]">
                       <Icon name="wallet" className="w-3.5 h-3.5 text-[#A0522D]" />
@@ -3853,7 +3860,7 @@ export default function RealoSimulator() {
                 </section>
 
                 {unlockedStage <= 5 && (
-                  <section id="realo-path-choice" className={`space-y-2.5 ${appTourStep === 1 ? "ring-4 ring-[#D4A373] rounded-2xl p-2" : ""}`} style={appTourStep === 1 ? { position: "relative", zIndex: 96 } : undefined}>
+                  <section id="realo-path-choice" className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <h2 className="text-sm font-bold text-white">
                         Choose Your Career Path
@@ -3950,10 +3957,9 @@ export default function RealoSimulator() {
                       </p>
                       <button
                         id="realo-play-stage-action"
-                        style={appTourStep === 2 ? { position: "relative", zIndex: 96 } : undefined}
                         type="button"
                         onClick={() => openStage(unlockedStage, startingPath)}
-                        className={`flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition ${appTourStep === 2 ? "ring-4 ring-white" : ""}`}
+                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition"
                       >
                         <>
                           <span>{`Play Stage ${unlockedStage}`}</span>
@@ -5584,14 +5590,28 @@ export default function RealoSimulator() {
           </div>
         )}
 
-        {appTourStep >= 0 && screen === "game" && (
-          <div className="absolute inset-0 z-[95] flex items-center justify-center bg-[#020617]/80 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Realo app tour">
-            <div className="w-full max-w-sm rounded-3xl border border-[#D4A373]/35 bg-[#0B1120] p-5 shadow-2xl">
-              <div className="flex items-center justify-between"><span className="rounded-full bg-[#D4A373]/15 px-3 py-1 text-[10px] font-extrabold text-[#E6CCB2]">QUICK APP TOUR</span><button type="button" onClick={finishAppTour} className="text-xs font-bold text-slate-400">Skip tour</button></div>
-              <div className="mt-4 flex gap-1.5">{appTourSteps.map((_,i)=><span key={i} className={`h-1.5 flex-1 rounded-full ${i<=appTourStep?"bg-[#D4A373]":"bg-white/10"}`}/>)}</div>
-              <h2 className="mt-4 text-lg font-extrabold text-white">{appTourSteps[appTourStep]?.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-200">{appTourSteps[appTourStep]?.body}</p>
-              <div className="mt-5 flex gap-2"><button type="button" onClick={finishAppTour} className="flex-1 rounded-xl border border-white/10 py-3 text-xs font-bold text-slate-300">Skip</button><button type="button" onClick={()=>appTourStep===appTourSteps.length-1?finishAppTour():setAppTourStep(i=>i+1)} className="flex-1 rounded-xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120]">{appTourStep===appTourSteps.length-1?"Start playing":"Next"}</button></div>
+        {appTourStep >= 0 && screen === "game" && appTourSteps[appTourStep] && (
+          <div className="absolute inset-0 z-[95] flex items-center justify-center bg-[#020617]/75 p-3 sm:p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Realo app tour">
+            <div className="w-full max-w-sm max-h-[min(82vh,560px)] overflow-y-auto rounded-2xl border border-[#D4A373]/35 bg-[#0B1120] p-4 sm:p-5 shadow-2xl">
+              <div className="flex items-center justify-between gap-3">
+                <span className="rounded-full bg-[#D4A373]/15 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-[#E6CCB2]">{appTourSteps[appTourStep].label}</span>
+                <button type="button" onClick={finishAppTour} className="min-h-9 px-2 text-xs font-bold text-slate-400 hover:text-white" aria-label="Skip app tour">Skip tour</button>
+              </div>
+              <div className="mt-3 flex gap-1.5" aria-label={`Tour step ${appTourStep + 1} of ${appTourSteps.length}`}>
+                {appTourSteps.map((_,i)=><span key={i} className={`h-1.5 flex-1 rounded-full ${i<=appTourStep?"bg-[#D4A373]":"bg-white/10"}`}/>) }
+              </div>
+              <div className="mt-4 flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4A373]/25 bg-[#D4A373]/10 text-[#D4A373]"><Icon name={appTourSteps[appTourStep].icon} className="h-5 w-5" /></span>
+                <div className="min-w-0">
+                  <h2 className="text-base sm:text-lg font-extrabold leading-snug text-white">{appTourSteps[appTourStep].title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200">{appTourSteps[appTourStep].body}</p>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center gap-2">
+                {appTourStep > 0 && <button type="button" onClick={()=>setAppTourStep(i=>Math.max(0,i-1))} className="min-h-11 flex-1 rounded-xl border border-white/10 py-2.5 text-xs font-bold text-slate-300">Back</button>}
+                <button type="button" onClick={()=>appTourStep===appTourSteps.length-1?finishAppTour():setAppTourStep(i=>Math.min(appTourSteps.length-1,i+1))} className="min-h-11 flex-1 rounded-xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-2.5 text-xs font-extrabold text-[#0B1120]">{appTourStep===appTourSteps.length-1?"Start playing":"Next"}</button>
+              </div>
+              <p className="mt-3 text-center text-[10px] text-slate-500">{appTourStep+1} of {appTourSteps.length}</p>
             </div>
           </div>
         )}
