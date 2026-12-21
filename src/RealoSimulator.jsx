@@ -18,7 +18,7 @@ import {
 // 1. CONSTANTS, CAREER TIERS & STAGE-EXPANDING DICTIONARY
 // ============================================================================
 
-const DEFAULT_STARTING_BALANCE = 2500;
+const DEFAULT_STARTING_BALANCE = 500;
 
 const REAL_ESTATE_PARTNERS = [
   {
@@ -93,7 +93,7 @@ const REAL_ESTATE_GROWTH_TIPS = [
   { text: "Failure is simply the opportunity to begin again, this time more intelligently.", source: "Henry Ford" },
   { text: "Our greatest glory is not in never falling, but in rising every time we fall.", source: "Confucius" },
   { text: "Fall seven times, stand up eight.", source: "Japanese proverb" },
-  { text: "Courage is resistance to fear, mastery of fear—not absence of fear.", source: "Mark Twain" },
+  { text: "Courage is resistance to fear, mastery of fear - not absence of fear.", source: "Mark Twain" },
   { text: "Nothing is impossible; the word itself says ‘I’m possible!’", source: "Audrey Hepburn" },
   { text: "If you can dream it, you can do it.", source: "Walt Disney" },
   { text: "The only way to do great work is to love what you do.", source: "Steve Jobs" },
@@ -106,14 +106,14 @@ const REAL_ESTATE_GROWTH_TIPS = [
   { text: "You must do the thing you think you cannot do.", source: "Eleanor Roosevelt" },
   { text: "No one can make you feel inferior without your consent.", source: "Eleanor Roosevelt" },
   { text: "The future belongs to those who believe in the beauty of their dreams.", source: "Eleanor Roosevelt" },
-  { text: "Keep your face always toward the sunshine—and shadows will fall behind you.", source: "Walt Whitman" },
+  { text: "Keep your face always toward the sunshine - and shadows will fall behind you.", source: "Walt Whitman" },
   { text: "Do not wait to strike till the iron is hot; make it hot by striking.", source: "William Butler Yeats" },
   { text: "The only place success comes before work is in the dictionary.", source: "Vidal Sassoon" },
   { text: "Action is the foundational key to all success.", source: "Pablo Picasso" },
   { text: "Inspiration exists, but it has to find you working.", source: "Pablo Picasso" },
   { text: "What you get by achieving your goals is not as important as what you become.", source: "Zig Ziglar" },
   { text: "You don’t have to be great to start, but you have to start to be great.", source: "Zig Ziglar" },
-  { text: "People often say motivation doesn’t last. Well, neither does bathing—that’s why we recommend it daily.", source: "Zig Ziglar" },
+  { text: "People often say motivation doesn’t last. Well, neither does bathing - that’s why we recommend it daily.", source: "Zig Ziglar" },
   { text: "A goal without a plan is just a wish.", source: "Antoine de Saint-Exupéry" },
   { text: "Perfection is not attainable, but if we chase perfection we can catch excellence.", source: "Vince Lombardi" },
   { text: "The difference between the impossible and the possible lies in a person’s determination.", source: "Tommy Lasorda" },
@@ -142,7 +142,7 @@ const REAL_ESTATE_GROWTH_TIPS = [
   { text: "Nothing great was ever achieved without enthusiasm.", source: "Ralph Waldo Emerson" },
   { text: "The secret of success is to do the common thing uncommonly well.", source: "John D. Rockefeller Jr." },
   { text: "Success is walking from failure to failure with no loss of enthusiasm.", source: "Winston Churchill" },
-  { text: "Continuous effort—not strength or intelligence—is the key to unlocking our potential.", source: "Winston Churchill" },
+  { text: "Continuous effort - not strength or intelligence - is the key to unlocking our potential.", source: "Winston Churchill" },
   { text: "Never, never, never give up.", source: "Winston Churchill" },
   { text: "We make a living by what we get, but we make a life by what we give.", source: "Winston Churchill" },
   { text: "The man who moves a mountain begins by carrying away small stones.", source: "Confucius" },
@@ -181,43 +181,43 @@ const ONBOARDING_SLIDES = [
     step: "01 / 05",
     badge: "Safe Flight Simulator",
     title: "Learn Real Estate Risk-Free",
-    body: "Practice real deals with $2,500 virtual cash before risking real savings",
+    body: "Practice real estate deals with $500 in free virtual cash",
     pillLabel: "Starter Account",
-    pillValue: "$2,500 Virtual Cash",
+    pillValue: "$500 Virtual Money",
     cta: "Proceed →",
   },
   {
     step: "02 / 05",
     badge: "Real-World Instincts",
     title: "Spot Red Flags & Close Buyers",
-    body: "Master due diligence, beat rival heat, and build buyer trust",
+    body: "Check properties carefully, stay ahead of competition, and earn buyer trust",
     pillLabel: "Core Deal Skills",
-    pillValue: "Title Checks · Rival Heat · 3-Round Trust",
+    pillValue: "Check property papers · Manage competition · Build trust",
     cta: "Proceed →",
   },
   {
     step: "03 / 05",
     badge: "Built-In Terms Dictionary",
     title: "Plain-English Deal Dictionary",
-    body: "Tap any glowing term during a deal for instant plain-English meanings, real examples, and scam warnings—unlocking 5 new terms per tier.",
+    body: "Tap highlighted words or open the Dictionary for simple meanings, examples, and safety tips.",
     pillLabel: "Stage-Expanding Glossary",
-    pillValue: "30 Real Estate Terms · Zero Jargon Confusion",
+    pillValue: "Easy explanations · Helpful examples",
     cta: "Proceed →",
   },
   {
     step: "04 / 05",
     badge: "6-Tier Avatar Evolution",
     title: "Future Versions of You",
-    body: "Evolve across 6 career ranks—from Street Scout to Real Estate Mogul—unlocking new outfits, staff, and portfolio powers every 5 stages.",
+    body: "Grow your career as you complete stages. New ranks and helpful features open along the way.",
     pillLabel: "Career Evolution Track",
-    pillValue: "Scout → Deal-Maker → Flipper → Landlord → Developer → Mogul",
+    pillValue: "Beginner → Deal-Maker → Investor → Landlord → Developer → Mogul",
     cta: "Proceed →",
   },
   {
     step: "05 / 05",
     badge: "Full Journey · Free to Play",
     title: "Start Your Real Estate Career.",
-    body: "Play all 30 stages across both career paths, build your skills, and grow your virtual real estate business.",
+    body: "Play all 30 stages, learn as you go, and build your virtual real estate business.",
     pillLabel: "Full Career Access",
     pillValue: "All 30 Stages · Both Paths",
     cta: "Get Started →",
@@ -241,7 +241,7 @@ const CAREER_TIERS = [
     unlockTag: "Core Deal Basics",
     outfitDesc: "Casual field polo, clipboard & sharp neighborhood instincts.",
     summary:
-      "Master Asking Price, Commission splits, Rival Heat, and verifying C-of-O / Title papers before risking cash.",
+      "Master Asking Price, Commission splits, Competition Level, and verifying Certificate of Occupancy / Title papers before risking cash.",
   },
   {
     id: 2,
@@ -249,10 +249,10 @@ const CAREER_TIERS = [
     stageStart: 6,
     name: "Land Deal-Maker",
     avatarTitle: "Land Deal-Maker",
-    unlockTag: "Closing Costs & Escrow",
+    unlockTag: "Closing Costs & Safe Payment Hold",
     outfitDesc: "Smart blazer, survey rolled maps & verified registry credentials.",
     summary:
-      "Navigate government land excision, survey beacons, Escrow protection, and 6% legal closing fees.",
+      "Navigate government land excision, survey beacons, Safe Payment Hold protection, and 6% legal closing fees.",
   },
   {
     id: 3,
@@ -328,7 +328,7 @@ const DICTIONARY_LIST = [
     tier: 1,
     meaning: "The starting price a seller puts on a house or plot of land.",
     example: "The seller's Asking Price is $18,000, but fair value is $17,000.",
-    tip: "Never assume the Asking Price is final—compare nearby sales first.",
+    tip: "Never assume the Asking Price is final - compare nearby sales first.",
   },
   {
     term: "Commission",
@@ -338,19 +338,19 @@ const DICTIONARY_LIST = [
     tip: "Always sign a clear finder/agency agreement before introducing your buyer.",
   },
   {
-    term: "Rival Heat",
+    term: "Competition Level",
     tier: 1,
     meaning:
-      "How close competing agents or cash buyers are to snatching the deal from you (0% to 100%).",
-    example: "Slow checks push Rival Heat up; if it hits 100%, a rival steals the property.",
-    tip: "Balance thorough verification with decisive speed before Rival Heat maxes out.",
+      "A score showing how many other agents or buyers want the same property. At 100%, someone else may get the deal before you.",
+    example: "If you take too long to check the property, the Competition Level rises and another buyer may get it.",
+    tip: "Check the important papers carefully, but do not delay without a reason.",
   },
   {
-    term: "C-of-O / Title",
+    term: "Certificate of Occupancy / Title",
     tier: 1,
     meaning:
       "Certificate of Occupancy or legal deed proving who truly owns the land.",
-    example: "Checking the C-of-O / Title at the land registry stops fake-seller scams.",
+    example: "Checking the Certificate of Occupancy / Title at the land registry stops fake-seller scams.",
     tip: "Never pay non-refundable money for land without verifying its Title.",
   },
   {
@@ -359,16 +359,16 @@ const DICTIONARY_LIST = [
     meaning:
       "How confident your buyer feels that the property is genuine and fairly priced (0–100).",
     example: "Reaching 68+ Buyer Trust unlocks a full-price closing.",
-    tip: "Facts, registry proof, and Escrow build trust faster than pushy sales talk.",
+    tip: "Facts, registry proof, and Safe Payment Hold build trust faster than pushy sales talk.",
   },
   // Tier 2 (Stages 6-10)
   {
-    term: "Escrow",
+    term: "Safe Payment Hold",
     tier: 2,
     meaning:
-      "A neutral third-party holding account that keeps money safe until all papers clear.",
-    example: "Placing funds in Escrow ensures the seller gets paid only after signing.",
-    tip: "Use Escrow whenever ownership transfer takes more than one day.",
+      "A trusted person or company keeps the buyer's money safe until the property papers and agreement are ready.",
+    example: "The money is released to the seller only after both sides complete the agreed steps.",
+    tip: "Make sure everyone understands when the money will be released.",
   },
   {
     term: "Survey Plan",
@@ -395,11 +395,11 @@ const DICTIONARY_LIST = [
     tip: "Avoid 'under government acquisition' land unless valid Excision is published.",
   },
   {
-    term: "Due Diligence",
+    term: "Property Checks",
     tier: 2,
     meaning:
       "The investigation of legal documents, physical condition, and debts before buying.",
-    example: "Spending $250 on Due Diligence saved you from a $4,000 dispute.",
+    example: "Spending $250 on Property Checks saved you from a $4,000 dispute.",
     tip: "Cheap deals with messy paperwork are usually the most expensive traps.",
   },
   // Tier 3 (Stages 11-15)
@@ -573,7 +573,7 @@ const HIRE_STAFF_LIST = [
     id: "surveyor",
     name: "Chartered Surveyor",
     fee: 2500,
-    perk: "-10% Rival Heat on all Due Diligence checks",
+    perk: "-10% Competition Level on all Property Checks checks",
   },
   {
     id: "lawyer",
@@ -603,10 +603,10 @@ function buildStage(stageNum, startingPath) {
       title: isPathA
         ? "Lekki Starter Flat Finder"
         : "Ibeju Corner Plot Allocation",
-      regionTag: "NG Land Law · Registry & C-of-O Check",
+      regionTag: "NG Land Law · Registry & Certificate of Occupancy Check",
       story: isPathA
         ? "A relocating family needs a clean 2-bedroom flat fast. Connect the landlord and buyer for a 5% Commission with $0 upfront!"
-        : "A verified dry corner plot is listed at a fair Asking Price. Deploy a $1,200 starter allocation slice, verify the C-of-O / Title, and resell.",
+        : "A verified dry corner plot is listed at a fair Asking Price. Deploy a $1,200 starter allocation slice, verify the Certificate of Occupancy / Title, and resell.",
       fairValue: isPathA ? 18000 : 1900,
       askingPrice: isPathA ? 18000 : 1200,
       targetProfit: isPathA ? 450 : 350,
@@ -615,12 +615,12 @@ function buildStage(stageNum, startingPath) {
       passiveRent: 280,
       safetyCard: {
         claim:
-          "The seller says: 'My uncle signed the family receipt yesterday—no need to check the C-of-O / Title registry!'",
+          "The seller says: 'My uncle signed the family receipt yesterday - no need to check the Certificate of Occupancy / Title registry!'",
         isTrap: true,
         checkCost: 220,
         hiddenPenalty: 650,
         lesson:
-          "Family receipts alone do not prove clear ownership—always verify the C-of-O / Title at the registry.",
+          "Family receipts alone do not prove clear ownership - always verify the Certificate of Occupancy / Title at the registry.",
       },
       buyer: {
         name: "Mr. Tunde",
@@ -635,7 +635,7 @@ function buildStage(stageNum, startingPath) {
         : "Gwarinpa Terrace Plot Flip",
       regionTag: "NG Land Law · Beacon & Boundary Audit",
       story: isPathA
-        ? "A startup founder wants a quiet live-work duplex. Secure an exclusive Commission mandate and beat Rival Heat."
+        ? "A startup founder wants a quiet live-work duplex. Secure an exclusive Commission mandate and beat Competition Level."
         : "A distressed seller wants quick cash below market value. Verify the Survey Plan before locking the deal.",
       fairValue: isPathA ? 24000 : 2800,
       askingPrice: isPathA ? 24000 : 1850,
@@ -650,7 +650,7 @@ function buildStage(stageNum, startingPath) {
         checkCost: 260,
         hiddenPenalty: 800,
         lesson:
-          "Never buy land with missing boundary beacons—unverified plots often encroach on neighbor lines.",
+          "Never buy land with missing boundary beacons - unverified plots often encroach on neighbor lines.",
       },
       buyer: {
         name: "Amaka O.",
@@ -680,7 +680,7 @@ function buildStage(stageNum, startingPath) {
         checkCost: 250,
         hiddenPenalty: 0,
         lesson:
-          "Transparent sellers welcome independent verification—quick confirmation lets you close before rivals.",
+          "Transparent sellers welcome independent verification - quick confirmation lets you close before rivals.",
       },
       buyer: {
         name: "Dr. Bello",
@@ -693,9 +693,9 @@ function buildStage(stageNum, startingPath) {
       title: isPathA
         ? "Ikeja GRA Executive Duplex"
         : "Ajah Gated Estate Plot",
-      regionTag: "Cross-Border Escrow & Power of Attorney",
+      regionTag: "Cross-Border Safe Payment Hold & Power of Attorney",
       story: isPathA
-        ? "An expat executive needs a verified duplex within 10 days. Keep Rival Heat low while proving clear title."
+        ? "An expat executive needs a verified duplex within 10 days. Keep Competition Level low while proving clear title."
         : "Secure a gated estate plot with paved roads and resell to a diaspora investor.",
       fairValue: isPathA ? 42000 : 4800,
       askingPrice: isPathA ? 42000 : 3300,
@@ -710,7 +710,7 @@ function buildStage(stageNum, startingPath) {
         checkCost: 300,
         hiddenPenalty: 1100,
         lesson:
-          "Never wire funds to a third party without a notarized Power of Attorney and Escrow protection.",
+          "Never wire funds to a third party without a notarized Power of Attorney and Safe Payment Hold protection.",
       },
       buyer: {
         name: "Marcus V.",
@@ -757,7 +757,7 @@ function buildStage(stageNum, startingPath) {
       tierId,
       pathLabel: isPathA
         ? "Path A · $0 Upfront Brokerage"
-        : "Path B · Smart Investor",
+        : "Path B · Property Investor",
       isCommission: isPathA,
       commissionRate: 0.05,
       ...item,
@@ -821,7 +821,7 @@ function buildStage(stageNum, startingPath) {
     tierId,
     regionTag:
       tierId === 2
-        ? "Global Land Law · Excision & Escrow"
+        ? "Global Land Law · Excision & Safe Payment Hold"
         : tierId === 3
         ? "Leverage & Renovation Margin"
         : tierId === 4
@@ -844,7 +844,7 @@ function buildStage(stageNum, startingPath) {
     title,
     story:
       tierId === 2
-        ? "Verify Excision, Survey Plan, and Escrow terms while accounting for 6% Closing Costs."
+        ? "Verify Excision, Survey Plan, and Safe Payment Hold terms while accounting for 6% Closing Costs."
         : tierId === 3
         ? "Deploy cash or a 25% Down Payment bank loan to unlock Equity gains on resale."
         : tierId === 4
@@ -860,13 +860,13 @@ function buildStage(stageNum, startingPath) {
     passiveRent: Math.round(fairValue * 0.085),
     safetyCard: {
       claim: isTrap
-        ? "The seller's representative insists: 'Our old survey and unapproved layout are fine—skip registry verification to save time!'"
+        ? "The seller's representative insists: 'Our old survey and unapproved layout are fine - skip registry verification to save time!'"
         : "Full registry search, tax clearance, and stamped survey coordinates are open for immediate audit.",
       isTrap,
       checkCost: Math.round(askingPrice * 0.035),
       hiddenPenalty: isTrap ? Math.round(askingPrice * 0.16) : 0,
       lesson: isTrap
-        ? "Skipping Due Diligence on high-value deals invites costly regulatory penalties and buyer walk-aways."
+        ? "Skipping Property Checks on high-value deals invites costly regulatory penalties and buyer walk-aways."
         : "Clean documentation accelerates buyer trust and protects your full profit margin.",
     },
     buyer: {
@@ -1172,21 +1172,21 @@ function MinimalOnboardingIllustration({ index }) {
           <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#D99B52" strokeWidth="1.4" />
           <circle cx="14" cy="14" r="4" fill="#D99B52" />
           <text x="24" y="17.5" fill="#D99B52" fontSize="9.5" fontWeight="bold" textDecoration="underline">
-            C-of-O / Title
+            Certificate of Occupancy / Title
           </text>
         </g>
         <g transform="translate(26, 58)">
           <rect x="0" y="0" width="114" height="28" rx="10" fill="#1E293B" stroke="#D4A373" strokeWidth="1.4" />
           <circle cx="14" cy="14" r="4" fill="#D4A373" />
           <text x="24" y="17.5" fill="#F5EBE0" fontSize="9.5" fontWeight="bold">
-            Rival Heat
+            Competition Level
           </text>
         </g>
         <g transform="translate(18, 94)">
           <rect x="0" y="0" width="118" height="28" rx="10" fill="#1E293B" stroke="#34D399" strokeWidth="1.4" />
           <circle cx="14" cy="14" r="4" fill="#34D399" />
           <text x="24" y="17.5" fill="#34D399" fontSize="9.5" fontWeight="bold">
-            Escrow Shield
+            Safe Payment Hold
           </text>
         </g>
         <text x="77" y="142" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontWeight="bold">
@@ -1202,7 +1202,7 @@ function MinimalOnboardingIllustration({ index }) {
             PLAIN ENGLISH
           </text>
           <text x="12" y="42" fill="#FFFFFF" fontSize="11" fontWeight="bold">
-            C-of-O / Title
+            Certificate of Occupancy / Title
           </text>
           <text x="12" y="56" fill="#CBD5E1" fontSize="8">
             Legal deed proving who truly
@@ -1348,375 +1348,26 @@ function PropertySceneSVG({ deal, compact = false }) {
   };
   const theme = tierThemes[tierId] || tierThemes[1];
 
-  return (
-    <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0B1120]">
-      <svg
-        viewBox="0 0 360 132"
-        className={`w-full ${compact ? "h-24" : "h-32"} block`}
-      >
-        <defs>
-          <linearGradient id={`propSky-${stageNum}-${tierId}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={theme.skyTop} />
-            <stop offset="100%" stopColor={theme.skyBot} />
-          </linearGradient>
-        </defs>
-        <rect width="360" height="132" fill={`url(#propSky-${stageNum}-${tierId})`} />
-        <g stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1">
-          <line x1="0" y1="33" x2="360" y2="33" />
-          <line x1="0" y1="66" x2="360" y2="66" />
-          <line x1="0" y1="99" x2="360" y2="99" />
-          <line x1="90" y1="0" x2="90" y2="132" />
-          <line x1="180" y1="0" x2="180" y2="132" />
-          <line x1="270" y1="0" x2="270" y2="132" />
-        </g>
-
-        <circle cx="306" cy="30" r="18" fill={theme.accent} fillOpacity="0.18" />
-        <circle cx="306" cy="30" r="9" fill={theme.accent} />
-
-        {isLand && (
-          <g>
-            <path d="M0 95 Q 80 72 170 92 T 360 88 L 360 132 L 0 132 Z" fill="#0F2922" />
-            <polygon
-              points="76,108 134,74 252,74 214,108"
-              fill="#10B981"
-              fillOpacity="0.22"
-              stroke="#34D399"
-              strokeWidth="2"
-            />
-            <line x1="105" y1="91" x2="233" y2="91" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
-            <line x1="172" y1="74" x2="145" y2="108" stroke="#34D399" strokeOpacity="0.45" strokeDasharray="4 3" />
-            {[
-              [76, 108],
-              [134, 74],
-              [252, 74],
-              [214, 108],
-            ].map(([bx, by], idx) => (
-              <g key={idx}>
-                <rect x={bx - 3} y={by - 10} width="6" height="10" rx="1.5" fill="#8B4513" />
-                <circle cx={bx} cy={by - 11} r="2.5" fill="#D99B52" />
-              </g>
-            ))}
-            <rect x="262" y="76" width="4" height="32" fill="#94A3B8" />
-            <rect x="246" y="64" width="38" height="16" rx="3" fill="#1E293B" stroke="#A0522D" strokeWidth="1.2" />
-            <text x="265" y="74.5" textAnchor="middle" fill="#D99B52" fontSize="7" fontWeight="bold">
-              C-OF-O PLOT
-            </text>
-          </g>
-        )}
-
-        {!isLand && tierId <= 3 && (
-          <g>
-            <rect x="34" y="54" width="36" height="58" rx="4" fill="#172B49" />
-            <rect x="274" y="48" width="42" height="64" rx="4" fill="#172B49" />
-            <polygon points="94,58 176,26 258,58" fill="#8B4513" />
-            <polygon points="176,26 258,58 244,58 176,32" fill="#5C2D12" fillOpacity="0.5" />
-            <rect x="108" y="58" width="136" height="54" rx="4" fill="#1E293B" stroke="#475569" strokeWidth="1.2" />
-            <rect x="122" y="68" width="28" height="16" rx="2.5" fill="#38BDF8" fillOpacity="0.35" stroke="#7DD3FC" strokeWidth="1" />
-            <rect x="202" y="68" width="28" height="16" rx="2.5" fill="#D99B52" fillOpacity="0.4" stroke="#D99B52" strokeWidth="1" />
-            <rect x="164" y="76" width="24" height="36" rx="3" fill="#A0522D" />
-            <circle cx="182" cy="94" r="2" fill="#0B1120" />
-            <circle cx="88" cy="100" r="11" fill="#10B981" />
-            <circle cx="264" cy="100" r="11" fill="#34D399" />
-          </g>
-        )}
-
-        {!isLand && tierId >= 4 && (
-          <g>
-            <rect x="44" y="46" width="48" height="66" rx="4" fill="#1E293B" stroke="#334155" />
-            <rect x="54" y="56" width="10" height="8" rx="1.5" fill="#38BDF8" />
-            <rect x="72" y="56" width="10" height="8" rx="1.5" fill="#D99B52" />
-            <rect x="54" y="72" width="10" height="8" rx="1.5" fill="#D99B52" />
-            <rect x="72" y="72" width="10" height="8" rx="1.5" fill="#38BDF8" />
-
-            <rect x="108" y="20" width="76" height="92" rx="6" fill="#0F172A" stroke={theme.accent} strokeWidth="1.8" />
-            <rect x="134" y="12" width="24" height="8" rx="2" fill={theme.accent} />
-            {[32, 48, 64, 80].map((wy, rIdx) => (
-              <g key={rIdx}>
-                <rect x="120" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 0 ? "#D99B52" : "#38BDF8"} fillOpacity="0.85" />
-                <rect x="139" y={wy} width="14" height="9" rx="1.5" fill="#38BDF8" fillOpacity="0.7" />
-                <rect x="158" y={wy} width="14" height="9" rx="1.5" fill={rIdx % 2 === 1 ? "#D99B52" : "#34D399"} fillOpacity="0.85" />
-              </g>
-            ))}
-            <rect x="136" y="94" width="20" height="18" rx="2" fill={theme.accent} />
-
-            <rect x="196" y="42" width="64" height="70" rx="5" fill="#1E293B" stroke="#475569" />
-            <rect x="208" y="54" width="16" height="10" rx="2" fill="#34D399" fillOpacity="0.7" />
-            <rect x="232" y="54" width="16" height="10" rx="2" fill="#D99B52" fillOpacity="0.7" />
-            <rect x="208" y="72" width="16" height="10" rx="2" fill="#D99B52" fillOpacity="0.7" />
-            <rect x="232" y="72" width="16" height="10" rx="2" fill="#38BDF8" fillOpacity="0.7" />
-          </g>
-        )}
-
-        <line x1="16" y1="112" x2="344" y2="112" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
-
-        <g transform="translate(12, 10)">
-          <rect x="0" y="0" width="106" height="20" rx="7" fill="#0B1120" fillOpacity="0.85" stroke={theme.accent} strokeOpacity="0.5" />
-          <circle cx="11" cy="10" r="3.5" fill={theme.accent} />
-          <text x="20" y="13" fill="#FFFFFF" fontSize="8" fontWeight="bold">
-            {isCommission ? "5% MANDATE" : theme.badge}
-          </text>
-        </g>
-
-        {deal?.environmentLocation && <g transform="translate(126, 10)">
-          <rect x="0" y="0" width="112" height="20" rx="7" fill="#0B1120" fillOpacity="0.88" stroke="#38BDF8" strokeOpacity="0.55" />
-          <text x="56" y="13" textAnchor="middle" fill="#BAE6FD" fontSize="7.5" fontWeight="bold">{String(deal.environmentLocation).length > 22 ? `${String(deal.environmentLocation).slice(0, 21)}…` : deal.environmentLocation}</text>
-        </g>}
-
-        <g transform="translate(246, 98)">
-          <rect x="0" y="0" width="102" height="22" rx="8" fill="#0B1120" fillOpacity="0.92" stroke="#34D399" strokeOpacity="0.55" />
-          <text x="51" y="14" textAnchor="middle" fill="#34D399" fontSize="8.5" fontWeight="bold">
-            STAGE {stageNum} · TIER {tierId}
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function DealStepVisualBanner({ step, passed = true }) {
-  if (step === 2) {
-    return (
-      <div className="rounded-xl bg-[#0B1120] border border-sky-400/20 p-2.5 flex items-center gap-3">
-        <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
-          <rect width="64" height="48" rx="10" fill="#162238" />
-          <rect x="12" y="8" width="26" height="32" rx="4" fill="#1E293B" stroke="#38BDF8" strokeWidth="1.4" />
-          <line x1="17" y1="16" x2="32" y2="16" stroke="#94A3B8" strokeWidth="2" />
-          <line x1="17" y1="22" x2="29" y2="22" stroke="#64748B" strokeWidth="1.8" />
-          <circle cx="42" cy="26" r="11" fill="#0B1120" stroke="#8B4513" strokeWidth="2.5" />
-          <line x1="50" y1="34" x2="57" y2="41" stroke="#8B4513" strokeWidth="3.5" strokeLinecap="round" />
-          <path d="M38 26l3 3 6-6" fill="none" stroke="#34D399" strokeWidth="2.2" strokeLinecap="round" />
-        </svg>
-        <div className="min-w-0">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">
-            Field Inspection &amp; Title Audit
-          </p>
-          <p className="text-[11px] text-slate-300 leading-snug">
-            Verify ownership claims before committing cash—or move fast if the coast is clear.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === 3) {
-    return (
-      <div className="rounded-xl bg-[#0B1120] border border-[#D4A373]/25 p-2.5 flex items-center gap-3">
-        <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
-          <rect width="64" height="48" rx="10" fill="#162238" />
-          <rect x="10" y="14" width="44" height="24" rx="6" fill="#1E293B" stroke="#A0522D" strokeWidth="1.5" />
-          <circle cx="32" cy="26" r="7" fill="#0B1120" stroke="#34D399" strokeWidth="2" />
-          <text x="32" y="29" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="bold">$</text>
-          <path d="M22 14v-3a10 10 0 0 1 20 0v3" fill="none" stroke="#A0522D" strokeWidth="2" />
-        </svg>
-        <div className="min-w-0">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#D4A373]">
-            Deal Structuring &amp; Escrow
-          </p>
-          <p className="text-[11px] text-slate-300 leading-snug">
-            Lock in your capital slice and operating budget cleanly before meeting the buyer.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  if (step === 4) {
-    return (
-      <div className="rounded-xl bg-[#0B1120] border border-emerald-400/20 p-2.5 flex items-center gap-3">
-        <svg viewBox="0 0 64 48" className="w-14 h-11 shrink-0">
-          <rect width="64" height="48" rx="10" fill="#162238" />
-          <circle cx="21" cy="18" r="6" fill="#38BDF8" />
-          <path d="M11 36c1.5-8 18.5-8 20 0" fill="#0284C7" />
-          <circle cx="43" cy="18" r="6" fill="#A0522D" />
-          <path d="M33 36c1.5-8 18.5-8 20 0" fill="#8B4513" />
-          <circle cx="32" cy="28" r="6" fill="#34D399" />
-          <polyline points="29,28 31,30 35,26" fill="none" stroke="#0B1120" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-        <div className="min-w-0">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#34D399]">
-            Live Closing Negotiation
-          </p>
-          <p className="text-[11px] text-slate-300 leading-snug">
-            Answer buyer concerns transparently to boost trust and close at your target price.
-          </p>
-        </div>
-      </div>
-    );
-  }
+  const photoSet = isLand
+    ? [
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",
+      ]
+    : [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=85",
+      ];
+  const sceneImage = photoSet[(Math.max(1, stageNum) - 1) % photoSet.length];
 
   return (
-    <svg viewBox="0 0 64 64" className="w-14 h-14 shrink-0">
-      <rect width="64" height="64" rx="16" fill={passed ? "#064E3B" : "#3E1F0D"} />
-      <circle cx="32" cy="32" r="22" fill={passed ? "#34D399" : "#8B4513"} fillOpacity="0.25" />
-      {passed ? (
-        <>
-          <path d="M22 20h20v10c0 6-4.5 10-10 10s-10-4-10-10V20z" fill="#A0522D" />
-          <rect x="29" y="40" width="6" height="6" fill="#A0522D" />
-          <rect x="23" y="46" width="18" height="4" rx="2" fill="#34D399" />
-          <polyline points="27,29 31,33 38,25" fill="none" stroke="#0B1120" strokeWidth="2.5" strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <polygon points="32,16 48,44 16,44" fill="#A0522D" />
-          <line x1="32" y1="25" x2="32" y2="34" stroke="#0B1120" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="32" cy="39" r="2" fill="#0B1120" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-function EvolvingAvatarSVG({ tier = 1, size = 84, locked = false }) {
-  const palettes = {
-    1: {
-      bgTop: "#1E3A5F",
-      bgBot: "#0F172A",
-      suit: "#2563EB",
-      shirt: "#E2E8F0",
-      accent: "#38BDF8",
-      skin: "#D99B66",
-      hair: "#0F172A",
-      hat: false,
-      glasses: false,
-      crown: false,
-    },
-    2: {
-      bgTop: "#164E63",
-      bgBot: "#0F172A",
-      suit: "#0284C7",
-      shirt: "#F8FAFC",
-      accent: "#34D399",
-      skin: "#D99B66",
-      hair: "#0F172A",
-      hat: false,
-      glasses: true,
-      crown: false,
-    },
-    3: {
-      bgTop: "#2E1A0F",
-      bgBot: "#0F172A",
-      suit: "#8B4513",
-      shirt: "#F5EBE0",
-      accent: "#D99B52",
-      skin: "#D99B66",
-      hair: "#0F172A",
-      hat: true,
-      glasses: false,
-      crown: false,
-    },
-    4: {
-      bgTop: "#1E293B",
-      bgBot: "#090D16",
-      suit: "#334155",
-      shirt: "#FFFFFF",
-      accent: "#34D399",
-      skin: "#D99B66",
-      hair: "#0F172A",
-      hat: false,
-      glasses: true,
-      crown: false,
-    },
-    5: {
-      bgTop: "#3B0764",
-      bgBot: "#0F172A",
-      suit: "#6D28D9",
-      shirt: "#F8FAFC",
-      accent: "#D4A373",
-      skin: "#D99B66",
-      hair: "#0F172A",
-      hat: false,
-      glasses: true,
-      crown: false,
-    },
-    6: {
-      bgTop: "#2B180C",
-      bgBot: "#090D16",
-      suit: "#0F172A",
-      shirt: "#E6CCB2",
-      accent: "#A0522D",
-      skin: "#D99B66",
-      hair: "#0F172A",
-      hat: false,
-      glasses: false,
-      crown: true,
-    },
-  };
-  const p = palettes[tier] || palettes[1];
-
-  return (
-    <div
-      style={{ width: size, height: size }}
-      className={`mx-auto rounded-2xl overflow-hidden flex items-center justify-center border ${
-        locked
-          ? "border-white/10 opacity-55 grayscale"
-          : "border-[#D4A373]/45 shadow-lg"
-      }`}
-    >
-      <svg viewBox="0 0 100 100" className="w-full h-full">
-        <defs>
-          <linearGradient id={`avBg-${tier}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={p.bgTop} />
-            <stop offset="100%" stopColor={p.bgBot} />
-          </linearGradient>
-        </defs>
-        <rect width="100" height="100" fill={`url(#avBg-${tier})`} />
-
-        <rect x="8" y="42" width="14" height="58" rx="2" fill="#FFFFFF" fillOpacity="0.06" />
-        <rect x="76" y="34" width="16" height="66" rx="2" fill="#FFFFFF" fillOpacity="0.08" />
-        <circle cx="80" cy="20" r="12" fill={p.accent} fillOpacity="0.22" />
-
-        <path d="M16 98c4-24 64-24 68 0" fill={p.suit} />
-        <polygon points="39,72 61,72 55,98 45,98" fill={p.shirt} />
-        <polygon points="47,73 53,73 52,96 48,96" fill={p.accent} />
-        <polyline points="39,72 46,86 45,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
-        <polyline points="61,72 54,86 55,98" fill="none" stroke="#0B1120" strokeOpacity="0.35" strokeWidth="1.5" />
-
-        <rect x="44" y="56" width="12" height="13" rx="5" fill={p.skin} />
-        <circle cx="50" cy="43" r="16" fill={p.skin} />
-
-        {p.hat ? (
-          <g>
-            <path d="M31 37c3-13 35-13 38 0H31z" fill="#A0522D" />
-            <rect x="28" y="36" width="44" height="3.5" rx="1.5" fill="#8B4513" />
-          </g>
-        ) : (
-          <path d="M34 39c2-14 30-14 32 0-6-5-26-5-32 0z" fill={p.hair} />
-        )}
-
-        {p.crown && (
-          <path d="M37 24l6.5 4.5L50 21l6.5 7.5L63 24l-2 6.5H39L37 24z" fill="#A0522D" />
-        )}
-
-        <circle cx="44" cy="43" r="1.8" fill="#0F172A" />
-        <circle cx="56" cy="43" r="1.8" fill="#0F172A" />
-        {p.glasses && (
-          <g stroke={p.accent} strokeWidth="1.2" fill="none">
-            <rect x="39" y="39.5" width="9" height="6.5" rx="1.5" />
-            <rect x="52" y="39.5" width="9" height="6.5" rx="1.5" />
-            <line x1="48" y1="42.5" x2="52" y2="42.5" />
-          </g>
-        )}
-
-        <path
-          d="M45 50c3 3 7 3 10 0"
-          fill="none"
-          stroke="#0F172A"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-
-        <rect x="7" y="7" width="26" height="14" rx="5" fill="#0B1120" fillOpacity="0.9" stroke={p.accent} strokeOpacity="0.5" />
-        <text
-          x="20"
-          y="16.5"
-          textAnchor="middle"
-          fill={p.accent}
-          fontSize="7.5"
-          fontWeight="bold"
-        >
-          T{tier}
-        </text>
-      </svg>
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B1120]">
+      <img src={sceneImage} alt={isLand ? "Realistic land and property landscape" : "Realistic residential property"} loading="lazy" className={`block w-full object-cover ${compact ? "h-24" : "h-32"}`} />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120]/75 via-transparent to-[#0B1120]/10" />
+      <div className="absolute bottom-2 left-3 rounded-full border border-white/20 bg-[#0B1120]/75 px-2.5 py-1 text-[9px] font-extrabold tracking-wide text-white backdrop-blur-sm">
+        {isLand ? "LAND / PLOT" : isCommission ? "PROPERTY LISTING" : "PROPERTY VIEW"}
+      </div>
     </div>
   );
 }
@@ -1729,13 +1380,12 @@ function Term({ word, onSelect, currentTier = 6 }) {
   const entry = DICTIONARY_LIST.find(
     (d) => d.term.toLowerCase() === word.toLowerCase() && d.tier <= currentTier
   );
-  if (!entry) return <span>{word}</span>;
   return (
     <button
       type="button"
       onClick={(e) => {
         e.stopPropagation();
-        onSelect(entry);
+        onSelect(entry || { term: word, tier: currentTier, meaning: "Looking up this word...", example: "", tip: "" });
       }}
       className="inline font-bold text-[#D99B52] underline decoration-dotted decoration-[#A0522D] underline-offset-2 hover:text-[#E6CCB2] transition"
     >
@@ -1746,45 +1396,25 @@ function Term({ word, onSelect, currentTier = 6 }) {
 
 function RichText({ text, onSelectTerm, currentTier = 6 }) {
   const unlockedTerms = useMemo(
-    () =>
-      DICTIONARY_LIST.filter((d) => d.tier <= currentTier).sort(
-        (a, b) => b.term.length - a.term.length
-      ),
+    () => DICTIONARY_LIST.filter((d) => d.tier <= currentTier).sort((a, b) => b.term.length - a.term.length),
     [currentTier]
   );
-
   if (!text) return null;
-
-  const escaped = unlockedTerms.map((t) =>
-    t.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-  );
-  if (escaped.length === 0) return <span>{text}</span>;
-
-  const regex = new RegExp(`(${escaped.join("|")})`, "gi");
+  const escaped = unlockedTerms.map((t) => t.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const knownTermsPattern = escaped.length ? escaped.join("|") : "(?!)";
+  const regex = new RegExp(`(${knownTermsPattern}|\\b[\\p{L}][\\p{L}'-]*\\b)`, "giu");
   const parts = text.split(regex);
-
   return (
     <>
       {parts.map((part, i) => {
-        const match = unlockedTerms.find(
-          (d) => d.term.toLowerCase() === part.toLowerCase()
+        const match = unlockedTerms.find((d) => d.term.toLowerCase() === part.toLowerCase());
+        if (!part || !/[\p{L}]/u.test(part)) return <span key={i}>{part}</span>;
+        return (
+          <button key={i} type="button" onClick={(e) => { e.stopPropagation(); onSelectTerm(match || { term: part, tier: currentTier, meaning: "Looking up this word...", example: "", tip: "" }); }}
+            className={`inline underline decoration-dotted underline-offset-2 transition ${match ? "font-bold text-[#D99B52] decoration-[#A0522D] hover:text-[#E6CCB2]" : "text-inherit decoration-white/20 hover:text-[#E6CCB2]"}`}>
+            {part}
+          </button>
         );
-        if (match) {
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectTerm(match);
-              }}
-              className="inline font-bold text-[#D99B52] underline decoration-dotted decoration-[#A0522D] underline-offset-2 hover:text-[#E6CCB2] transition"
-            >
-              {part}
-            </button>
-          );
-        }
-        return <span key={i}>{part}</span>;
       })}
     </>
   );
@@ -1794,6 +1424,7 @@ function AtmosphericHeader({
   onOpenDictionary,
   unlockedTermsCount,
   hasNewTerms,
+  tourHighlight = false,
   greeting,
   subtitle,
   stageBadge,
@@ -1842,10 +1473,10 @@ function AtmosphericHeader({
           <button
             type="button"
             onClick={onOpenDictionary}
-            className="relative flex shrink-0 items-center gap-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-[#D4A373]/45 px-3 py-1.5 text-[11px] font-extrabold text-[#E6CCB2] shadow-md hover:bg-[#8B4513]/30 active:scale-95 transition"
+            className={`relative flex shrink-0 items-center gap-1.5 rounded-full bg-[#D4A373]/15 backdrop-blur-md border border-[#D4A373]/70 px-3 py-1.5 text-[11px] font-extrabold text-[#E6CCB2] shadow-md hover:bg-[#8B4513]/30 active:scale-95 transition ${tourHighlight ? "ring-4 ring-[#D4A373]" : ""}`} style={tourHighlight ? { position: "relative", zIndex: 96 } : undefined}
           >
             <Icon name="book" className="w-3.5 h-3.5 text-[#D4A373]" />
-            <span>{`Dictionary · ${unlockedTermsCount}`}</span>
+            <span>{`Dictionary · Word help`}</span>
             {hasNewTerms && (
               <span className="h-2 w-2 rounded-full bg-[#D4A373] animate-ping" />
             )}
@@ -1951,6 +1582,14 @@ export default function RealoSimulator() {
   const [partnerSpotlight, setPartnerSpotlight] = useState(null);
   const [partnerCategory, setPartnerCategory] = useState("all");
   const [titleProofAvailable, setTitleProofAvailable] = useState(false);
+  const [appTourStep, setAppTourStep] = useState(-1);
+  const appTourSteps = [
+    { title: "Welcome to Realo", body: "This is a practice game. You can learn about property deals here using free virtual money. Nothing here is real cash." },
+    { title: "Choose a path", body: "Pick Path A to connect buyers and sellers, or Path B to practice investing in property." },
+    { title: "Start the stage", body: "After choosing a path, this button takes you straight into the next activity. Follow the instructions one step at a time." },
+    { title: "Your Dictionary", body: "Tap the Dictionary button whenever a word feels confusing. You can search terms and read simple explanations." },
+    { title: "Your Virtual Money", body: "Your balance is game money only. You can earn more through free activities inside Realo." },
+  ];
 
 
   const [showBankTeller, setShowBankTeller] = useState(false);
@@ -1975,6 +1614,7 @@ export default function RealoSimulator() {
   const [activeTermPopup, setActiveTermPopup] = useState(null);
   const [showDictionaryDrawer, setShowDictionaryDrawer] = useState(false);
   const [dictSearch, setDictSearch] = useState("");
+  const [customDictionaryEntries, setCustomDictionaryEntries] = useState([]);
   const [dictTierFilter, setDictTierFilter] = useState("ALL");
   const [hasNewTerms, setHasNewTerms] = useState(true);
   const [evolutionModal, setEvolutionModal] = useState(null);
@@ -1993,6 +1633,8 @@ export default function RealoSimulator() {
   const [rivalHeat, setRivalHeat] = useState(20);
   const [snatchedByRival, setSnatchedByRival] = useState(false);
   const [safetyAnswered, setSafetyAnswered] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false);
+  const [hintMessage, setHintMessage] = useState("");
   const [auditLevel, setAuditLevel] = useState("none");
   const [caughtTrap, setCaughtTrap] = useState(false);
   const [safetyFeedback, setSafetyFeedback] = useState("");
@@ -2005,8 +1647,13 @@ export default function RealoSimulator() {
   const [buyerAgreed, setBuyerAgreed] = useState(false);
   const [buyerWalkedAway, setBuyerWalkedAway] = useState(false);
   const [chatHistory, setChatHistory] = useState([]);
+  const negotiationChatEndRef = useRef(null);
 
   const [report, setReport] = useState(null);
+
+  useEffect(() => {
+    negotiationChatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [chatHistory]);
 
   const persistCloudProgress = async (uid, overrides = {}) => {
     if (!uid) return;
@@ -2148,6 +1795,32 @@ export default function RealoSimulator() {
     return () => unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (screen !== "game" || !authUser) return;
+    try {
+      if (!window.localStorage.getItem("realo_app_tour_completed_v1")) setAppTourStep(0);
+    } catch { setAppTourStep(0); }
+  }, [screen, authUser?.uid]);
+
+  useEffect(() => {
+    try {
+      const savedTerms = window.localStorage.getItem("realo_custom_dictionary_v1");
+      if (savedTerms) {
+        const parsed = JSON.parse(savedTerms);
+        if (Array.isArray(parsed)) setCustomDictionaryEntries(parsed);
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try { window.localStorage.setItem("realo_custom_dictionary_v1", JSON.stringify(customDictionaryEntries)); } catch {}
+  }, [customDictionaryEntries]);
+
+  function finishAppTour() {
+    setAppTourStep(-1);
+    try { window.localStorage.setItem("realo_app_tour_completed_v1", "1"); } catch {}
+  }
+
   const currentTier = useMemo(
     () => Math.min(6, Math.ceil(unlockedStage / 5)),
     [unlockedStage]
@@ -2172,9 +1845,9 @@ export default function RealoSimulator() {
   }, [walletCash, totalCapitalInjected, portfolio]);
 
   const unlockedDictionary = useMemo(() => {
-    const maxTier = Math.max(currentTier, activeDeal.tierId || 1);
-    return DICTIONARY_LIST.filter((d) => d.tier <= maxTier);
-  }, [currentTier, activeDeal.tierId]);
+    const combined = [...DICTIONARY_LIST, ...customDictionaryEntries];
+    return combined.filter((item, index, list) => list.findIndex((other) => other.term.toLowerCase() === item.term.toLowerCase()) === index);
+  }, [currentTier, activeDeal.tierId, customDictionaryEntries]);
 
   const triggerDictionaryBanner = () => {
     setDictNoticeMounted(true);
@@ -2225,21 +1898,21 @@ export default function RealoSimulator() {
 
   const coPilotTip = useMemo(() => {
     if (cardStep === 1) {
-      return "Your goal: Review the property brief, Asking Price, and regional land law context.";
+      return "First, read about the property, its price, and the local rules.";
     }
     if (cardStep === 2) {
-      return "Your goal: Weigh cost, speed (Rival Heat), and legal safety across Options A, B, C, or D.";
+      return "Choose how to check the property. Think about cost, time, and safety.";
     }
     if (cardStep === 3) {
       return activeDeal.isCommission
-        ? "Your goal: Confirm your $0 agency/wholesaling split + monthly operating burn."
-        : "Your goal: Commit your capital allocation slice + monthly operating burn.";
+        ? "Check how you will earn and what your regular costs will be."
+        : "Choose how much money to put into the deal and check your regular costs.";
     }
     if (cardStep === 4) {
       return `Round ${Math.min(
         3,
         negotiationRound
-      )} of 3: Set a fair price and overcome buyer objections to reach 68+ Buyer Trust.`;
+      )} of 3: Talk with the buyer, agree on a fair price, and build trust.`;
     }
     return "Your goal: Review your Deal Autopsy, monthly burn, and Net Growth %, then tap Collect & Next Stage!";
   }, [cardStep, activeDeal, negotiationRound]);
@@ -2252,6 +1925,29 @@ export default function RealoSimulator() {
   function handleOpenDictionary() {
     setHasNewTerms(false);
     setShowDictionaryDrawer(true);
+  }
+
+  async function handleSelectAnyWord(entry) {
+    const known = DICTIONARY_LIST.find((item) => item.term.toLowerCase() === String(entry?.term || "").toLowerCase());
+    if (known) { setActiveTermPopup(known); return; }
+    const term = String(entry?.term || "").trim();
+    setActiveTermPopup({ term, tier: currentTier, meaning: "Looking up a simple meaning...", example: "", tip: "This is a general dictionary meaning. In a property deal, the meaning may depend on the situation." });
+    if (!term || term.includes(" ")) {
+      setActiveTermPopup({ term, tier: currentTier, meaning: "This phrase is not in Realo's word guide yet. Try searching the Dictionary for a related term.", example: "", tip: "Ask for official proof before making a property decision." });
+      return;
+    }
+    try {
+      const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`);
+      if (!response.ok) throw new Error("No definition found");
+      const payload = await response.json();
+      const meaning = payload?.[0]?.meanings?.[0]?.definitions?.[0]?.definition;
+      if (!meaning) throw new Error("No definition found");
+      const learnedEntry = { term, tier: currentTier, meaning, example: payload?.[0]?.meanings?.[0]?.definitions?.[0]?.example || "", tip: "This is a general English definition. A word can mean something different in a property deal." };
+      setCustomDictionaryEntries((previous) => [...previous.filter((item) => item.term.toLowerCase() !== term.toLowerCase()), learnedEntry]);
+      setActiveTermPopup(learnedEntry);
+    } catch {
+      setActiveTermPopup({ term, tier: currentTier, meaning: `Realo could not find a meaning for “${term}” right now. Try the Dictionary search or tap a related highlighted term.`, example: "", tip: "If a word affects a deal, ask for a simple explanation before choosing." });
+    }
   }
 
   function handleOnboardingProceed() {
@@ -2656,17 +2352,18 @@ export default function RealoSimulator() {
 
   function handleSelectCareerPath(pathChoice) {
     setStartingPath(pathChoice);
+    window.setTimeout(() => document.getElementById("realo-play-stage-action")?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
     let nextCash = walletCash;
     let nextInjected = totalCapitalInjected;
 
     if (pathChoice === "investor" && walletCash < 1350) {
       setShowBankTeller(true);
-      showToast("Path B selected! Use the Virtual Bank if you need more starting capital.");
+      showToast("Path B selected! Use the Free Virtual Bank if you need more starting capital.");
     } else {
       showToast(
         pathChoice === "hustler"
-          ? "Path A (Low / No Money Hustler) active!"
-          : "Path B (Smart Investor) active!"
+          ? "Path A (Property Connector) active!"
+          : "Path B (Property Investor) active!"
       );
     }
 
@@ -2697,7 +2394,7 @@ export default function RealoSimulator() {
       });
     }
     showToast(
-      `+$${amount.toLocaleString()} deposited from the Virtual Bank!`
+      `+$${amount.toLocaleString()} deposited from the Free Virtual Bank!`
     );
   }
 
@@ -2750,6 +2447,8 @@ export default function RealoSimulator() {
     setRivalHeat(hiredStaff.includes("surveyor") ? 15 : 25);
     setSnatchedByRival(false);
     setSafetyAnswered(false);
+    setHintUsed(false);
+    setHintMessage("");
     setAuditLevel("none");
     setCaughtTrap(false);
     setSafetyFeedback("");
@@ -2797,7 +2496,7 @@ export default function RealoSimulator() {
         tag: `-$${fullCost.toLocaleString()} · +${Math.max(
           15,
           35 - surveyorDiscount
-        )}% Rival Heat`,
+        )}% Competition Level`,
         desc: "Registry title verification & on-site beacon audit: catches 100% of hidden traps & maximizes buyer proof.",
         tone: "emerald",
       },
@@ -2810,21 +2509,21 @@ export default function RealoSimulator() {
         tag: `-$${quickCost.toLocaleString()} · +${Math.max(
           10,
           20 - surveyorDiscount
-        )}% Rival Heat`,
+        )}% Competition Level`,
         desc: "Moderate speed & cost: catches primary paper traps quickly before rivals close in.",
         tone: "sky",
       },
       {
         id: "escrow",
         letter: "C",
-        title: "Conditional Escrow Hold",
+        title: "Conditional Safe Payment Hold Hold",
         cost: escrowCost,
         heatAdd: Math.max(5, 10 - Math.round(surveyorDiscount / 2)),
         tag: `-$${escrowCost.toLocaleString()} · +${Math.max(
           5,
           10 - Math.round(surveyorDiscount / 2)
-        )}% Rival Heat`,
-        desc: "Locks the deal fast with an Escrow clawback clause—shields 70% of penalty risk.",
+        )}% Competition Level`,
+        desc: "Locks the deal fast with an Safe Payment Hold clawback clause - shields 70% of penalty risk.",
         tone: "brown",
       },
       {
@@ -2833,8 +2532,8 @@ export default function RealoSimulator() {
         title: "Skip Checks & Move Fast",
         cost: 0,
         heatAdd: 5,
-        tag: "$0 Cost · +5% Rival Heat",
-        desc: "Fastest lock-in with near-zero Rival Heat, but you absorb 100% of hidden penalties if a trap exists.",
+        tag: "$0 Cost · +5% Competition Level",
+        desc: "Fastest lock-in with near-zero Competition Level, but you absorb 100% of hidden penalties if a trap exists.",
         tone: "rose",
       },
     ];
@@ -2885,14 +2584,14 @@ export default function RealoSimulator() {
       setCaughtTrap(!wasTrap);
       setSafetyFeedback(
         wasTrap
-          ? "Conditional Escrow Hold Active! Your clause protects 70% of your capital against the red flag."
-          : "Conditional Escrow Hold Active! Deal secured rapidly with conditional funds protection."
+          ? "Conditional Safe Payment Hold Hold Active! Your clause protects 70% of your capital against the red flag."
+          : "Conditional Safe Payment Hold Hold Active! Deal secured rapidly with conditional funds protection."
       );
     } else {
       setCaughtTrap(!wasTrap);
       setSafetyFeedback(
         wasTrap
-          ? "High-Risk Speed Play! You skipped checks on a real red flag—expect a closing penalty and tough buyer pushback!"
+          ? "High-Risk Speed Play! You skipped checks on a real red flag - expect a closing penalty and tough buyer pushback!"
           : "Clean Gamble! No trap was hidden here, and you beat rivals to lock-in."
       );
     }
@@ -2956,7 +2655,7 @@ export default function RealoSimulator() {
     setChatHistory([
       {
         role: "buyer",
-        text: `Round 1 (Proof & Skepticism) — ${activeDeal.buyer.opening}`,
+        text: `Round 1 (Proof & Skepticism)  -  ${activeDeal.buyer.opening}`,
         badge: `Starting Buyer Trust: ${startTrust}/100`,
       },
     ]);
@@ -3042,16 +2741,16 @@ export default function RealoSimulator() {
         {
           id: "r1_proof",
           label: canPresentTitleProof
-            ? "A. Present your verified audit & Title / C-of-O printout (+18 Trust)"
-            : "A. Present Title / C-of-O proof (LOCKED — you did not verify it earlier)",
+            ? "A. Present your verified audit & Title / Certificate of Occupancy printout (+18 Trust)"
+            : "A. Present Title / Certificate of Occupancy proof (LOCKED  -  you did not verify it earlier)",
           locked: !canPresentTitleProof,
           delta: canPresentTitleProof ? 18 : -12,
           priceFactor: 1,
           userText: canPresentTitleProof
-            ? "Here is our stamped registry audit and Title / C-of-O verification—every boundary and ownership record is confirmed."
+            ? "Here is our stamped registry audit and Title / Certificate of Occupancy verification - every boundary and ownership record is confirmed."
             : "We do not have verified registry proof because we skipped the earlier check.",
           buyerReply: canPresentTitleProof
-            ? "Impressive—seeing actual registry verification answers my first worry. However, what about price and hidden closing fees?"
+            ? "Impressive - seeing actual registry verification answers my first worry. However, what about price and hidden closing fees?"
             : "You do not have the title proof. That makes me very nervous about hidden claims!",
           badge: canPresentTitleProof
             ? "+18 Trust · Verified Proof"
@@ -3073,7 +2772,7 @@ export default function RealoSimulator() {
           delta: -8,
           priceFactor: 1,
           userText:
-            "Other buyers are lined up—take this price right now without asking questions.",
+            "Other buyers are lined up - take this price right now without asking questions.",
           buyerReply:
             "High-pressure tactics don't work on me. Give me real answers if you want to close.",
           badge: "-8 Trust · Pushy Tone",
@@ -3089,14 +2788,14 @@ export default function RealoSimulator() {
         {
           id: "r2_escrow",
           label:
-            "A. Guarantee neutral Bank Escrow & clear handover milestones (+18 Trust)",
+            "A. Guarantee neutral Bank Safe Payment Hold & clear handover milestones (+18 Trust)",
           delta: 18,
           priceFactor: 1,
           userText:
-            "We will route funds through a neutral Bank Escrow account so nothing releases until all transfer signatures clear.",
+            "We will route funds through a neutral Bank Safe Payment Hold account so nothing releases until all transfer signatures clear.",
           buyerReply:
-            "Escrow protection removes my fear of transfer delays. One last thing before I sign: let's agree on final closing terms.",
-          badge: "+18 Trust · Escrow Shield",
+            "Safe Payment Hold protection removes my fear of transfer delays. One last thing before I sign: let's agree on final closing terms.",
+          badge: "+18 Trust · Safe Payment Hold",
         },
         {
           id: "r2_timeline",
@@ -3107,7 +2806,7 @@ export default function RealoSimulator() {
           userText:
             "Here is the exact closing schedule and fee breakdown so there are zero surprise bills at handover.",
           buyerReply:
-            "Transparency helps a lot. Now let's talk final closing terms—meet me fairly and we have a deal.",
+            "Transparency helps a lot. Now let's talk final closing terms - meet me fairly and we have a deal.",
           badge: "+12 Trust · Transparent Timeline",
         },
         {
@@ -3189,7 +2888,7 @@ export default function RealoSimulator() {
       delta = mentionsProof ? 15 : 8;
       buyerMsg =
         negotiationRound === 1
-          ? "Good answer—now tell me how we justify the price and avoid closing delays."
+          ? "Good answer - now tell me how we justify the price and avoid closing delays."
           : negotiationRound === 2
           ? "Fair enough. Give me one solid reason to sign the final closing terms today."
           : "Let's look at where our trust stands.";
@@ -3219,7 +2918,7 @@ export default function RealoSimulator() {
         { role: "user", text: userMsg },
         {
           role: "buyer",
-          text: `Round ${nextRound} (${roundTag}) — ${buyerMsg}`,
+          text: `Round ${nextRound} (${roundTag})  -  ${buyerMsg}`,
           badge,
         },
       ]);
@@ -3244,7 +2943,7 @@ export default function RealoSimulator() {
           { role: "user", text: userMsg },
           {
             role: "buyer",
-            text: `Trust is ${nextTrust}/100—I'll close, but only with a 4% compromise at $${compromisePrice.toLocaleString()}.`,
+            text: `Trust is ${nextTrust}/100 - I'll close, but only with a 4% compromise at $${compromisePrice.toLocaleString()}.`,
             badge: `${badge} · Compromise Close (-4%)`,
           },
         ]);
@@ -3255,7 +2954,7 @@ export default function RealoSimulator() {
           { role: "user", text: userMsg },
           {
             role: "buyer",
-            text: `Trust fell to ${nextTrust}/100 (needed 68+ for full close). I don't feel safe proceeding—I'm walking away from this deal.`,
+            text: `Trust fell to ${nextTrust}/100 (needed 68+ for full close). I don't feel safe proceeding - I'm walking away from this deal.`,
             badge: `${badge} · Buyer Walked Away`,
           },
         ]);
@@ -3427,7 +3126,7 @@ export default function RealoSimulator() {
       }
       const replayPartner = REAL_ESTATE_PARTNERS[(activeDeal.stageNumber - 1) % REAL_ESTATE_PARTNERS.length];
       setPartnerSpotlight({ ...replayPartner, completedStage: activeDeal.stageNumber, promptType: "replay", replayStage: activeDeal.stageNumber });
-      showToast("Goal missed—review the partner information before replaying this stage.");
+      showToast("Goal missed - review the partner information before replaying this stage.");
     }
   }
 
@@ -4067,7 +3766,7 @@ export default function RealoSimulator() {
         {/* Independently Scrolling Main Workspace Above Fixed Bottom Dock */}
         <main className="flex-1 min-h-0 overflow-y-auto pb-24 bg-[#0F172A] text-white">
           {/* ============================================================== */}
-          {/* TAB 1: HOME — DUAL-PATH SELECTOR & 30-STAGE ROADMAP            */}
+          {/* TAB 1: HOME  -  DUAL-PATH SELECTOR & 30-STAGE ROADMAP            */}
           {/* ============================================================== */}
           {activeTab === "home" && (
             <div className="flex flex-col">
@@ -4075,11 +3774,12 @@ export default function RealoSimulator() {
                 onOpenDictionary={handleOpenDictionary}
                 unlockedTermsCount={unlockedDictionary.length}
                 hasNewTerms={hasNewTerms}
+                tourHighlight={appTourStep === 3}
                 stageBadge={`Stage ${unlockedStage}/30`}
                 greeting={`Hi, ${avatarName.split(" ")[0]}`}
                 subtitle={`${currentTierObj.avatarTitle} · ${bracketTier} Bracket`}
               >
-                <div className="bg-[#162238]/95 border border-white/10 text-white rounded-2xl p-4 shadow-lg">
+                <div id="realo-tour-wallet" className={`bg-[#162238]/95 border border-white/10 text-white rounded-2xl p-4 shadow-lg ${appTourStep === 4 ? "ring-4 ring-[#D4A373]" : ""}`} style={appTourStep === 4 ? { position: "relative", zIndex: 96 } : undefined}>
                   <div className="flex items-center justify-between text-xs gap-1.5">
                     <span className="flex items-center gap-1.5 font-bold text-[#D4A373]">
                       <Icon name="wallet" className="w-3.5 h-3.5 text-[#A0522D]" />
@@ -4128,14 +3828,14 @@ export default function RealoSimulator() {
                       className="flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-md active:scale-95 transition bg-[#059669] hover:bg-[#047857]"
                     >
                       <Icon name="plus" className="w-3.5 h-3.5" />
-                      {"Virtual Bank"}
+                      {"Free Virtual Bank"}
                     </button>
                   </div>
                 </div>
               </AtmosphericHeader>
 
               <div className="space-y-5 px-5 pt-2">
-                <section className="relative overflow-hidden rounded-2xl border border-[#D4A373]/35 bg-gradient-to-br from-[#17243A] via-[#101B2E] to-[#0B1120] p-3.5 shadow-lg">
+                <section className="relative overflow-hidden rounded-2xl border border-[#D4A373]/45 bg-gradient-to-br from-[#17243A] via-[#101B2E] to-[#0B1120] p-3 shadow-md">
                   <div className="flex items-center gap-2">
                     <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D4A373]/15 text-[#D4A373]"><Icon name="book" className="h-4 w-4" /></span>
                     <div>
@@ -4143,9 +3843,9 @@ export default function RealoSimulator() {
                       <p className="text-[9px] font-semibold text-slate-500">Real estate finance & growth insights · Rotating</p>
                     </div>
                   </div>
-                  <p key={growthTipIndex} className="mt-3 min-h-[3.5rem] text-sm font-semibold leading-relaxed text-white">“{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].text}”</p>
-                  <p className="mt-2 text-[10px] font-bold tracking-wide text-[#D4A373]">— {REAL_ESTATE_GROWTH_TIPS[growthTipIndex].source}</p>
-                  <div className="mt-3 flex items-center justify-between gap-3">
+                  <p key={growthTipIndex} className="mt-2 min-h-0 text-sm font-semibold leading-snug text-white">“{REAL_ESTATE_GROWTH_TIPS[growthTipIndex].text}”</p>
+                  <p className="mt-1 text-[10px] font-bold tracking-wide text-[#D4A373]">By {REAL_ESTATE_GROWTH_TIPS[growthTipIndex].source}</p>
+                  <div className="mt-2 flex items-center justify-between gap-3">
                     <button type="button" aria-label="Previous motivational quote" onClick={() => setGrowthTipIndex((index) => (index - 1 + REAL_ESTATE_GROWTH_TIPS.length) % REAL_ESTATE_GROWTH_TIPS.length)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/15 active:scale-95 transition"><Icon name="chevron-left" className="h-4 w-4" /></button>
                     <span className="text-[10px] font-semibold tabular-nums text-slate-400">{growthTipIndex + 1} / {REAL_ESTATE_GROWTH_TIPS.length}</span>
                     <button type="button" aria-label="Next motivational quote" onClick={() => setGrowthTipIndex((index) => (index + 1) % REAL_ESTATE_GROWTH_TIPS.length)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/15 active:scale-95 transition"><Icon name="chevron-right" className="h-4 w-4" /></button>
@@ -4153,7 +3853,7 @@ export default function RealoSimulator() {
                 </section>
 
                 {unlockedStage <= 5 && (
-                  <section className="space-y-2.5">
+                  <section id="realo-path-choice" className={`space-y-2.5 ${appTourStep === 1 ? "ring-4 ring-[#D4A373] rounded-2xl p-2" : ""}`} style={appTourStep === 1 ? { position: "relative", zIndex: 96 } : undefined}>
                     <div className="flex items-center justify-between">
                       <h2 className="text-sm font-bold text-white">
                         Choose Your Career Path
@@ -4185,7 +3885,7 @@ export default function RealoSimulator() {
                           )}
                         </div>
                         <p className="text-xs font-bold text-white">
-                          Low / No Money Hustler
+                          Property Connector
                         </p>
                         <p className="mt-1 text-[10px] opacity-90 leading-snug">
                           Start at $0 upfront! Connect buyers &amp; sellers for
@@ -4214,11 +3914,11 @@ export default function RealoSimulator() {
                           )}
                         </div>
                         <p className="text-xs font-bold text-white">
-                          Smart Investor
+                          Property Investor
                         </p>
                         <p className="mt-1 text-[10px] opacity-90 leading-snug">
                           Deploy capital into safe land plots &amp; learn Title /
-                          C-of-O checks.
+                          Certificate of Occupancy checks.
                         </p>
                       </button>
                     </div>
@@ -4244,14 +3944,16 @@ export default function RealoSimulator() {
                       <p className="text-xs text-slate-300 leading-relaxed">
                         <RichText
                           text={currentDeal.story}
-                          onSelectTerm={setActiveTermPopup}
+                          onSelectTerm={handleSelectAnyWord}
                           currentTier={currentTier}
                         />
                       </p>
                       <button
+                        id="realo-play-stage-action"
+                        style={appTourStep === 2 ? { position: "relative", zIndex: 96 } : undefined}
                         type="button"
                         onClick={() => openStage(unlockedStage, startingPath)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition"
+                        className={`flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-2.5 text-xs font-bold text-white shadow hover:brightness-110 transition ${appTourStep === 2 ? "ring-4 ring-white" : ""}`}
                       >
                         <>
                           <span>{`Play Stage ${unlockedStage}`}</span>
@@ -4311,7 +4013,7 @@ export default function RealoSimulator() {
                         <p className="text-xs text-slate-300 leading-relaxed">
                           <RichText
                             text={tier.summary}
-                            onSelectTerm={setActiveTermPopup}
+                            onSelectTerm={handleSelectAnyWord}
                             currentTier={currentTier}
                           />
                         </p>
@@ -4405,7 +4107,7 @@ export default function RealoSimulator() {
                   cardStep === 1
                     ? "Deal Brief & Scan"
                     : cardStep === 2
-                    ? "Due Diligence"
+                    ? "Property Checks"
                     : cardStep === 3
                     ? "Capital Allocation"
                     : cardStep === 4
@@ -4478,7 +4180,7 @@ export default function RealoSimulator() {
                     <p className="text-xs text-slate-200 leading-relaxed">
                       <RichText
                         text={activeDeal.story}
-                        onSelectTerm={setActiveTermPopup}
+                        onSelectTerm={handleSelectAnyWord}
                         currentTier={currentTier}
                       />
                     </p>
@@ -4489,7 +4191,7 @@ export default function RealoSimulator() {
                           Seller&apos;s{" "}
                           <Term
                             word="Asking Price"
-                            onSelect={setActiveTermPopup}
+                            onSelect={handleSelectAnyWord}
                             currentTier={currentTier}
                           />
                         </p>
@@ -4514,7 +4216,7 @@ export default function RealoSimulator() {
                       onClick={() => setCardStep(2)}
                       className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B4513] to-[#6B3410] py-3.5 text-sm font-bold text-white shadow-lg hover:brightness-110"
                     >
-                      Run Due Diligence
+                      Run Property Checks
                       <Icon name="chevronRight" className="w-4 h-4" />
                     </button>
                   </div>
@@ -4534,8 +4236,8 @@ export default function RealoSimulator() {
                         </h3>
                         <p className="text-xs text-slate-200 leading-relaxed">
                           <Term
-                            word="Rival Heat"
-                            onSelect={setActiveTermPopup}
+                            word="Competition Level"
+                            onSelect={handleSelectAnyWord}
                             currentTier={currentTier}
                           />{" "}
                           hit 100% while you deliberated! Balance speed and
@@ -4557,8 +4259,8 @@ export default function RealoSimulator() {
                             <span className="flex items-center gap-1 font-bold text-[#D4A373]">
                               <Icon name="flame" className="w-3.5 h-3.5" />
                               <Term
-                                word="Rival Heat"
-                                onSelect={setActiveTermPopup}
+                                word="Competition Level"
+                                onSelect={handleSelectAnyWord}
                                 currentTier={currentTier}
                               />{" "}
                               <span className="text-[10px] font-normal text-slate-400">
@@ -4581,32 +4283,39 @@ export default function RealoSimulator() {
                           </div>
                         </div>
 
-                        <div className="rounded-xl bg-[#0B1120] p-3.5 text-xs italic text-slate-100 leading-relaxed border border-white/5">
-                          &ldquo;
-                          <RichText
-                            text={activeDeal.safetyCard.claim}
-                            onSelectTerm={setActiveTermPopup}
-                            currentTier={currentTier}
-                          />
-                          &rdquo;
+                        <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0B1120] p-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-300/25 bg-amber-400/10 text-amber-200"><Icon name="user-round" className="h-5 w-5" /></div>
+                          <div className="min-w-0 rounded-2xl rounded-tl-sm border border-amber-300/15 bg-[#17243A] px-3 py-2.5 text-xs leading-relaxed text-slate-100">
+                            <p className="mb-1 text-[9px] font-extrabold uppercase tracking-wide text-amber-200">The agent tells you</p>
+                            <RichText text={activeDeal.safetyCard.claim} onSelectTerm={handleSelectAnyWord} currentTier={currentTier} />
+                          </div>
                         </div>
+
+                        {!safetyAnswered && (
+                          <div className="space-y-2">
+                            <button type="button" disabled={hintUsed || walletCash < 100} onClick={() => { const nextCash = walletCash - 100; setWalletCash(nextCash); setHintUsed(true); setHintMessage("Hint: Ask for proof from official records. Do not rely only on what the agent says."); if (authUser?.uid) persistCloudProgress(authUser.uid, { walletCash: nextCash }); showToast("$100 virtual money spent on a hint."); }} className="w-full rounded-xl border border-[#D4A373]/35 bg-[#D4A373]/10 px-3 py-2.5 text-left text-xs font-extrabold text-[#E6CCB2] disabled:opacity-40">
+                              <span className="flex items-center justify-between"><span><Icon name="lightbulb" className="mr-1 inline h-3.5 w-3.5"/>Get a Hint</span><span>-$100 Virtual Money</span></span>
+                              {hintUsed ? "Hint used for this stage" : walletCash < 100 ? "You need at least $100 virtual money" : "Spend game cash for a helpful clue"}
+                            </button>
+                            {hintMessage && <p className="rounded-xl border border-[#D4A373]/20 bg-[#D4A373]/5 p-3 text-xs leading-relaxed text-[#E6CCB2]">{hintMessage}</p>}
+                          </div>
+                        )}
 
                         {!safetyAnswered ? (
                           <div className="space-y-2">
                             {diligenceOptions.map((opt) => {
                               const toneStyles = {
                                 emerald:
-                                  "bg-[#34D399]/10 border-[#34D399]/30 hover:bg-[#34D399]/20 text-white",
-                                sky: "bg-[#38BDF8]/10 border-[#38BDF8]/30 hover:bg-[#38BDF8]/20 text-white",
-                                brown:
-                                  "bg-[#D4A373]/10 border-[#D4A373]/30 hover:bg-[#D4A373]/20 text-white",
-                                rose: "bg-[#8B4513]/15 border-[#A0522D]/35 hover:bg-[#8B4513]/25 text-white",
+                                  "bg-white/[0.04] border-white/10 hover:bg-white/[0.08] text-white",
+                                sky: "bg-white/[0.04] border-white/10 hover:bg-white/[0.08] text-white",
+                                brown: "bg-white/[0.04] border-white/10 hover:bg-white/[0.08] text-white",
+                                rose: "bg-white/[0.04] border-white/10 hover:bg-white/[0.08] text-white",
                               };
                               const badgeColors = {
-                                emerald: "text-[#34D399]",
-                                sky: "text-[#7DD3FC]",
-                                brown: "text-[#D4A373]",
-                                rose: "text-[#E6CCB2]",
+                                emerald: "text-slate-300",
+                                sky: "text-slate-300",
+                                brown: "text-slate-300",
+                                rose: "text-slate-300",
                               };
                               return (
                                 <button
@@ -4630,7 +4339,7 @@ export default function RealoSimulator() {
                                     </span>
                                   </div>
                                   <p className="mt-1 text-[11px] text-slate-300 leading-snug">
-                                    {opt.desc}
+                                    <RichText text={opt.desc} onSelectTerm={handleSelectAnyWord} currentTier={currentTier} />
                                   </p>
                                 </button>
                               );
@@ -4756,7 +4465,7 @@ export default function RealoSimulator() {
                               25%{" "}
                               <Term
                                 word="Down Payment"
-                                onSelect={setActiveTermPopup}
+                                onSelect={handleSelectAnyWord}
                                 currentTier={currentTier}
                               />{" "}
                               ($
@@ -4793,7 +4502,7 @@ export default function RealoSimulator() {
                               Hold for{" "}
                               <Term
                                 word="Rental Income"
-                                onSelect={setActiveTermPopup}
+                                onSelect={handleSelectAnyWord}
                                 currentTier={currentTier}
                               />
                             </p>
@@ -4825,7 +4534,7 @@ export default function RealoSimulator() {
                         <span className="font-bold text-[#34D399]">
                           <Term
                             word="Buyer Trust"
-                            onSelect={setActiveTermPopup}
+                            onSelect={handleSelectAnyWord}
                             currentTier={currentTier}
                           />
                           : {liveTrust}/100
@@ -4894,24 +4603,23 @@ export default function RealoSimulator() {
                         )}
                     </div>
 
-                    <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                    <div className="space-y-2 max-h-40 overflow-y-auto pr-1" aria-live="polite">
                       {chatHistory.map((msg, idx) => (
-                        <div
-                          key={idx}
-                          className={`rounded-2xl p-3 text-xs leading-relaxed ${
-                            msg.role === "user"
-                              ? "ml-6 bg-[#8B4513] text-white"
-                              : "mr-6 bg-[#162238] text-slate-100 border border-white/10"
-                          }`}
-                        >
-                          <p>{msg.text}</p>
+                        <div key={idx} className={`flex items-end gap-2 ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                          {msg.role !== "user" && <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sky-300/25 bg-sky-400/10 text-sky-200"><Icon name="user-round" className="h-4 w-4" /></span>}
+                          <div className={`max-w-[85%] rounded-2xl p-3 text-xs leading-relaxed ${msg.role === "user" ? "bg-[#8B4513] text-white" : "bg-[#162238] text-slate-100 border border-white/10"}`}>
+                          {msg.role !== "user" && <p className="mb-1 text-[9px] font-extrabold uppercase tracking-wide text-sky-200">Buyer says</p>}
+                          <p><RichText text={msg.text} onSelectTerm={handleSelectAnyWord} currentTier={currentTier} /></p>
                           {msg.badge && (
                             <p className="mt-1 text-[10px] font-semibold text-[#E6CCB2]">
                               {msg.badge}
                             </p>
                           )}
+                          </div>
+                          {msg.role === "user" && <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4A373]/25 bg-[#D4A373]/10 text-[#D4A373]"><Icon name="user-round" className="h-4 w-4" /></span>}
                         </div>
                       ))}
+                      <div ref={negotiationChatEndRef} />
                     </div>
 
                     {buyerAgreed ? (
@@ -4939,7 +4647,7 @@ export default function RealoSimulator() {
                             type="button"
                             onClick={() => !choice.locked && handleProgressiveReply(choice)}
                             disabled={!!choice.locked}
-                            title={choice.locked ? "Locked: you must have verified the Title / C-of-O in an earlier decision." : undefined}
+                            title={choice.locked ? "Locked: you must have verified the Title / Certificate of Occupancy in an earlier decision." : undefined}
                             className={`w-full rounded-xl border p-3 text-left text-xs font-semibold transition ${choice.locked ? "cursor-not-allowed border-rose-500/30 bg-[#101827] text-slate-500" : "bg-[#162238] border-white/10 text-white hover:bg-[#1E2E4A]"}`}
                           >
                             {choice.label}
@@ -5053,7 +4761,7 @@ export default function RealoSimulator() {
                           sign: "-",
                         },
                         {
-                          label: "Due Diligence Fee",
+                          label: "Property Checks Fee",
                           val: report.checkPaid,
                           color: "#A0522D",
                           sign: "-",
@@ -5129,7 +4837,7 @@ export default function RealoSimulator() {
           )}
 
           {/* ============================================================== */}
-          {/* PARTNERS TAB — FEATURED BRAND & PARTNER SUMMARIES               */}
+          {/* PARTNERS TAB  -  FEATURED BRAND & PARTNER SUMMARIES               */}
           {/* ============================================================== */}
           {activeTab === "partners" && (
             <div className="flex flex-col">
@@ -5535,11 +5243,11 @@ export default function RealoSimulator() {
               <div className="flex items-center justify-between">
                 <div>
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#34D399]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#34D399]">
-                    {"Virtual Capital · Add Funds Anytime"}
+                    {"Virtual Money · Free Cash"}
                   </span>
                   <h2 className="mt-1 text-lg font-extrabold text-white flex items-center gap-2">
                     <Icon name="bank" className="w-4 h-4 text-[#34D399]" />
-                    Virtual Bank Teller
+                    Free Free Virtual Bank
                   </h2>
                 </div>
                 <button
@@ -5552,7 +5260,7 @@ export default function RealoSimulator() {
               </div>
 
               <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 flex items-center justify-between text-xs">
-                <span className="text-slate-300">Current Wallet Balance</span>
+                <span className="text-slate-300">Current Virtual Money Balance</span>
                 <span className="text-base font-extrabold text-[#34D399]">
                   ${walletCash.toLocaleString()}
                 </span>
@@ -5573,7 +5281,7 @@ export default function RealoSimulator() {
                       {item.tag}
                     </p>
                     <p className="text-[10px] text-slate-400 mt-1">
-                      {"ADD TO VIRTUAL WALLET"}
+                      {"FREE VIRTUAL CASH"}
                     </p>
                   </button>
                 ))}
@@ -5619,7 +5327,7 @@ export default function RealoSimulator() {
                   }}
                   className="w-full rounded-xl bg-gradient-to-r from-[#A0522D] to-[#6B3410] py-3 text-xs font-extrabold text-white"
                 >
-                  {"Open Virtual Bank Teller"}
+                  {"Open Free Free Virtual Bank"}
                 </button>
                 <button
                   type="button"
@@ -5648,7 +5356,7 @@ export default function RealoSimulator() {
                     {activeTermPopup.term}
                   </h4>
                   <span className="text-[10px] font-semibold text-slate-400">
-                    {`Stage Unlocked · Tier ${activeTermPopup.tier}`}
+                    {`${DICTIONARY_LIST.some((item) => item.term.toLowerCase() === activeTermPopup.term.toLowerCase()) ? "Realo Property Guide" : "English Word Meaning"}`}
                   </span>
                 </div>
               </div>
@@ -5663,7 +5371,7 @@ export default function RealoSimulator() {
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Plain English Meaning
+                Simple Meaning
               </p>
               <p className="text-xs text-slate-100 leading-relaxed mt-0.5">
                 {activeTermPopup.meaning}
@@ -5673,7 +5381,7 @@ export default function RealoSimulator() {
               <strong>Example:</strong> {activeTermPopup.example}
             </p>
             <div className="rounded-2xl bg-[#8B4513]/20 border border-[#A0522D]/30 px-3 py-2 text-[11px] text-[#E6CCB2]">
-              <strong>Real-World Warning:</strong> {activeTermPopup.tip}
+              <strong>Helpful Tip:</strong> {activeTermPopup.tip}
             </div>
           </div>
         )}
@@ -5745,7 +5453,7 @@ export default function RealoSimulator() {
                   type="text"
                   value={dictSearch}
                   onChange={(e) => setDictSearch(e.target.value)}
-                  placeholder="Search terms (Rival Heat, Asking Price, C-of-O / Title)..."
+                  placeholder="Search terms (Competition Level, Asking Price, Certificate of Occupancy / Title)..."
                   className="w-full rounded-2xl bg-white/[0.05] border border-white/10 pl-10 pr-3.5 py-2.5 text-xs text-white placeholder:text-slate-400 focus:border-[#D4A373]/45 focus:outline-none"
                 />
               </div>
@@ -5766,7 +5474,7 @@ export default function RealoSimulator() {
                     </div>
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Plain English Meaning
+                        Simple Meaning
                       </p>
                       <p className="text-xs text-slate-200 leading-relaxed mt-0.5">
                         {item.meaning}
@@ -5776,7 +5484,7 @@ export default function RealoSimulator() {
                       <strong>Example:</strong> {item.example}
                     </p>
                     <div className="rounded-xl bg-[#8B4513]/20 border border-[#A0522D]/25 px-3 py-2 text-[11px] text-[#E6CCB2]">
-                      <strong>Real-World Warning:</strong> {item.tip}
+                      <strong>Helpful Tip:</strong> {item.tip}
                     </div>
                   </div>
                 ))}
@@ -5872,6 +5580,18 @@ export default function RealoSimulator() {
                   )}
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {appTourStep >= 0 && screen === "game" && (
+          <div className="absolute inset-0 z-[95] flex items-center justify-center bg-[#020617]/80 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Realo app tour">
+            <div className="w-full max-w-sm rounded-3xl border border-[#D4A373]/35 bg-[#0B1120] p-5 shadow-2xl">
+              <div className="flex items-center justify-between"><span className="rounded-full bg-[#D4A373]/15 px-3 py-1 text-[10px] font-extrabold text-[#E6CCB2]">QUICK APP TOUR</span><button type="button" onClick={finishAppTour} className="text-xs font-bold text-slate-400">Skip tour</button></div>
+              <div className="mt-4 flex gap-1.5">{appTourSteps.map((_,i)=><span key={i} className={`h-1.5 flex-1 rounded-full ${i<=appTourStep?"bg-[#D4A373]":"bg-white/10"}`}/>)}</div>
+              <h2 className="mt-4 text-lg font-extrabold text-white">{appTourSteps[appTourStep]?.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">{appTourSteps[appTourStep]?.body}</p>
+              <div className="mt-5 flex gap-2"><button type="button" onClick={finishAppTour} className="flex-1 rounded-xl border border-white/10 py-3 text-xs font-bold text-slate-300">Skip</button><button type="button" onClick={()=>appTourStep===appTourSteps.length-1?finishAppTour():setAppTourStep(i=>i+1)} className="flex-1 rounded-xl bg-gradient-to-r from-[#D4A373] to-[#B77936] py-3 text-xs font-extrabold text-[#0B1120]">{appTourStep===appTourSteps.length-1?"Start playing":"Next"}</button></div>
             </div>
           </div>
         )}
